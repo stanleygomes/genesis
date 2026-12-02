@@ -127,14 +127,3 @@
     block: "{{ agents_rule_sections | join('\n\n') }}"
   become: false
   when: agents_rule_files.matched | default(0) > 0
-
-- name: Run Solomon setup (uv sync, db seed, solomon & arkflix CLI symlinks)
-  shell: |
-    export PATH="$HOME/.local/bin:$PATH"
-    bash "{{ solomon_dir }}/bin/setup.sh" --no-genesis
-  args:
-    executable: /bin/bash
-  changed_when: false
-  failed_when: false
-  become: false
-  when: solomon_agents.stat.exists
