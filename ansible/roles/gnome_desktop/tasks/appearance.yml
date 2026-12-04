@@ -397,128 +397,101 @@
           if (item.item.value is boolean)
           else (item.item.value | string))
 
-# Just Perfection is an optional user-installed extension; check for its schemas directory first
-# so clean hosts without the extension skip these preferences gracefully without failing the role.
-- name: Check if Just Perfection extension schemas directory exists
+# Optional GNOME Shell extension preferences: check each extension's local schemas_dir
+# or global gsettings schemas so clean hosts without an extension skip it gracefully.
+- name: List globally registered gsettings schemas
+  ansible.builtin.command: gsettings list-schemas
+  register: gnome_desktop_global_schemas
+  failed_when: false
+  changed_when: false
+  check_mode: false
+  become: false
+  when: gnome_desktop_gnome_tools_check.rc == 0
+
+- name: Check if extension schemas directories exist
   ansible.builtin.stat:
-    path: "{{ gnome_desktop_just_perfection_schemas_dir }}"
-  register: gnome_desktop_just_perfection_schemas_stat
+    path: "{{ item.schemas_dir }}"
+  loop: "{{ gnome_desktop_extension_settings | selectattr('schemas_dir', 'defined') | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: gnome_desktop_extension_schemas_stat
   check_mode: false
   become: false
 
-- name: Read current Just Perfection extension settings
+- name: Build available GNOME extension preference entries
+  ansible.builtin.set_fact:
+    gnome_desktop_extension_entries: >-
+      {%- set local_dirs = {} -%}
+      {%- for r in (gnome_desktop_extension_schemas_stat.results | default([])) -%}
+        {%- if r.stat.exists and (r.stat.isdir | default(false)) -%}
+          {%- set _ = local_dirs.update({r.item.schema_id: r.item.schemas_dir}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- set global_list = gnome_desktop_global_schemas.stdout_lines | default([]) -%}
+      {%- set entries = [] -%}
+      {%- for ext in gnome_desktop_extension_settings -%}
+        {%- set sdir = local_dirs.get(ext.schema_id, '') -%}
+        {%- if sdir or (ext.schema_id in global_list) -%}
+          {%- for k, v in ext.settings.items() -%}
+            {%- set _ = entries.append({
+              'name': ext.name,
+              'schema_id': ext.schema_id,
+              'schemas_dir': sdir,
+              'key': k,
+              'value': v
+            }) -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ entries }}
+  when: gnome_desktop_gnome_tools_check.rc == 0
+
+- name: Read current GNOME extension settings
   ansible.builtin.command:
-    argv:
-      - gsettings
-      - --schemadir
-      - "{{ gnome_desktop_just_perfection_schemas_dir }}"
-      - get
-      - "{{ gnome_desktop_just_perfection_schema_id }}"
-      - "{{ item.key }}"
-  loop: "{{ gnome_desktop_just_perfection_settings | dict2items }}"
+    argv: >-
+      {{ (['gsettings', '--schemadir', item.schemas_dir] if item.schemas_dir else ['gsettings'])
+         + ['get', item.schema_id, item.key] }}
+  loop: "{{ gnome_desktop_extension_entries | default([]) }}"
   loop_control:
-    label: "{{ item.key }}"
-  register: gnome_desktop_just_perfection_current_settings
+    label: "{{ item.name }}: {{ item.key }}"
+  register: gnome_desktop_extension_current_settings
   failed_when: false
   changed_when: false
   check_mode: false
   become: false
   when:
     - gnome_desktop_gnome_tools_check.rc == 0
-    - gnome_desktop_just_perfection_schemas_stat.stat.exists
-    - gnome_desktop_just_perfection_schemas_stat.stat.isdir | default(false)
-    - gnome_desktop_just_perfection_settings | length > 0
+    - (gnome_desktop_extension_entries | default([])) | length > 0
 
-- name: Apply Just Perfection extension settings
+- name: Apply GNOME extension settings
   ansible.builtin.command:
-    argv:
-      - gsettings
-      - --schemadir
-      - "{{ gnome_desktop_just_perfection_schemas_dir }}"
-      - set
-      - "{{ gnome_desktop_just_perfection_schema_id }}"
-      - "{{ item.item.key }}"
-      - >-
-        {{ (item.item.value | string | lower)
-           if (item.item.value is boolean)
-           else (item.item.value | string) }}
-  loop: "{{ gnome_desktop_just_perfection_current_settings.results | default([]) }}"
+    argv: >-
+      {{ (['gsettings', '--schemadir', item.item.schemas_dir] if item.item.schemas_dir else ['gsettings'])
+         + ['set', item.item.schema_id, item.item.key,
+            (item.item.value | string | lower) if (item.item.value is boolean)
+            else ((item.item.value | to_json | replace('"', "'")) if (item.item.value is sequence and item.item.value is not string)
+            else (item.item.value | string))] }}
+  loop: "{{ gnome_desktop_extension_current_settings.results | default([]) }}"
   loop_control:
-    label: "{{ item.item.key }}"
+    label: "{{ item.item.name }}: {{ item.item.key }}"
   changed_when: true
   become: false
   when:
     - gnome_desktop_gnome_tools_check.rc == 0
-    - gnome_desktop_just_perfection_schemas_stat.stat.exists
-    - gnome_desktop_just_perfection_schemas_stat.stat.isdir | default(false)
     - ansible_env.DBUS_SESSION_BUS_ADDRESS is defined
     - item.rc is defined
     - item.rc == 0
     - >-
-      (item.stdout | trim | regex_replace("^'(.*)'$", '\\1'))
-      != ((item.item.value | string | lower)
-          if (item.item.value is boolean)
-          else (item.item.value | string))
-
-# Liquid Glass is an optional user-installed extension; check for its schemas directory first
-# so clean hosts without the extension skip these preferences gracefully without failing the role.
-- name: Check if Liquid Glass extension schemas directory exists
-  ansible.builtin.stat:
-    path: "{{ gnome_desktop_liquid_glass_schemas_dir }}"
-  register: gnome_desktop_liquid_glass_schemas_stat
-  check_mode: false
-  become: false
-
-- name: Read current Liquid Glass extension settings
-  ansible.builtin.command:
-    argv:
-      - gsettings
-      - --schemadir
-      - "{{ gnome_desktop_liquid_glass_schemas_dir }}"
-      - get
-      - "{{ gnome_desktop_liquid_glass_schema_id }}"
-      - "{{ item.key }}"
-  loop: "{{ gnome_desktop_liquid_glass_settings | dict2items }}"
-  loop_control:
-    label: "{{ item.key }}"
-  register: gnome_desktop_liquid_glass_current_settings
-  failed_when: false
-  changed_when: false
-  check_mode: false
-  become: false
-  when:
-    - gnome_desktop_gnome_tools_check.rc == 0
-    - gnome_desktop_liquid_glass_schemas_stat.stat.exists
-    - gnome_desktop_liquid_glass_schemas_stat.stat.isdir | default(false)
-    - gnome_desktop_liquid_glass_settings | length > 0
-
-- name: Apply Liquid Glass extension settings
-  ansible.builtin.command:
-    argv:
-      - gsettings
-      - --schemadir
-      - "{{ gnome_desktop_liquid_glass_schemas_dir }}"
-      - set
-      - "{{ gnome_desktop_liquid_glass_schema_id }}"
-      - "{{ item.item.key }}"
-      - >-
-        {{ (item.item.value | string | lower)
-           if (item.item.value is boolean)
-           else (item.item.value | string) }}
-  loop: "{{ gnome_desktop_liquid_glass_current_settings.results | default([]) }}"
-  loop_control:
-    label: "{{ item.item.key }}"
-  changed_when: true
-  become: false
-  when:
-    - gnome_desktop_gnome_tools_check.rc == 0
-    - gnome_desktop_liquid_glass_schemas_stat.stat.exists
-    - gnome_desktop_liquid_glass_schemas_stat.stat.isdir | default(false)
-    - ansible_env.DBUS_SESSION_BUS_ADDRESS is defined
-    - item.rc is defined
-    - item.rc == 0
-    - >-
-      (item.stdout | trim | regex_replace("^'(.*)'$", '\\1'))
-      != ((item.item.value | string | lower)
-          if (item.item.value is boolean)
-          else (item.item.value | string))
+      (
+        (item.stdout | trim | float) != (item.item.value | float)
+        if (item.item.value is float)
+        else (
+          (item.stdout | trim | regex_replace('^@as ', '')) != (item.item.value | to_json | replace('"', "'"))
+          if (item.item.value is sequence and item.item.value is not string)
+          else (
+            (item.stdout | trim) != (item.item.value | string | lower)
+            if (item.item.value is boolean)
+            else ((item.stdout | trim | regex_replace("^'(.*)'$", '\\1')) != (item.item.value | string))
+          )
+        )
+      )

@@ -105,48 +105,105 @@ gnome_desktop_interface_settings:
   cursor-theme: "{{ gnome_desktop_cursor_theme_name }}"
   enable-hot-corners: "{{ gnome_desktop_enable_hot_corners | bool }}"
 
-# Just Perfection GNOME Shell extension preferences (applied only when extension schemas exist)
-gnome_desktop_just_perfection_extension_uuid: just-perfection-desktop@just-perfection
-gnome_desktop_just_perfection_schema_id: org.gnome.shell.extensions.just-perfection
-gnome_desktop_just_perfection_schemas_dir: >-
-  {{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/{{
-    gnome_desktop_just_perfection_extension_uuid
-  }}/schemas
-gnome_desktop_just_perfection_settings:
-  startup-status: 0
-  # Value 4 maps to 0.6x animation speed in Just Perfection's Manager.js (faster while keeping smoothness)
-  animation: 4
+# Optional GNOME Shell extension preferences (applied only when the extension's
+# schemas_dir exists or its schema_id is registered globally).
+gnome_desktop_extension_settings:
+  - name: Just Perfection
+    schema_id: org.gnome.shell.extensions.just-perfection
+    schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/just-perfection-desktop@just-perfection/schemas"
+    settings:
+      startup-status: 0
+      # Value 4 maps to 0.6x animation speed in Just Perfection's Manager.js (faster while keeping smoothness)
+      animation: 4
 
-# Liquid Glass GNOME Shell extension preferences (applied only when extension schemas exist)
-gnome_desktop_liquid_glass_extension_uuid: liquid-glass@thinkingcoding1231.gmail.com
-gnome_desktop_liquid_glass_schema_id: org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com
-gnome_desktop_liquid_glass_schemas_dir: >-
-  {{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/{{
-    gnome_desktop_liquid_glass_extension_uuid
-  }}/schemas
-gnome_desktop_liquid_glass_settings:
-  application-outline-enabled: false
-  application-tint-color: "#000000"
-  desktop-menu-outline-enabled: false
-  desktop-menu-tint-color: "#000000"
-  desktop-widget-outline-enabled: false
-  desktop-widget-tint-color: "#000000"
-  dock-outline-enabled: false
-  dock-tint-color: "#000000"
-  enable-desktop-widgets: false
-  enable-glass-clock: false
-  launcher-outline-enabled: false
-  launcher-tint-color: "#000000"
-  menu-outline-enabled: false
-  menu-tint-color: "#000000"
-  notification-outline-enabled: false
-  notification-tint-color: "#000000"
-  osd-outline-enabled: false
-  osd-tint-color: "#000000"
-  panel-menu-outline-enabled: false
-  panel-menu-tint-color: "#000000"
-  quick-settings-outline-enabled: false
-  quick-settings-tint-color: "#000000"
-  sky-glass-enabled: false
-  top-bar-outline-enabled: false
-  top-bar-tint-color: "#000000"
+  - name: Liquid Glass
+    schema_id: org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com
+    schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/liquid-glass@thinkingcoding1231.gmail.com/schemas"
+    settings:
+      application-outline-enabled: false
+      application-tint-color: "#000000"
+      desktop-menu-outline-enabled: false
+      desktop-menu-tint-color: "#000000"
+      desktop-widget-outline-enabled: false
+      desktop-widget-tint-color: "#000000"
+      dock-outline-enabled: false
+      dock-tint-color: "#000000"
+      enable-desktop-widgets: false
+      enable-glass-clock: false
+      launcher-outline-enabled: false
+      launcher-tint-color: "#000000"
+      menu-outline-enabled: false
+      menu-tint-color: "#000000"
+      notification-outline-enabled: false
+      notification-tint-color: "#000000"
+      osd-outline-enabled: false
+      osd-tint-color: "#000000"
+      panel-menu-outline-enabled: false
+      panel-menu-tint-color: "#000000"
+      quick-settings-outline-enabled: false
+      quick-settings-tint-color: "#000000"
+      sky-glass-enabled: false
+      top-bar-outline-enabled: false
+      top-bar-tint-color: "#000000"
+
+  - name: Vicinae
+    schema_id: org.gnome.shell.extensions.vicinae
+    schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/vicinae@dagimg-dot/schemas"
+    settings:
+      show-status-indicator: false
+
+  - name: Logo Menu
+    schema_id: org.gnome.shell.extensions.logo-menu
+    schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/logomenu@aryan_k/schemas"
+    settings:
+      custom-icon-path: "{{ ansible_env.HOME }}/projects/solomon/bots/solomon/solomon-white.png"
+      menu-button-icon-image: 15
+      menu-button-icon-size: 26
+      symbolic-icon: true
+      use-custom-icon: false
+
+  - name: Tiling Assistant
+    schema_id: org.gnome.shell.extensions.tiling-assistant
+    settings:
+      focus-hint-color: "rgb(203,67,20)"
+      tiling-popup-all-workspace: true
+
+  - name: Ubuntu Dock
+    schema_id: org.gnome.shell.extensions.dash-to-dock
+    settings:
+      apply-custom-theme: false
+      background-opacity: 0.8
+      custom-theme-shrink: true
+      dash-max-icon-size: 46
+      disable-overview-on-startup: false
+      dock-fixed: false
+      dock-position: BOTTOM
+      extend-height: false
+      height-fraction: 0.89
+      preferred-monitor: -2
+      preview-size-scale: 0.07
+      running-indicator-style: DOTS
+      show-mounts: false
+      show-trash: true
+
+  - name: Isle
+    schema_id: org.gnome.shell.extensions.isle
+    schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/isle@zickrian.github.io/schemas"
+    settings:
+      alert-bluetooth-battery: true
+      app-usage: true
+      clock-date: true
+      compact-top-bar: true
+      devices-page: true
+      glass-tint: 45
+      hidden-pages:
+        - reminders
+      island-clock: true
+      island-shape: pill
+      island-theme: glass
+      open-size: large
+      top-bar-black-with-windows: true
+      top-bar-color: true
+      top-bar-opacity: 0
+      track-peek: true
+      voice-provider: auto
