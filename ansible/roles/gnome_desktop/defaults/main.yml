@@ -116,3 +116,37 @@ gnome_desktop_just_perfection_settings:
   startup-status: 0
   # Value 4 maps to 0.6x animation speed in Just Perfection's Manager.js (faster while keeping smoothness)
   animation: 4
+
+# Liquid Glass GNOME Shell extension preferences (applied only when extension schemas exist)
+gnome_desktop_liquid_glass_extension_uuid: liquid-glass@thinkingcoding1231.gmail.com
+gnome_desktop_liquid_glass_schema_id: org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com
+gnome_desktop_liquid_glass_schemas_dir: >-
+  {{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/{{
+    gnome_desktop_liquid_glass_extension_uuid
+  }}/schemas
+gnome_desktop_liquid_glass_settings:
+  application-outline-enabled: false
+  application-tint-color: "#000000"
+  desktop-menu-outline-enabled: false
+  desktop-menu-tint-color: "#000000"
+  desktop-widget-outline-enabled: false
+  desktop-widget-tint-color: "#000000"
+  dock-outline-enabled: false
+  dock-tint-color: "#000000"
+  enable-desktop-widgets: false
+  enable-glass-clock: false
+  launcher-outline-enabled: false
+  launcher-tint-color: "#000000"
+  menu-outline-enabled: false
+  menu-tint-color: "#000000"
+  notification-outline-enabled: false
+  notification-tint-color: "#000000"
+  osd-outline-enabled: false
+  osd-tint-color: "#000000"
+  panel-menu-outline-enabled: false
+  panel-menu-tint-color: "#000000"
+  quick-settings-outline-enabled: false
+  quick-settings-tint-color: "#000000"
+  sky-glass-enabled: false
+  top-bar-outline-enabled: false
+  top-bar-tint-color: "#000000"
