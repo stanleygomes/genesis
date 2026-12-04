@@ -137,6 +137,7 @@ Here is a list of all roles available in this repository:
 | Role              | Description                                                                                                                                                   |
 | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `agents`          | Clones/updates the Solomon repo into `~/projects/solomon` and syncs its `.agents` (Skills, rules) into `~/.agents` and `~/.claude`. |
+| `ai-jail`         | Installs `ai-jail` (`.deb` + `bubblewrap` + `/etc/apparmor.d/bwrap`) to run AI coding agents in a filesystem sandbox. |
 | `ai-memory`       | Installs `ai-memory` (akitaonrails/ai-memory) persistent cross-agent memory engine, systemd user service, and wires agent hooks/MCP. |
 | `antigravity-cli` | Installs the Antigravity CLI client tool (`agy`) and configures custom statusLine settings. |
 | `artcraft`       | Installs ArtCraft (AI crafting engine for artists) from the latest GitHub release `.deb`. |

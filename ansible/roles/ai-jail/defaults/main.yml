@@ -1,0 +1,5 @@
+---
+ai_jail_version: "3.7.1"
+ai_jail_deb_url: "https://github.com/akitaonrails/ai-jail/releases/download/v{{ ai_jail_version }}/ai-jail_{{ ai_jail_version }}_amd64.deb"
+ai_jail_deb_checksum: "sha256:3b9d6c96cf51ac31b09a8603a95134afca9a4d9a2c87d880cdaa89b6a5639bf4"
+ai_jail_deb_path: "/tmp/ai-jail_{{ ai_jail_version }}_amd64.deb"

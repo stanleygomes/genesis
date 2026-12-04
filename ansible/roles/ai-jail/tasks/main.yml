@@ -1,0 +1,85 @@
+---
+- name: Check if ai-jail is installed
+  ansible.builtin.command: dpkg-query -W -f='${Status}|${Version}' ai-jail
+  register: ai_jail_dpkg_check
+  failed_when: false
+  changed_when: false
+  check_mode: false
+  become: false
+
+- name: Record current ai-jail installation state
+  ansible.builtin.set_fact:
+    ai_jail_needs_install: >-
+      {{ not (ai_jail_dpkg_check.rc == 0
+              and ('install ok installed' in ai_jail_dpkg_check.stdout)
+              and (ai_jail_dpkg_check.stdout.split('|')[1] | default('')).startswith(ai_jail_version)) }}
+
+- name: Verify architecture is supported by ai-jail
+  ansible.builtin.assert:
+    that:
+      - ansible_architecture == 'x86_64'
+    fail_msg: "ai-jail .deb only supports x86_64 (amd64); detected {{ ansible_architecture }}."
+  when: ai_jail_needs_install
+
+- name: Install bubblewrap dependency
+  ansible.builtin.apt:
+    name: bubblewrap
+    state: present
+  become: true
+
+- name: Download ai-jail .deb package
+  ansible.builtin.get_url:
+    url: "{{ ai_jail_deb_url }}"
+    dest: "{{ ai_jail_deb_path }}"
+    checksum: "{{ ai_jail_deb_checksum }}"
+    mode: "0644"
+  become: false
+  when: ai_jail_needs_install
+
+- name: Install ai-jail .deb package
+  ansible.builtin.apt:
+    deb: "{{ ai_jail_deb_path }}"
+    state: present
+  become: true
+  when:
+    - ai_jail_needs_install
+    - not ansible_check_mode
+
+- name: Remove downloaded ai-jail .deb package
+  ansible.builtin.file:
+    path: "{{ ai_jail_deb_path }}"
+    state: absent
+  become: false
+  when:
+    - ai_jail_needs_install
+    - not ansible_check_mode
+
+- name: Check if AppArmor is active
+  ansible.builtin.stat:
+    path: /sys/kernel/security/apparmor
+  register: ai_jail_apparmor_stat
+  check_mode: false
+  become: false
+
+# Ubuntu 24.04+ restricts unprivileged user namespaces; allow only bwrap.
+- name: Configure AppArmor profile for bwrap
+  ansible.builtin.copy:
+    dest: /etc/apparmor.d/bwrap
+    mode: "0644"
+    content: |
+      abi <abi/4.0>,
+      include <tunables/global>
+      profile bwrap /usr/bin/bwrap flags=(unconfined) {
+        userns,
+      }
+  register: ai_jail_apparmor_profile
+  become: true
+  when: ai_jail_apparmor_stat.stat.exists
+
+- name: Reload bwrap AppArmor profile
+  ansible.builtin.command: apparmor_parser -r /etc/apparmor.d/bwrap
+  become: true
+  when:
+    - ai_jail_apparmor_stat.stat.exists
+    - ai_jail_apparmor_profile.changed | default(false)
+    - not ansible_check_mode
