@@ -10,7 +10,6 @@
   tags:
     - gnome_desktop
     - isle
-    - dock
     - appearance
 
 - name: Configure Isle Dynamic Island
@@ -24,16 +23,16 @@
     - gnome_desktop
     - isle
 
-- name: Restore Ubuntu Dock and clean up MacOS Dock
+- name: Configure Vicinae launcher
   ansible.builtin.include_tasks:
-    file: dock.yml
+    file: vicinae.yml
     apply:
       tags:
         - gnome_desktop
-        - dock
+        - vicinae
   tags:
     - gnome_desktop
-    - dock
+    - vicinae
 
 - name: Configure native GNOME appearance
   ansible.builtin.include_tasks:

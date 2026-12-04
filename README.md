@@ -106,7 +106,7 @@ On Wayland, log out and back in to load the replaced extension.
 
 ### 5. Vicinae on the Super key
 
-The `vicinae` role installs [Vicinae](https://docs.vicinae.com) in `~/.local` (no sudo), enables `vicinae.service` (the server) and points the Super Key extension at `~/.local/bin/vicinae toggle`, so tapping Super opens/closes Vicinae instead of the Overview. Super shortcuts (Super+Tab, Super+arrows) keep working. `~/.config/vicinae` is never written.
+The `vicinae` tasks (inside `gnome_desktop`) install [Vicinae](https://docs.vicinae.com) in `~/.local` (no sudo), enable `vicinae.service` (the server) and point the Super Key extension at `~/.local/bin/vicinae toggle`, so tapping Super opens/closes Vicinae instead of the Overview. Super shortcuts (Super+Tab, Super+arrows) keep working. `~/.config/vicinae` is never written.
 
 ```bash
 cd ansible && ansible-playbook -i inventory playbooks/desktop.yml --tags vicinae
@@ -157,7 +157,7 @@ Here is a list of all roles available in this repository:
 | `ghostty`         | Installs Ghostty terminal emulator.                                                                                                                           |
 | `git`             | Installs Git, configures user credentials, and generates/sets GitHub SSH keys.                                                                                |
 | `github-cli`      | Installs GitHub CLI (`gh`) from GitHub's official APT repository.                                                                                              |
-| `gnome_desktop`   | Consolidates GNOME desktop visual/UX setup: Isle Dynamic Island (`.deb` + `isled`; replaces a leftover Patmos fork copy in `~/.local` with the official release), stock Ubuntu Dock (re-enables `ubuntu-dock@ubuntu.com` and removes the legacy MacOS Dock extension and its `macosdock` dconf keys), Inter font (`fonts-inter`), WhiteSur icon theme, macOS cursor theme (`ful1e5/apple_cursor` + `~/.icons/default/index.theme` fallback), native `org.gnome.desktop.interface` settings (`accent-color`, fonts, icons, cursor, `enable-hot-corners`), and optional `Just Perfection` preferences (`startup-status`, `animation` when installed). |
+| `gnome_desktop`   | Consolidates GNOME desktop visual/UX setup: Isle Dynamic Island (`.deb` + `isled`; replaces a leftover Patmos fork copy in `~/.local` with the official release), Vicinae launcher in `~/.local` on the Super key (`vicinae.service`, `super-key@tommimon.github.com` and `vicinae@dagimg-dot` GNOME extensions), Inter font (`fonts-inter`), WhiteSur icon theme, macOS cursor theme (`ful1e5/apple_cursor` + `~/.icons/default/index.theme` fallback), native `org.gnome.desktop.interface` settings (`accent-color`, fonts, icons, cursor, `enable-hot-corners`), and optional `Just Perfection` preferences (`startup-status`, `animation` when installed). |
 | `go`              | Installs Go language runtime and `golangci-lint` to `~/.local/go`.                                                                                            |
 | `google-chrome`   | Installs Google Chrome web browser.                                                                                                                           |
 | `herdr`           | Installs Herdr terminal multiplexer for AI coding agents and configures default settings.                                                                      |
@@ -178,7 +178,6 @@ Here is a list of all roles available in this repository:
 | `terraform`       | Installs Terraform CLI tool from HashiCorp releases.                                                                                                          |
 | `todoist-cli`     | Installs the official Todoist CLI (`td`, `@doist/todoist-cli`) globally via NPM (depends on `node`).                                                           |
 | `tuicr`           | Installs tuicr (Terminal UI for Code Reviews).                                                                                                               |
-| `vicinae`         | Installs the Vicinae launcher in `~/.local` (pinned AppImage via the upstream install script, no sudo), enables its `vicinae.service` user unit, installs/enables the `super-key@tommimon.github.com` and `vicinae@dagimg-dot` GNOME extensions when missing, and makes a Super tap run `vicinae toggle` (`~/.config/vicinae` is never touched). |
 | `vlc`             | Installs VLC media player (local media and network streams such as RTSP cameras).                                                                             |
 | `vscode`          | Installs VS Code, syncs user settings/keybindings, and installs extensions.                                                                                   |
 | `zellij`          | Installs Zellij terminal multiplexer binary and configures shell integration.                                                                                 |
@@ -196,7 +195,7 @@ This project organises roles into the following playbooks:
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, stock Ubuntu Dock, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), the Vicinae launcher on the Super key, web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go), and database tools.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go), and database tools.
 
 ### 3. Custom Setup 1 (`custom1.yml`)
 

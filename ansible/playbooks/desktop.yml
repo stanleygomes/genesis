@@ -21,12 +21,7 @@
       tags:
         - autoremove
     - system
-    - role: gnome_desktop
-      tags:
-        - gnome_desktop
-    - role: vicinae
-      tags:
-        - vicinae
+    - gnome_desktop
     - google-chrome
     - dbeaver
     - vscode
