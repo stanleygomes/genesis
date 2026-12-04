@@ -42,3 +42,25 @@
       Exec=sh -c "/usr/bin/exiftool -b -PreviewImage %i > %o"
       MimeType=image/x-canon-cr3;
   become: false
+
+- name: Ensure UFW is installed
+  apt:
+    name: ufw
+    state: present
+  become: true
+
+- name: Allow SSH in UFW when running over SSH
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+  become: true
+  when: ansible_env.SSH_CONNECTION is defined
+
+- name: Enable UFW with default deny incoming policy
+  community.general.ufw:
+    state: enabled
+    direction: incoming
+    policy: deny
+  become: true
+  when: ansible_virtualization_type | default('') != 'docker'

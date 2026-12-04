@@ -69,3 +69,65 @@
         User git
         IdentityFile ~/.ssh/id_git
   become: false
+
+- name: Ensure ~/.local/bin exists for gitleaks
+  file:
+    path: "{{ ansible_env.HOME }}/.local/bin"
+    state: directory
+    mode: "0755"
+  become: false
+
+- name: Check if gitleaks is installed
+  stat:
+    path: "{{ ansible_env.HOME }}/.local/bin/gitleaks"
+  register: gitleaks_bin_stat
+  become: false
+
+- name: Install gitleaks latest release for x86_64
+  shell: |
+    set -euo pipefail
+    url=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest \
+      | python3 -c "import sys,json; rel=json.load(sys.stdin); print(next(a['browser_download_url'] for a in rel['assets'] if a['name'].endswith('_linux_x64.tar.gz')))")
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    curl -fsSL "$url" | tar -xz -C "$tmp" gitleaks
+    install -m 0755 "$tmp/gitleaks" "{{ ansible_env.HOME }}/.local/bin/gitleaks"
+  args:
+    executable: /bin/bash
+  become: false
+  when:
+    - ansible_architecture == 'x86_64'
+    - not gitleaks_bin_stat.stat.exists
+
+- name: Ensure global git hooks directory exists
+  file:
+    path: "{{ ansible_env.HOME }}/.config/git/hooks"
+    state: directory
+    mode: "0755"
+  become: false
+
+- name: Install global pre-commit hook with gitleaks
+  copy:
+    dest: "{{ ansible_env.HOME }}/.config/git/hooks/pre-commit"
+    mode: "0755"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      GITLEAKS_BIN="$(command -v gitleaks || echo "$HOME/.local/bin/gitleaks")"
+      if [ -x "$GITLEAKS_BIN" ]; then
+        "$GITLEAKS_BIN" git --staged --no-banner --redact
+      fi
+
+      REPO_HOOK="$(git rev-parse --git-dir)/hooks/pre-commit"
+      if [ -x "$REPO_HOOK" ]; then
+        exec "$REPO_HOOK" "$@"
+      fi
+  become: false
+
+- name: Configure global git core.hooksPath
+  git_config:
+    name: core.hooksPath
+    value: "{{ ansible_env.HOME }}/.config/git/hooks"
+    scope: global
+  become: false
