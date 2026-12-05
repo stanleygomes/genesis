@@ -1,0 +1,19 @@
+---
+# Rex is Superlogical's terminal multiplexer (libghostty-based).
+# On Ubuntu/Debian, running the official installer as root configures the
+# Superlogical APT repository and installs the `rex` package.
+
+- name: Check if Rex is already installed
+  command: which rex
+  register: rex_probe
+  changed_when: false
+  failed_when: false
+  become: false
+
+- name: Install Rex via official installer
+  shell: curl -fsSL {{ rex_installer_url }} | sh
+  args:
+    executable: /bin/bash
+  when: rex_probe.rc != 0
+  become: true
+  ignore_errors: "{{ ansible_check_mode }}"

@@ -42,6 +42,9 @@
     - role: orca
       tags:
         - orca
+    - role: rex
+      tags:
+        - rex
     - java
     - python
     - php
