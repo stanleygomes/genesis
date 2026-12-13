@@ -75,9 +75,6 @@ autoremove_user_paths:
   - "{{ ansible_env.HOME }}/.cache/opencode"
   - "{{ ansible_env.HOME }}/.config/darktable"
   - "{{ ansible_env.HOME }}/.cache/darktable"
-  # Rust toolchain installed by the removed rust role (rustup in user space).
-  - "{{ ansible_env.HOME }}/.rustup"
-  - "{{ ansible_env.HOME }}/.cargo"
 
 # List of user-space search patterns to find and remove (become: false)
 autoremove_user_file_patterns: []
