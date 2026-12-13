@@ -1,0 +1,61 @@
+---
+- name: Check if Zig is installed
+  command: "{{ zig_dir }}/zig version"
+  register: zig_installed
+  ignore_errors: true
+  changed_when: false
+  become: false
+
+- name: Ensure .local directory exists
+  file:
+    path: "{{ ansible_env.HOME }}/.local"
+    state: directory
+    mode: '0755'
+  become: false
+
+- name: Download Zig
+  get_url:
+    url: "https://ziglang.org/download/{{ zig_version }}/zig-x86_64-linux-{{ zig_version }}.tar.xz"
+    dest: "/tmp/zig.tar.xz"
+  when: zig_installed.rc != 0 or zig_installed.stdout != zig_version
+  become: false
+
+# Remove the old toolchain so files from a previous version never mix with the new one.
+- name: Remove previous Zig toolchain
+  file:
+    path: "{{ zig_dir }}"
+    state: absent
+  when: zig_installed.rc != 0 or zig_installed.stdout != zig_version
+  become: false
+
+- name: Create Zig directory
+  file:
+    path: "{{ zig_dir }}"
+    state: directory
+    mode: '0755'
+  become: false
+
+- name: Extract Zig
+  unarchive:
+    src: "/tmp/zig.tar.xz"
+    dest: "{{ zig_dir }}"
+    remote_src: yes
+    extra_opts: ["--strip-components=1"]
+  when: zig_installed.rc != 0 or zig_installed.stdout != zig_version
+  become: false
+
+- name: Ensure Zig is in PATH via zshrc
+  blockinfile:
+    path: "{{ ansible_env.HOME }}/.zshrc"
+    marker: "# {mark} ZIG CONFIGURATION"
+    block: |
+      export PATH=$PATH:{{ zig_dir }}
+    state: present
+  become: false
+
+- name: Clean up Zig tarball
+  file:
+    path: "/tmp/zig.tar.xz"
+    state: absent
+  when: zig_installed.rc != 0 or zig_installed.stdout != zig_version
+  become: false

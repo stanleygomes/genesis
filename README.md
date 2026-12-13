@@ -36,7 +36,7 @@ This command will install `git`, `ansible`, clone this repository, and run the s
 ### What does this project do?
 
 - Manages system packages (Apt, Flatpak, Snap etc).
-- Configures development environments (Node.js with pnpm, Java, Python, Go, Rust, PHP).
+- Configures development environments (Node.js with pnpm, Java, Python, Go, Rust, Zig, PHP).
 - Installs and configures AI tools (Antigravity CLI, Claude CLI, AI Memory etc).
 - Setups CLI/TUI tools with desktop shortcuts (LazyDocker, etc).
 - Customizes the shell and terminal (Zsh with Oh My Zsh, Bash, aliases, GNOME Terminal settings).
@@ -184,6 +184,7 @@ Here is a list of all roles available in this repository:
 | `vlc`             | Installs VLC media player (local media and network streams such as RTSP cameras).                                                                             |
 | `vscode`          | Installs VS Code, syncs user settings/keybindings, and installs extensions.                                                                                   |
 | `zellij`          | Installs Zellij terminal multiplexer binary and configures shell integration.                                                                                 |
+| `zig`             | Installs the Zig compiler to `~/.local/zig` (pinned to the version Ghostty/libghostty requires). |
 | `zsh`             | Installs Zsh and Oh My Zsh, sets Zsh as default shell, and configures core aliases/functions.                                                                 |
 
 ---
@@ -198,7 +199,7 @@ This project organises roles into the following playbooks:
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, Rex, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust), and database tools.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, Rex, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools.
 
 ### 3. Custom Setup 1 (`custom1.yml`)
 

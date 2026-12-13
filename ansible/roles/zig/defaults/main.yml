@@ -1,0 +1,4 @@
+---
+# Ghostty (libghostty-vt) requires Zig >= 0.17.0 (minimum_zig_version in build.zig.zon).
+zig_version: "0.17.1"
+zig_dir: "{{ ansible_env.HOME }}/.local/zig"
