@@ -1,0 +1,39 @@
+---
+- name: Install native build dependencies for Rust crates
+  apt:
+    name: "{{ rust_build_packages }}"
+    state: present
+  become: true
+
+- name: Check if rustup is installed
+  command: "{{ ansible_env.HOME }}/.cargo/bin/rustup --version"
+  register: rustup_installed
+  ignore_errors: true
+  changed_when: false
+  become: false
+
+# rustup is the upstream-supported way to get a current toolchain; apt's rustc lags behind.
+- name: Install rustup
+  shell: |
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+      | sh -s -- -y --no-modify-path --default-toolchain {{ rust_toolchain }}
+  args:
+    executable: /bin/bash
+    creates: "{{ ansible_env.HOME }}/.cargo/bin/rustup"
+  when: rustup_installed.rc != 0
+  become: false
+
+- name: Ensure the default toolchain is installed
+  command: "{{ ansible_env.HOME }}/.cargo/bin/rustup default {{ rust_toolchain }}"
+  register: rustup_default
+  changed_when: "'installed' in rustup_default.stdout or 'installed' in rustup_default.stderr"
+  become: false
+
+- name: Ensure Cargo bin is in PATH via zshrc
+  blockinfile:
+    path: "{{ ansible_env.HOME }}/.zshrc"
+    marker: "# {mark} RUST CONFIGURATION"
+    block: |
+      export PATH=$PATH:{{ ansible_env.HOME }}/.cargo/bin
+    state: present
+  become: false

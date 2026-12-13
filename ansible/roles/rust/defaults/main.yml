@@ -1,0 +1,18 @@
+---
+rust_toolchain: "stable"
+# Native libraries that Rust GUI crates (GPUI, bindgen) link against.
+rust_build_packages:
+  - build-essential
+  - pkg-config
+  - cmake
+  - clang
+  - libxkbcommon-dev
+  - libxkbcommon-x11-dev
+  - libwayland-dev
+  - libvulkan-dev
+  - libfontconfig-dev
+  - libfreetype-dev
+  - libssl-dev
+  - libdbus-1-dev
+  - libzstd-dev
+  - libx11-xcb-dev

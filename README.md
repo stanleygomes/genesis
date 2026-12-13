@@ -36,7 +36,7 @@ This command will install `git`, `ansible`, clone this repository, and run the s
 ### What does this project do?
 
 - Manages system packages (Apt, Flatpak, Snap etc).
-- Configures development environments (Node.js with pnpm, Java, Python, Go, PHP).
+- Configures development environments (Node.js with pnpm, Java, Python, Go, Rust, PHP).
 - Installs and configures AI tools (Antigravity CLI, Claude CLI, AI Memory etc).
 - Setups CLI/TUI tools with desktop shortcuts (LazyDocker, etc).
 - Customizes the shell and terminal (Zsh with Oh My Zsh, Bash, aliases, GNOME Terminal settings).
@@ -175,6 +175,7 @@ Here is a list of all roles available in this repository:
 | `playwright`      | Installs Playwright's Chromium (browser + headless shell) for the user and its system libraries (`install-deps`). |
 | `python`          | Installs Python runtime dependencies, Astral `uv` tool, and Python 3.14.                                                                                      |
 | `rex`             | Installs Rex terminal multiplexer (`rex`) from the official Superlogical APT repository.                                                                     |
+| `rust`            | Installs Rust via `rustup` (stable) in `~/.cargo` plus the native libraries GUI crates link against (clang, xkbcommon, Wayland, Vulkan). |
 | `system`          | Installs GNOME Tweaks, Extension Manager and exiftool CR3 thumbnails for Nautilus.                                                                   |
 | `starship`        | Installs and configures Starship prompt for Bash and Zsh.                                                                                                     |
 | `terraform`       | Installs Terraform CLI tool from HashiCorp releases.                                                                                                          |
@@ -197,7 +198,7 @@ This project organises roles into the following playbooks:
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, Rex, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go), and database tools.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, Rex, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust), and database tools.
 
 ### 3. Custom Setup 1 (`custom1.yml`)
 
