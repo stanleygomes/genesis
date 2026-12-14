@@ -40,6 +40,7 @@
     - role: orca
       tags:
         - orca
+    - exodus
     - java
     - python
     - php

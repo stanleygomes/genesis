@@ -152,6 +152,7 @@ Here is a list of all roles available in this repository:
 | `dust`           | Installs dust (a modern, intuitive version of du written in Rust).                                                                                            |
 | `emulation`       | Installs RetroArch, PPSSPP and PCSX2 (Flatpak), the ES-DE game library frontend (AppImage) with RetroArch cores and per-console emulators preset, and sshfs to mount the Arkflix games. |
 | `evangelist`      | Displays a random biblical verse on terminal session launch using local genesis files.                                       |
+| `exodus`          | Installs Exodus (Linux desktop client for Rex) from the latest GitHub release via its one-line installer into `~/.local`; skips while no release is published. |
 | `eza`            | Installs and configures eza (a modern, feature-rich replacement for ls).                                                                                      |
 | `flameshot`       | Installs Flameshot screenshot tool and binds the Print Screen shortcut to it.                                                 |
 | `gcloud-cli`      | Installs Google Cloud CLI (`gcloud`) from Google's official APT repository.                                                                                   |
@@ -199,11 +200,11 @@ This project organises roles into the following playbooks:
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools, and the Exodus Rex client.
 
 ### 3. Labs Setup (`labs.yml`)
 
-> Target: Custom bundle containing browsers, Bruno, and databases.
+> Target: Custom bundle containing browsers, Bruno, databases, and the Exodus Rex client.
 
 ### Security & Validation
 

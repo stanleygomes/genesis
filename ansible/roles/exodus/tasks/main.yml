@@ -1,0 +1,42 @@
+---
+# Exodus is the Linux desktop client for Rex (Rust + GPUI). Its one-line
+# installer downloads the latest release, checks the sha256 and installs into
+# ~/.local without sudo. Updates are left to a manual rerun of the installer.
+- name: Check if Exodus is already installed
+  stat:
+    path: "{{ exodus_bin }}"
+  register: exodus_probe
+  become: false
+
+# Until the first release is published the installer has nothing to download:
+# probe it so the playbook skips Exodus instead of failing.
+- name: Find the latest Exodus release
+  uri:
+    url: "https://api.github.com/repos/{{ exodus_repo }}/releases/latest"
+    status_code: [200, 404]
+  register: exodus_release
+  become: false
+  # Read-only GET: run it in --check too, so the report below is real.
+  check_mode: false
+  when: not exodus_probe.stat.exists
+
+- name: Install Exodus via the one-line installer
+  shell: curl -fsSL {{ exodus_installer_url }} | bash
+  args:
+    executable: /bin/bash
+  environment:
+    # Rex comes from the rex role (minimal playbook), which may run later;
+    # Exodus starts the Rex server itself on first launch.
+    EXODUS_SKIP_REX_CHECK: "1"
+  become: false
+  when:
+    - not exodus_probe.stat.exists
+    - exodus_release.status | default(0) == 200
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Report that no Exodus release is published yet
+  debug:
+    msg: "No Exodus release published yet on {{ exodus_repo }}: skipping install."
+  when:
+    - not exodus_probe.stat.exists
+    - exodus_release.status | default(0) != 200

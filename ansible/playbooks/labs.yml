@@ -32,3 +32,4 @@
     - role: orca
       tags:
         - orca
+    - exodus
