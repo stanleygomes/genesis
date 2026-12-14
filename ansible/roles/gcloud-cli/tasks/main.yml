@@ -23,12 +23,14 @@
     state: directory
     mode: '0755'
   become: true
+  when: gcloud_check.rc != 0
 
 - name: Download Google Cloud GPG key
   # Always refresh the key so apt update never fails with NO_PUBKEY after rotation.
-  shell: curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --dearmor --yes -o /etc/apt/keyrings/cloud.google.gpg
+  shell: curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --dearmor --yes -o /etc/apt/keyrings/cloud.google.gpg && chmod 0644 /etc/apt/keyrings/cloud.google.gpg
   become: true
   changed_when: false
+  when: gcloud_check.rc != 0
 
 - name: Add Google Cloud CLI repository
   apt_repository:
@@ -37,6 +39,7 @@
     filename: google-cloud-sdk
     update_cache: no
   become: true
+  when: gcloud_check.rc != 0
 
 - name: Update apt cache manually (ignoring unreachable repos)
   shell: apt-get update || true

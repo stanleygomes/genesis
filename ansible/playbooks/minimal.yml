@@ -24,6 +24,7 @@
     - git
     - python
     - github-cli
+    - tailscale
     - cli-tools
     - playwright
     - zsh
@@ -40,10 +41,18 @@
     - atuin
     - tuicr
     - neovim
-    - antigravity-cli
+    - role: antigravity-cli
+      tags:
+        - antigravity-cli
+      when: install_antigravity_cli | default(true) | bool
     - claude-cli
     - role: agents
       tags:
         - agents
-    - herdr
+    - role: rex
+      tags:
+        - rex
+    - role: orca-cli
+      tags:
+        - orca-cli
     - ai-memory

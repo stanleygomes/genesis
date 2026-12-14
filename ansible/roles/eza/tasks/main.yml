@@ -2,16 +2,25 @@
 # eza is a modern, featured-rich replacement for 'ls' written in Rust.
 # We configure its official APT repository and install the eza package.
 
+- name: Check if eza is installed
+  command: dpkg -s eza
+  register: eza_check
+  ignore_errors: true
+  changed_when: false
+  become: false
+
 - name: Create directory for eza key
   file:
     path: /etc/apt/keyrings
     state: directory
     mode: "0755"
   become: true
+  when: eza_check.rc != 0
 
 - name: Add eza GPG key
-  shell: curl -fsSL https://raw.githubusercontent.com/eza-community/eza/main/deb.asc | gpg --dearmor --yes -o /etc/apt/keyrings/gierens.gpg
+  shell: curl -fsSL https://raw.githubusercontent.com/eza-community/eza/main/deb.asc | gpg --dearmor --yes -o /etc/apt/keyrings/gierens.gpg && chmod 0644 /etc/apt/keyrings/gierens.gpg
   become: true
+  when: eza_check.rc != 0
 
 - name: Add eza repository
   apt_repository:
@@ -20,17 +29,20 @@
     filename: gierens
     update_cache: no
   become: true
+  when: eza_check.rc != 0
 
 - name: Update apt cache manually (ignoring unreachable repos)
   shell: apt-get update || true
   become: true
   changed_when: false
+  when: eza_check.rc != 0
 
 - name: Install eza
   apt:
     name: eza
     state: present
   become: true
+  when: eza_check.rc != 0
 
 - name: Add eza aliases to .zshrc
   blockinfile:

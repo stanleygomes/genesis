@@ -1,18 +1,7 @@
 ---
-- name: Install libfuse2 for AppImage support
-  apt:
-    name: libfuse2
-    state: present
-  become: true
-
-- name: Download Orca AppImage
-  get_url:
-    url: "{{ orca_appimage_url }}"
-    dest: "{{ orca_bin_path }}"
-    mode: '0755'
-    owner: root
-    group: root
-  become: true
+- name: Install Orca CLI binary
+  include_role:
+    name: orca-cli
 
 - name: Ensure user icons directory exists
   file:
@@ -77,6 +66,20 @@
     version: master
     update: true
     force: true
+  become: false
+
+- name: Ensure Orca user directory exists
+  file:
+    path: "{{ ansible_env.HOME }}/.orca"
+    state: directory
+    mode: '0755'
+  become: false
+
+- name: Sync Orca keybindings
+  copy:
+    src: keybindings.json
+    dest: "{{ ansible_env.HOME }}/.orca/keybindings.json"
+    mode: '0644'
   become: false
 
 

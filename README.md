@@ -120,7 +120,7 @@ Log out and back in when the run reports newly installed GNOME extensions. Snipp
 ⚙️ ansible/            # Ansible configuration and deployment files
   ├── configs/         # Specific tool configurations (VS Code, agy, etc.)
   ├── group_vars/      # Global configuration variables (all.yml)
-  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, custom1.yml)
+  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml)
   ├── roles/           # Modular Ansible roles (zsh, docker, etc.)
   ├── ansible.cfg      # Ansible configuration settings
   └── inventory        # Ansible host definition (localhost)
@@ -161,23 +161,23 @@ Here is a list of all roles available in this repository:
 | `gnome_desktop`   | Consolidates GNOME desktop visual/UX setup: Isle Dynamic Island (`.deb` + `isled`; replaces a leftover Patmos fork copy in `~/.local` with the official release), Vicinae launcher in `~/.local` on the Super key (`vicinae.service`, `super-key@tommimon.github.com` and `vicinae@dagimg-dot` GNOME extensions), Inter font (`fonts-inter`), WhiteSur icon theme, macOS cursor theme (`ful1e5/apple_cursor` + `~/.icons/default/index.theme` fallback), native `org.gnome.desktop.interface` settings (`accent-color`, fonts, icons, cursor, `enable-hot-corners`), and optional `Just Perfection` preferences (`startup-status`, `animation` when installed). |
 | `go`              | Installs Go language runtime and `golangci-lint` to `~/.local/go`.                                                                                            |
 | `google-chrome`   | Installs Google Chrome web browser.                                                                                                                           |
-| `herdr`           | Installs Herdr terminal multiplexer for AI coding agents and configures default settings.                                                                      |
 | `java`            | Installs SDKMAN and configures Java development dependencies.                                                                                                 |
 | `mongodb-compass` | Installs MongoDB Compass GUI client.                                                                                                                          |
 | `mongosh`         | Installs MongoDB Shell (`mongosh`) and configures `mongo-connect` credential management script.                                                               |
 | `neovim`          | Installs latest Neovim editor via its official AppImage (including `libfuse2`), configuring it with `lazy.nvim` and plugins (Gruvbox, Telescope, Treesitter). |
-| `nocturne`        | Installs Nocturne ambient sound and music player application via Flatpak.                                                                                     |
 | `node`            | Installs NVM, Node.js runtime, and the `pnpm` package manager.                                                                                                |
 | `openspec`        | Installs OpenSpec CLI (`@fission-ai/openspec`) globally via NPM.                                                                                              |
+| `orca-cli`        | Installs the Orca CLI / headless runtime binary (`/usr/local/bin/orca` AppImage + `libfuse2`).                                                               |
 | `orca`            | Installs Orca via AppImage and clones or updates plugins in `~/.config/orca-plugins`, discarding tracked local changes. Links each Orca bot's `SOUL.md` to the matching folder in `~/projects/solomon/bots` (create the bot in Orca with that name first). |
 | `oxker`           | Installs oxker TUI binary for Docker container monitoring and aliases `docker ps`.                                                                            |
 | `php`             | Installs PHP runtime, extensions, and Composer package manager.                                                                                               |
 | `playwright`      | Installs Playwright's Chromium (browser + headless shell) for the user and its system libraries (`install-deps`). |
 | `python`          | Installs Python runtime dependencies, Astral `uv` tool, and Python 3.14.                                                                                      |
-| `rex`             | Installs Rex terminal multiplexer (`rex`) from the official Superlogical APT repository.                                                                     |
+| `rex`             | Installs Rex terminal multiplexer (`rex`) from the official Superlogical APT repository and enables the personal `rex.socket` server (`rex server install`). |
 | `rust`            | Installs Rust via `rustup` (stable) in `~/.cargo` plus the native libraries GUI crates link against (clang, xkbcommon, Wayland, Vulkan). |
 | `system`          | Installs GNOME Tweaks, Extension Manager and exiftool CR3 thumbnails for Nautilus.                                                                   |
 | `starship`        | Installs and configures Starship prompt for Bash and Zsh.                                                                                                     |
+| `tailscale`       | Installs Tailscale from its official APT repository and enables `tailscaled` (login stays manual: `sudo tailscale up`).                                      |
 | `terraform`       | Installs Terraform CLI tool from HashiCorp releases.                                                                                                          |
 | `todoist-cli`     | Installs the official Todoist CLI (`td`, `@doist/todoist-cli`) globally via NPM (depends on `node`).                                                           |
 | `tuicr`           | Installs tuicr (Terminal UI for Code Reviews).                                                                                                               |
@@ -195,13 +195,19 @@ This project organises roles into the following playbooks:
 
 ### 1. Minimal Configuration (`minimal.yml`)
 
-> Target: Lean workstation baseline — Git, GitHub CLI, Docker, Terraform, Google Cloud CLI, Todoist CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Herdr, Zellij, Antigravity CLI, Claude CLI, AI Memory, the `diluvio` disk cleanup command, and the `evangelist` biblical verse display.
+> Target: Lean workstation baseline — Git, GitHub CLI, Tailscale, Docker, Terraform, Google Cloud CLI, Todoist CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Zellij, Rex (`rex server install`), Orca CLI (`orca serve`), Antigravity CLI, Claude CLI, AI Memory, the `diluvio` disk cleanup command, and the `evangelist` biblical verse display.
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, Rex, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools.
 
-### 3. Custom Setup 1 (`custom1.yml`)
+### 3. Labs Setup (`labs.yml`)
 
-> Target: Custom bundle containing browsers, Bruno, databases, and Nocturne.
+> Target: Custom bundle containing browsers, Bruno, and databases.
+
+### Security & Validation
+
+- `make check`: runs `gitleaks` (`make secrets`) and Ansible dry-run (`--check`).
+- `make secrets`: scans the repository and git history with `gitleaks`.
+- `make hooks`: installs the `gitleaks protect --staged` pre-commit hook.
 

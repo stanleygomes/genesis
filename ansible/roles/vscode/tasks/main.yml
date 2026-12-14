@@ -28,9 +28,10 @@
   # Always refresh the key so apt update never fails with NO_PUBKEY.
   # Use the same path VS Code's own installer registers (/etc/apt/keyrings/packages.microsoft.gpg)
   # to avoid a Signed-By conflict when the repo entry already exists.
-  shell: curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor --yes -o /etc/apt/keyrings/packages.microsoft.gpg
+  shell: curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor --yes -o /etc/apt/keyrings/packages.microsoft.gpg && chmod 0644 /etc/apt/keyrings/packages.microsoft.gpg
   become: true
   changed_when: false
+  when: vscode_check.rc != 0
 
 - name: Find a VS Code repository not written by genesis
   # O pacote do VS Code (2025+) grava o próprio vscode.sources com outra chave
@@ -44,13 +45,16 @@
   changed_when: false
   check_mode: false
   become: false
+  when: vscode_check.rc != 0
 
 - name: Remove genesis VS Code repository when another one exists
   file:
     path: /etc/apt/sources.list.d/vscode.list
     state: absent
   become: true
-  when: vscode_other_repo.stdout | length > 0
+  when:
+    - vscode_check.rc != 0
+    - vscode_other_repo.stdout | length > 0
 
 - name: Add VS Code repository
   apt_repository:
@@ -59,7 +63,9 @@
     filename: vscode
     update_cache: no
   become: true
-  when: vscode_other_repo.stdout | length == 0
+  when:
+    - vscode_check.rc != 0
+    - vscode_other_repo.stdout | length == 0
 
 - name: Update apt cache manually (ignoring unreachable repos)
   shell: apt-get update || true

@@ -1,5 +1,5 @@
 ---
-- name: My Custom Setup 1
+- name: Labs Setup
   hosts: localhost
   connection: local
   become: true
@@ -22,7 +22,6 @@
     - mongosh
     - dbeaver
     - bruno
-    - nocturne
     - java
     - python
     - openspec

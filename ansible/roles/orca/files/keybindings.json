@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "keybindings": {},
+  "platforms": {
+    "darwin": {},
+    "linux": {
+      "worktree.palette": [
+        "Mod+K"
+      ]
+    },
+    "win32": {}
+  },
+  "migrations": {
+    "legacySettings": "done"
+  }
+}

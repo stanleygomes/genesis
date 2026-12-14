@@ -10,7 +10,8 @@ autoremove_apt_packages:
 
 
 # List of Flatpak packages to remove
-autoremove_flatpak_packages: []
+autoremove_flatpak_packages:
+  - com.jeffser.Nocturne
 
 # List of Snap packages to remove
 autoremove_snap_packages: []
@@ -33,6 +34,7 @@ autoremove_desktop_entries:
   - antigravity-ide.desktop
   - antigravity-url-handler.desktop
   - claude.desktop
+  - com.jeffser.Nocturne.desktop
   - com.mitchellh.ghostty.desktop
   - ghostty.desktop
   - openbot.desktop
@@ -75,6 +77,8 @@ autoremove_user_paths:
   - "{{ ansible_env.HOME }}/.cache/opencode"
   - "{{ ansible_env.HOME }}/.config/darktable"
   - "{{ ansible_env.HOME }}/.cache/darktable"
+  - "{{ ansible_env.HOME }}/.local/share/icons/hicolor/scalable/apps/com.jeffser.Nocturne.svg"
+  - "{{ ansible_env.HOME }}/.var/app/com.jeffser.Nocturne"
 
 # List of user-space search patterns to find and remove (become: false)
 autoremove_user_file_patterns: []

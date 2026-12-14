@@ -26,14 +26,14 @@ This repository manages Ansible-based setup for a Linux workstation. Keep change
 
 ## Variables and Defaults
 
-- Put shared values in [ansible/group_vars/all.yml](file:///home/stanley/projects/genesis/ansible/group_vars/all.yml).
+- Put shared values in [ansible/group_vars/all.yml](ansible/group_vars/all.yml).
 - Put role-specific defaults in `ansible/roles/<name>/defaults/main.yml`.
 - Keep role variables and defaults close to the role that uses them.
 
 ## Maintaining Ansible Roles
 
 When refactoring, debugging, or improving roles:
-- **Scope**: Trace inputs in `ansible/roles/<name>/defaults/main.yml`, tasks in `ansible/roles/<name>/tasks/main.yml`, and shared variables in [ansible/group_vars/all.yml](file:///home/stanley/projects/genesis/ansible/group_vars/all.yml).
+- **Scope**: Trace inputs in `ansible/roles/<name>/defaults/main.yml`, tasks in `ansible/roles/<name>/tasks/main.yml`, and shared variables in [ansible/group_vars/all.yml](ansible/group_vars/all.yml).
 - **Structure**: Tasks should have clear purposes (probe, install, configure, validate). Use `ignore_errors: true` only on probes.
 - **Idempotency**: Use `creates:` (for shell/command) or `stat:` checks to skip completed tasks.
 - **Documentation**: Write comments to explain *why* a task exists rather than *what* it does.
@@ -52,6 +52,6 @@ When refactoring, debugging, or improving roles:
 ## Documentation Maintenance
 
 When adding, deleting, renaming, or modifying the purpose of roles or playbooks:
-- Always update the **Available Roles** table and the **Playbooks & Mapped Roles** list in [README.md](file:///home/stanley/projects/genesis/README.md).
+- Always update the **Available Roles** table and the **Playbooks & Mapped Roles** list in [README.md](README.md).
 - Keep descriptions brief and accurate.
 - Maintain formatting, ordering alphabetically in the roles table.

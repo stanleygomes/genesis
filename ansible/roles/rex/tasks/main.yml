@@ -17,3 +17,47 @@
   when: rex_probe.rc != 0
   become: true
   ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Check if Rex user socket is enabled
+  command: systemctl --user is-enabled rex.socket
+  register: rex_socket_probe
+  changed_when: false
+  failed_when: false
+  become: false
+
+- name: Install Rex systemd user server
+  command: rex server install
+  when: rex_socket_probe.rc != 0
+  become: false
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Ensure Rex systemd drop-in directory exists
+  file:
+    path: "{{ ansible_env.HOME }}/.config/systemd/user/rex.service.d"
+    state: directory
+    mode: "0755"
+  become: false
+
+- name: Keep Tailscale enabled on Rex service restarts
+  copy:
+    dest: "{{ ansible_env.HOME }}/.config/systemd/user/rex.service.d/tailscale.conf"
+    mode: "0644"
+    content: |
+      [Service]
+      ExecStart=
+      ExecStart=/usr/bin/rex server run --log-format text --tailscale
+  register: rex_tailscale_dropin
+  become: false
+
+- name: Reload systemd user daemon after Rex drop-in change
+  command: systemctl --user daemon-reload
+  when: rex_tailscale_dropin.changed
+  become: false
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Enable and start Rex user service on boot
+  command: systemctl --user enable --now rex.service
+  register: rex_service_enable
+  changed_when: "'Created symlink' in rex_service_enable.stderr or 'Created symlink' in rex_service_enable.stdout"
+  become: false
+  ignore_errors: "{{ ansible_check_mode }}"

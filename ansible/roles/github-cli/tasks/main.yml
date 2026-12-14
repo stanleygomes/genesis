@@ -15,6 +15,7 @@
     state: directory
     mode: '0755'
   become: true
+  when: gh_check.rc != 0
 
 - name: Download GitHub CLI GPG key
   # Always refresh the key so apt update never fails with NO_PUBKEY after rotation.
@@ -25,6 +26,7 @@
     force: true
   become: true
   changed_when: false
+  when: gh_check.rc != 0
 
 - name: Add GitHub CLI repository
   apt_repository:
@@ -33,6 +35,7 @@
     filename: github-cli
     update_cache: no
   become: true
+  when: gh_check.rc != 0
 
 - name: Update apt cache manually (ignoring unreachable repos)
   shell: apt-get update || true

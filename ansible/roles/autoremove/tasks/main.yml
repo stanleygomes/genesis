@@ -16,13 +16,24 @@
   when: autoremove_apt_packages | default([]) | length > 0
 
 # === FLATPAK PACKAGES ===
+- name: Check if flatpak is available
+  ansible.builtin.command: which flatpak
+  register: autoremove_flatpak_check
+  failed_when: false
+  changed_when: false
+  check_mode: false
+  become: false
+  when: autoremove_flatpak_packages | default([]) | length > 0
+
 - name: Remove Flatpak packages
   community.general.flatpak:
     name: "{{ item }}"
     state: absent
   loop: "{{ autoremove_flatpak_packages | default([]) }}"
   become: true
-  when: autoremove_flatpak_packages | default([]) | length > 0
+  when:
+    - autoremove_flatpak_packages | default([]) | length > 0
+    - autoremove_flatpak_check.rc == 0
 
 # === SNAP PACKAGES ===
 - name: Remove Snap packages

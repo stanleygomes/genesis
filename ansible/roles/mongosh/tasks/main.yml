@@ -24,7 +24,7 @@
 
 - name: Copy mongo-connect credentials configuration template
   copy:
-    src: "{{ playbook_dir }}/../configs/mongosh/.env"
+    src: "{{ playbook_dir }}/../configs/mongosh/.env.example"
     dest: "{{ ansible_env.HOME }}/.config/mongodb/.env"
     mode: '0600'
     force: no

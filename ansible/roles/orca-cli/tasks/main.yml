@@ -1,0 +1,15 @@
+---
+- name: Install libfuse2 for AppImage support
+  apt:
+    name: libfuse2
+    state: present
+  become: true
+
+- name: Download Orca CLI AppImage
+  get_url:
+    url: "{{ orca_appimage_url }}"
+    dest: "{{ orca_bin_path }}"
+    mode: '0755'
+    owner: root
+    group: root
+  become: true

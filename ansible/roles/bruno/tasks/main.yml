@@ -1,16 +1,25 @@
 ---
+- name: Check if Bruno is installed
+  command: dpkg -s bruno
+  register: bruno_check
+  ignore_errors: true
+  changed_when: false
+  become: false
+
 - name: Ensure /etc/apt/keyrings exists
   file:
     path: /etc/apt/keyrings
     state: directory
     mode: '0755'
   become: true
+  when: bruno_check.rc != 0
 
 - name: Add Bruno GPG key
-  command: gpg --no-default-keyring --keyring /etc/apt/keyrings/bruno.gpg --keyserver keyserver.ubuntu.com --recv-keys 9FA6017ECABE0266
+  shell: gpg --no-default-keyring --keyring /etc/apt/keyrings/bruno.gpg --keyserver keyserver.ubuntu.com --recv-keys 9FA6017ECABE0266 && chmod 0644 /etc/apt/keyrings/bruno.gpg
   args:
     creates: /etc/apt/keyrings/bruno.gpg
   become: true
+  when: bruno_check.rc != 0
 
 - name: Add Bruno APT repository
   apt_repository:
@@ -19,14 +28,17 @@
     filename: bruno
     update_cache: no
   become: true
+  when: bruno_check.rc != 0
 
 - name: Update apt cache manually (ignoring unreachable repos)
   shell: apt-get update || true
   become: true
   changed_when: false
+  when: bruno_check.rc != 0
 
 - name: Install Bruno
   apt:
     name: bruno
     state: present
   become: true
+  when: bruno_check.rc != 0

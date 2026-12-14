@@ -34,17 +34,12 @@
     - role: ai-jail
       tags:
         - ai-jail
-    - herdr
-    - nocturne
     - artcraft
     - vlc
     - emulation
     - role: orca
       tags:
         - orca
-    - role: rex
-      tags:
-        - rex
     - java
     - python
     - php

@@ -229,9 +229,28 @@ done
 
 # 6. Run the playbooks
 echo "🚀 Running playbooks: ${playbook_files[*]}"
-cd ansible
-ansible-playbook -i inventory "${playbook_files[@]}" \
-    -e "git_user_name=${git_user_name}" \
-    -e "git_user_email=${git_user_email}"
+(
+    cd ansible
+    ansible-playbook -i inventory "${playbook_files[@]}" \
+        -e "git_user_name=${git_user_name}" \
+        -e "git_user_email=${git_user_email}"
+)
 
-echo "✨ Setup complete!"
+# 7. Install standalone genesis CLI wrapper in ~/.local/bin/genesis
+mkdir -p "$HOME/.local/bin"
+cat > "$HOME/.local/bin/genesis" <<'CLI'
+#!/bin/bash
+set -e
+GENESIS_DIR="${GENESIS_DIR:-$HOME/.config/genesis}"
+if [ -x "$GENESIS_DIR/bootstrap.sh" ]; then
+    exec bash "$GENESIS_DIR/bootstrap.sh" "$@"
+fi
+exec bash -c 'curl -fsSL https://raw.githubusercontent.com/stanleygomes/genesis/refs/heads/master/bootstrap.sh | bash -s -- "$@"' _ "$@"
+CLI
+chmod +x "$HOME/.local/bin/genesis"
+
+if [ -f "$TARGET_DIR/POST_INSTALL.md" ] && [ -f "$TARGET_DIR/render_md.py" ] && command -v python3 >/dev/null 2>&1; then
+    python3 "$TARGET_DIR/render_md.py" "$TARGET_DIR/POST_INSTALL.md" || true
+fi
+
+echo "✨ Setup complete! Use 'genesis update' to update later."
