@@ -15,7 +15,7 @@
   when: bruno_check.rc != 0
 
 - name: Add Bruno GPG key
-  shell: gpg --no-default-keyring --keyring /etc/apt/keyrings/bruno.gpg --keyserver keyserver.ubuntu.com --recv-keys 9FA6017ECABE0266 && chmod 0644 /etc/apt/keyrings/bruno.gpg
+  shell: curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x9FA6017ECABE0266" | gpg --dearmor --yes -o /etc/apt/keyrings/bruno.gpg && chmod 0644 /etc/apt/keyrings/bruno.gpg
   args:
     creates: /etc/apt/keyrings/bruno.gpg
   become: true
