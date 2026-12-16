@@ -10,9 +10,9 @@
 
 # Until the first release is published the installer has nothing to download:
 # probe it so the playbook skips Exodus instead of failing.
-- name: Find the latest Exodus release
+- name: Find the latest Exodus release (including pre-releases)
   uri:
-    url: "https://api.github.com/repos/{{ exodus_repo }}/releases/latest"
+    url: "https://api.github.com/repos/{{ exodus_repo }}/releases?per_page=1"
     status_code: [200, 404]
   register: exodus_release
   become: false
@@ -28,10 +28,12 @@
     # Rex comes from the rex role (minimal playbook), which may run later;
     # Exodus starts the Rex server itself on first launch.
     EXODUS_SKIP_REX_CHECK: "1"
+    EXODUS_VERSION: "{{ exodus_release.json[0].tag_name }}"
   become: false
   when:
     - not exodus_probe.stat.exists
     - exodus_release.status | default(0) == 200
+    - (exodus_release.json | default([]) | length) > 0
   ignore_errors: "{{ ansible_check_mode }}"
 
 - name: Report that no Exodus release is published yet
@@ -39,4 +41,4 @@
     msg: "No Exodus release published yet on {{ exodus_repo }}: skipping install."
   when:
     - not exodus_probe.stat.exists
-    - exodus_release.status | default(0) != 200
+    - (exodus_release.status | default(0) != 200) or ((exodus_release.json | default([]) | length) == 0)
