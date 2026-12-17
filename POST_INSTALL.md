@@ -43,5 +43,4 @@ atuin login && atuin sync   # opcional: sincronizar histórico de comandos
 ## 5. Desktop e Solomon (se aplicável)
 
 - **GNOME (Isle / Vicinae):** faça **logout e login** na sessão gráfica para carregar extensões novas.
-- **Orca:** crie os bots no Orca com os mesmos nomes de `~/projects/solomon/bots/` e rode `genesis update desktop` para vincular os `SOUL.md`.
 - **Docker:** se acabou de instalar, faça logout/login para aplicar o grupo `docker` sem `sudo`.
