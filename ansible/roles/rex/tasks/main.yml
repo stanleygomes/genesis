@@ -36,6 +36,7 @@
     path: "{{ ansible_env.HOME }}/.config/systemd/user/rex.service.d"
     state: directory
     mode: "0755"
+  when: install_tailscale | default(true) | bool
   become: false
 
 - name: Keep Tailscale enabled on Rex service restarts
@@ -47,11 +48,12 @@
       ExecStart=
       ExecStart=/usr/bin/rex server run --log-format text --tailscale
   register: rex_tailscale_dropin
+  when: install_tailscale | default(true) | bool
   become: false
 
 - name: Reload systemd user daemon after Rex drop-in change
   command: systemctl --user daemon-reload
-  when: rex_tailscale_dropin.changed
+  when: rex_tailscale_dropin.changed | default(false)
   become: false
   ignore_errors: "{{ ansible_check_mode }}"
 

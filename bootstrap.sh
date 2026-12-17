@@ -223,8 +223,12 @@ else
 fi
 
 playbook_files=()
+extra_vars=()
 for pb in "${selected_playbooks[@]}"; do
     playbook_files+=("playbooks/${pb}.yml")
+    if [ "$pb" = "labs" ]; then
+        extra_vars+=(-e "install_tailscale=false")
+    fi
 done
 
 # 6. Run the playbooks
@@ -233,7 +237,8 @@ echo "🚀 Running playbooks: ${playbook_files[*]}"
     cd ansible
     ansible-playbook -i inventory "${playbook_files[@]}" \
         -e "git_user_name=${git_user_name}" \
-        -e "git_user_email=${git_user_email}"
+        -e "git_user_email=${git_user_email}" \
+        "${extra_vars[@]}"
 )
 
 # 7. Install standalone genesis CLI wrapper in ~/.local/bin/genesis

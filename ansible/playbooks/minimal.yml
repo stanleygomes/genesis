@@ -24,7 +24,10 @@
     - git
     - python
     - github-cli
-    - tailscale
+    - role: tailscale
+      tags:
+        - tailscale
+      when: install_tailscale | default(true) | bool
     - cli-tools
     - playwright
     - zsh
