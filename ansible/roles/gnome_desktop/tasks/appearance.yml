@@ -408,6 +408,20 @@
   become: false
   when: gnome_desktop_gnome_tools_check.rc == 0
 
+- name: Ensure user icons directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.local/share/icons"
+    state: directory
+    mode: "0755"
+  become: false
+
+- name: Copy Logo Menu custom icon
+  ansible.builtin.copy:
+    src: solomon-white.png
+    dest: "{{ ansible_env.HOME }}/.local/share/icons/solomon-white.png"
+    mode: "0644"
+  become: false
+
 - name: Check if extension schemas directories exist
   ansible.builtin.stat:
     path: "{{ item.schemas_dir }}"

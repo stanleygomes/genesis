@@ -156,7 +156,7 @@ gnome_desktop_extension_settings:
     schema_id: org.gnome.shell.extensions.logo-menu
     schemas_dir: "{{ ansible_env.HOME }}/.local/share/gnome-shell/extensions/logomenu@aryan_k/schemas"
     settings:
-      custom-icon-path: "{{ ansible_env.HOME }}/projects/solomon/bots/solomon/solomon-white.png"
+      custom-icon-path: "{{ ansible_env.HOME }}/.local/share/icons/solomon-white.png"
       menu-button-icon-image: 15
       menu-button-icon-size: 26
       symbolic-icon: true
