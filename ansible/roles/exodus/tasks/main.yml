@@ -1,26 +1,50 @@
 ---
 # Exodus is the Linux desktop client for Rex (Rust + GPUI). Its one-line
-# installer downloads the latest release, checks the sha256 and installs into
-# ~/.local without sudo. Updates are left to a manual rerun of the installer.
+# installer downloads a release, checks the sha256 and installs into ~/.local
+# without sudo. Rerunning the role updates it: the installed version
+# (`exodus --version`) is compared with the latest release.
 - name: Check if Exodus is already installed
   stat:
     path: "{{ exodus_bin }}"
   register: exodus_probe
   become: false
 
-# Until the first release is published the installer has nothing to download:
-# probe it so the playbook skips Exodus instead of failing.
+# Builds before v1.0.0-beta.10 have no --version and exit with an error: the
+# empty answer reads as "outdated", so they get updated too. It only parses
+# the flag and exits, never opens the window.
+- name: Read the installed Exodus version
+  command: "{{ exodus_bin }} --version"
+  register: exodus_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: false
+  when: exodus_probe.stat.exists
+
+# Until the first release is published the installer has nothing to download;
+# without network or over the API rate limit there is nothing to compare: skip
+# Exodus instead of failing the playbook.
 - name: Find the latest Exodus release (including pre-releases)
   uri:
     url: "https://api.github.com/repos/{{ exodus_repo }}/releases?per_page=1"
-    status_code: [200, 404]
+    status_code: [200, 403, 404]
   register: exodus_release
   become: false
   # Read-only GET: run it in --check too, so the report below is real.
   check_mode: false
-  when: not exodus_probe.stat.exists
+  ignore_errors: true
 
-- name: Install Exodus via the one-line installer
+- name: Compare the installed Exodus with the latest release
+  set_fact:
+    exodus_latest: >-
+      {{ (exodus_release.json[0].tag_name | regex_replace('^v', ''))
+         if (exodus_release.status | default(0) == 200
+             and (exodus_release.json | default([]) | length) > 0)
+         else '' }}
+    exodus_current: >-
+      {{ exodus_installed.stdout | default('') | regex_replace('^exodus\s+', '') | trim }}
+
+- name: Install or update Exodus via the one-line installer
   shell: curl -fsSL {{ exodus_installer_url }} | bash
   args:
     executable: /bin/bash
@@ -28,17 +52,16 @@
     # Rex comes from the rex role (minimal playbook), which may run later;
     # Exodus starts the Rex server itself on first launch.
     EXODUS_SKIP_REX_CHECK: "1"
-    EXODUS_VERSION: "{{ exodus_release.json[0].tag_name }}"
+    EXODUS_VERSION: "v{{ exodus_latest }}"
   become: false
   when:
-    - not exodus_probe.stat.exists
-    - exodus_release.status | default(0) == 200
-    - (exodus_release.json | default([]) | length) > 0
+    - exodus_latest | length > 0
+    - exodus_current != exodus_latest
   ignore_errors: "{{ ansible_check_mode }}"
 
-- name: Report that no Exodus release is published yet
+- name: Report that Exodus could not be checked
   debug:
-    msg: "No Exodus release published yet on {{ exodus_repo }}: skipping install."
-  when:
-    - not exodus_probe.stat.exists
-    - (exodus_release.status | default(0) != 200) or ((exodus_release.json | default([]) | length) == 0)
+    msg: >-
+      Could not read the latest Exodus release on {{ exodus_repo }}
+      (none published yet, offline or rate limited): skipping install/update.
+  when: exodus_latest | length == 0

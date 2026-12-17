@@ -152,7 +152,7 @@ Here is a list of all roles available in this repository:
 | `dust`           | Installs dust (a modern, intuitive version of du written in Rust).                                                                                            |
 | `emulation`       | Installs RetroArch, PPSSPP and PCSX2 (Flatpak), the ES-DE game library frontend (AppImage) with RetroArch cores and per-console emulators preset, and sshfs to mount the Arkflix games. |
 | `evangelist`      | Displays a random biblical verse on terminal session launch using local genesis files.                                       |
-| `exodus`          | Installs Exodus (Linux desktop client for Rex) from the latest GitHub release via its one-line installer into `~/.local`; skips while no release is published. |
+| `exodus`          | Installs Exodus (Linux desktop client for Rex) from the latest GitHub release via its one-line installer into `~/.local`, and updates it when `exodus --version` differs from that release; skips while no release is published. |
 | `eza`            | Installs and configures eza (a modern, feature-rich replacement for ls).                                                                                      |
 | `flameshot`       | Installs Flameshot screenshot tool and binds the Print Screen shortcut to it.                                                 |
 | `gcloud-cli`      | Installs Google Cloud CLI (`gcloud`) from Google's official APT repository.                                                                                   |
