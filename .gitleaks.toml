@@ -1,6 +1,6 @@
 # Repositório público: além dos segredos (regras padrão do gitleaks), barra dado
-# que identifica pessoa ou máquina. Termos pessoais (host da VPS, telefone, nome)
-# NÃO vão aqui: ficam em ~/.config/genesis/gitleaks-private.toml, fora do git.
+# que identifica pessoa ou máquina. Nunca liste aqui um valor pessoal exato: este
+# arquivo também é público.
 title = "genesis"
 
 [extend]

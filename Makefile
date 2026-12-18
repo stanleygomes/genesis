@@ -12,7 +12,7 @@ help:
 	@echo "make run       - Run the playbook (default: CONFIG=desktop)"
 	@echo "                 Usage: make run CONFIG=\"bash desktop\""
 	@echo "make check     - Scan secrets (gitleaks) and run Ansible in dry-run mode"
-	@echo "make secrets   - Scan git history with gitleaks (repo + private rules)"
+	@echo "make secrets   - Scan git history with gitleaks"
 	@echo "make hooks     - Turn on gitleaks pre-commit/pre-push hooks"
 	@echo "make syntax    - Check playbook syntax"
 	@echo "make list      - List all tasks"

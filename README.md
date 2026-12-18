@@ -209,8 +209,7 @@ This project organises roles into the following playbooks:
 ### Security & Validation
 
 - `make check`: runs `gitleaks` (`make secrets`) and Ansible dry-run (`--check`).
-- `make secrets`: scans the git history with `gitleaks` (`.gitleaks.toml` plus the
-  private rules in `~/.config/genesis/gitleaks-private.toml`, kept out of git).
+- `make secrets`: scans the git history with `gitleaks` (rules in `.gitleaks.toml`).
 - `make hooks`: points git at `.githooks` (pre-commit + pre-push, fail closed: no
   `gitleaks`, no commit). `make run`/`check` turn it on; CI rescans every push.
   Besides secrets, it blocks IPs, emails, phone numbers and `*.ts.net` hosts.
