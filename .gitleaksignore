@@ -1,0 +1,6 @@
+# Achados antigos já conferidos (2026-12-18): email do autor e do Let's Encrypt
+# e domínios públicos do Arkflix, sem segredo. Novo achado não entra aqui sem revisão.
+9ba32a9e5f4f3d500136fca8232669a5ebd4b514:ansible/configs/arkflix/.env:email-address:5
+c0e8796757080054d3f4fcda86f92c9e977bf19c:ansible/configs/arkflix/.env:email-address:4
+adb27784d8b5466e50a9bdc6e45a8fe8eb85b557:group_vars/all.yml:email-address:6
+08494917c3b403b4c0f6ce6d55f86693c3545469:roles/git/vars/main.yml:email-address:3

@@ -1,0 +1,55 @@
+# Repositório público: além dos segredos (regras padrão do gitleaks), barra dado
+# que identifica pessoa ou máquina. Termos pessoais (host da VPS, telefone, nome)
+# NÃO vão aqui: ficam em ~/.config/genesis/gitleaks-private.toml, fora do git.
+title = "genesis"
+
+[extend]
+useDefault = true
+
+# Bytes de imagem casam com regex por acaso (ex.: "x@y.zz" num .webp).
+[[allowlists]]
+description = "imagens binárias"
+paths = ['''(?i)\.(?:png|jpe?g|webp|gif|ico|bmp)$''']
+
+[[rules]]
+id = "ipv4-address"
+description = "Endereço IPv4 (só loopback, 0.0.0.0 e faixas de documentação passam)"
+regex = '''\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''^127\.''',
+  '''^0\.0\.0\.0$''',
+  '''^255\.''',
+  '''^192\.0\.2\.''',
+  '''^198\.51\.100\.''',
+  '''^203\.0\.113\.''',
+]
+
+[[rules]]
+id = "email-address"
+description = "Email (só domínios de exemplo, noreply e IDs de extensão passam)"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''@example\.(?:com|org|net)$''',
+  '''@exemplo\.com(?:\.br)?$''',
+  '''^noreply@''',
+  '''@users\.noreply\.github\.com$''',
+  '''^git@github\.com$''',
+  # IDs de extensões do GNOME Shell (formato nome@autor.dominio)
+  '''^[a-z0-9.-]+@[a-z0-9.-]+\.github\.(?:io|com)$''',
+  '''^(?:ubuntu-dock|ding)@ubuntu\.com$''',
+  '''liquid-glass@thinkingcoding1231\.gmail\.com$''',
+]
+
+[[rules]]
+id = "br-phone"
+description = "Telefone brasileiro"
+regex = '''(?:\b55[1-9]{2}9\d{8}\b|\(?\b[1-9]{2}\)?[ .-]?9\d{4}[ .-]\d{4}\b)'''
+
+[[rules]]
+id = "tailscale-host"
+description = "Nome de máquina na tailnet (*.ts.net)"
+regex = '''\b[a-z0-9-]+\.[a-z0-9-]+\.ts\.net\b'''

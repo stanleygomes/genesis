@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Barra segredo e dado pessoal antes do commit (regras em .gitleaks.toml).
+set -euo pipefail
+exec "$(git rev-parse --show-toplevel)/.githooks/scan.sh" --staged
