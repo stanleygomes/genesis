@@ -1,0 +1,62 @@
+---
+# AnyDesk (acesso remoto) from the official APT repository. The signing key is
+# checked against a pinned fingerprint before the repo is trusted.
+
+- name: Check if AnyDesk is installed
+  command: dpkg -s anydesk
+  register: anydesk_check
+  ignore_errors: true
+  changed_when: false
+  become: false
+  check_mode: false # só lê: no --check o resto vê o estado real
+
+- name: Create directory for APT keys
+  file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+  become: true
+  when: anydesk_check.rc != 0
+
+- name: Download AnyDesk signing key
+  get_url:
+    url: "{{ anydesk_key_url }}"
+    dest: "{{ anydesk_key_path }}"
+    mode: "0644"
+  become: true
+  when: anydesk_check.rc != 0
+
+- name: Verify AnyDesk signing key fingerprint
+  shell: >-
+    gpg --show-keys --with-colons {{ anydesk_key_path }}
+    | awk -F: '$1 == "fpr" { print $10; exit }'
+  register: anydesk_fpr
+  changed_when: false
+  failed_when: anydesk_fpr.stdout != anydesk_key_fingerprint
+  become: false
+  when: anydesk_check.rc != 0
+  check_mode: false
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Add AnyDesk repository
+  apt_repository:
+    repo: "{{ anydesk_repo }}"
+    state: present
+    filename: anydesk-stable
+    update_cache: no
+  become: true
+  when: anydesk_check.rc != 0
+
+- name: Update apt cache manually (ignoring unreachable repos)
+  shell: apt-get update || true
+  become: true
+  changed_when: false
+  when: anydesk_check.rc != 0
+
+- name: Install AnyDesk
+  apt:
+    name: anydesk
+    state: present
+  become: true
+  when: anydesk_check.rc != 0
+  ignore_errors: "{{ ansible_check_mode }}"

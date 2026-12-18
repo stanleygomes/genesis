@@ -23,6 +23,9 @@
     - system
     - gnome_desktop
     - google-chrome
+    - role: anydesk
+      tags:
+        - anydesk
     - dbeaver
     - vscode
     - node

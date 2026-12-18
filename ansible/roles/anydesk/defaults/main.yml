@@ -1,0 +1,7 @@
+---
+# Defaults for anydesk role
+anydesk_key_url: "https://keys.anydesk.com/repos/DEB-GPG-KEY"
+anydesk_key_path: /etc/apt/keyrings/anydesk.asc
+# Fingerprint da chave de assinatura do repo (válida até 2035): chave diferente = falha.
+anydesk_key_fingerprint: "06B5EA2FAE208E7CDA9761DCA2FB21D5A8772835" # gitleaks:allow (chave pública)
+anydesk_repo: "deb [signed-by=/etc/apt/keyrings/anydesk.asc] https://deb.anydesk.com all main"
