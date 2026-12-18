@@ -1,7 +1,5 @@
 ---
-# Clones (or updates) the Solomon repo into solomon_dir (~/projects/solomon) and syncs its .agents
-# (Skills, rules) into ~/.agents and ~/.claude.
-
+# Syncs this repo's .agents (Skills, rules) into ~/.agents and ~/.claude.
 - name: Create ~/.agents directory
   file:
     path: "{{ agents_dir }}"
@@ -9,68 +7,19 @@
     mode: "0755"
   become: false
 
-- name: Ensure Solomon parent directory exists
-  file:
-    path: "{{ solomon_dir | dirname }}"
-    state: directory
-    mode: "0755"
-  become: false
-
-# Never discard local changes; dirty = skip pull.
-- name: Clone or update Solomon in {{ solomon_dir }}
-  shell: |
-    set -e
-    if [ ! -d "{{ solomon_dir }}/.git" ]; then
-      git clone -q "{{ solomon_repo }}" "{{ solomon_dir }}" && echo cloned
-    elif [ -n "$(git -C "{{ solomon_dir }}" status --porcelain)" ]; then
-      echo dirty
-    else
-      before="$(git -C "{{ solomon_dir }}" rev-parse HEAD)"
-      git -C "{{ solomon_dir }}" pull -q --ff-only
-      [ "$before" = "$(git -C "{{ solomon_dir }}" rev-parse HEAD)" ] || echo updated
-    fi
-  environment:
-    GIT_SSH_COMMAND: "ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
-  register: solomon_clone
-  changed_when: solomon_clone.stdout in ['cloned', 'updated']
-  failed_when: false
-  become: false
-
-- name: Warn when Solomon could not be cloned or updated
-  debug:
-    msg: >-
-      {{ 'Solomon em ' ~ solomon_dir ~ ' tem mudança local: não atualizei; commite lá e rode de novo.' if solomon_clone.stdout == 'dirty'
-      else 'Não consegui clonar/atualizar o Solomon (' ~ solomon_repo ~ '): confira a chave
-      SSH do GitHub. ' ~ (solomon_clone.stderr | default('')) }}
-  when: solomon_clone.rc != 0 or solomon_clone.stdout == 'dirty'
-  become: false
-
-- name: Check Solomon .agents directory
-  stat:
-    path: "{{ solomon_dir }}/.agents"
-  register: solomon_agents
-  become: false
-
-- name: Resolve repository .agents directory
-  set_fact:
-    resolved_repo_agents_dir: "{{ solomon_dir ~ '/.agents' if solomon_agents.stat.exists else '' }}"
-  become: false
-
 - name: Sync skills into ~/.agents/skills
   copy:
-    src: "{{ resolved_repo_agents_dir }}/skills/"
+    src: "{{ repo_agents_dir }}/skills/"
     dest: "{{ agents_dir }}/skills/"
     mode: "0755"
   become: false
-  when: resolved_repo_agents_dir != ''
 
 - name: Sync rules into ~/.agents/rules
   copy:
-    src: "{{ resolved_repo_agents_dir }}/rules/"
+    src: "{{ repo_agents_dir }}/rules/"
     dest: "{{ agents_dir }}/rules/"
     mode: "0644"
   become: false
-  when: resolved_repo_agents_dir != ''
 
 - name: Check for a skills folder in ~/.agents
   stat:
