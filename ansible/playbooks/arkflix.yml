@@ -1,0 +1,16 @@
+---
+- name: Arkflix server (VPS)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  pre_tasks:
+    - name: Gather facts as normal user to set ansible_env correctly
+      setup:
+      tags:
+        - always
+
+  roles:
+    - role: arkflix_server
+      tags:
+        - arkflix

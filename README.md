@@ -120,7 +120,7 @@ Log out and back in when the run reports newly installed GNOME extensions. Snipp
 ⚙️ ansible/            # Ansible configuration and deployment files
   ├── configs/         # Specific tool configurations (VS Code, agy, etc.)
   ├── group_vars/      # Global configuration variables (all.yml)
-  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml)
+  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml, arkflix.yml)
   ├── roles/           # Modular Ansible roles (zsh, docker, etc.)
   ├── ansible.cfg      # Ansible configuration settings
   └── inventory        # Ansible host definition (localhost)
@@ -141,6 +141,8 @@ Here is a list of all roles available in this repository:
 | `ai-memory`       | Installs `ai-memory` (akitaonrails/ai-memory) persistent cross-agent memory engine, systemd user service, and wires agent hooks/MCP. |
 | `antigravity-cli` | Installs the Antigravity CLI client tool (`agy`) and configures custom statusLine settings. |
 | `anydesk`         | Installs AnyDesk (remote desktop) from the official APT repo, with the signing key pinned by fingerprint.                                                     |
+| `arkflix_cli`    | Runs the arkflix CLI one-line installer (send media to an arkflix server); the install logic lives in the arkflix repo. |
+| `arkflix_server` | Runs the arkflix installer with `--server`: arkflix-server (Docker) and the CLI on this machine; extra options in `arkflix_server_args`. |
 | `artcraft`       | Installs ArtCraft (AI crafting engine for artists) from the latest GitHub release `.deb`. |
 | `atuin`           | Installs and configures Atuin shell history search.                                                                                                           |
 | `autoremove`      | Aggregates uninstallation and removal actions (APT, Flatpak, Snap, and global NPM packages, systemd user services, GNOME Shell extensions, desktop shortcuts, and custom/user paths). |
@@ -151,7 +153,7 @@ Here is a list of all roles available in this repository:
 | `diluvio`        | Installs a terminal command for confirmed cleanup of journal, APT cache, temporary files, and the local trash. |
 | `docker`          | Installs Docker Engine, Docker Compose, and sets permissions/user groups.                                                                                     |
 | `dust`           | Installs dust (a modern, intuitive version of du written in Rust).                                                                                            |
-| `emulation`       | Installs RetroArch, PPSSPP and PCSX2 (Flatpak), the ES-DE game library frontend (AppImage) with RetroArch cores and per-console emulators preset, and sshfs to mount the Arkflix games. |
+| `emulation`       | Installs RetroArch, PPSSPP and PCSX2 (Flatpak), and the ES-DE game library frontend (AppImage) with RetroArch cores and per-console emulators preset. |
 | `evangelist`      | Displays a random biblical verse on terminal session launch using local genesis files.                                       |
 | `exodus`          | Installs Exodus (Linux desktop client for Rex) from the latest GitHub release via its one-line installer into `~/.local`, and updates it when `exodus --version` differs from that release; skips while no release is published. |
 | `eza`            | Installs and configures eza (a modern, feature-rich replacement for ls).                                                                                      |
@@ -197,7 +199,7 @@ This project organises roles into the following playbooks:
 
 ### 1. Minimal Configuration (`minimal.yml`)
 
-> Target: Lean workstation baseline — Git, GitHub CLI, Tailscale, Docker, Terraform, Google Cloud CLI, Todoist CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Zellij, Rex (`rex server install`), Orca CLI (`orca serve`), Antigravity CLI, Claude CLI, AI Memory, the `diluvio` disk cleanup command, and the `evangelist` biblical verse display.
+> Target: Lean workstation baseline — Git, GitHub CLI, Tailscale, Docker, Terraform, Google Cloud CLI, Todoist CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Zellij, Rex (`rex server install`), Orca CLI (`orca serve`), Antigravity CLI, Claude CLI, AI Memory, the `diluvio` disk cleanup command, the `evangelist` biblical verse display, and the arkflix CLI.
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
@@ -206,6 +208,10 @@ This project organises roles into the following playbooks:
 ### 3. Labs Setup (`labs.yml`)
 
 > Target: Custom bundle containing browsers, Bruno, databases, and the Exodus Rex client.
+
+### 4. Arkflix Server (`arkflix.yml`)
+
+> Target: a VPS running arkflix-server (Docker) and the arkflix CLI, both installed by the arkflix one-liner. Needs passwordless sudo. Add HTTPS later with `arkflix server up --domain media.example.com`.
 
 ### Security & Validation
 

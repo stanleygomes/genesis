@@ -1,0 +1,10 @@
+---
+# arkflix-server (Docker) + CLI on this machine. Running again updates both and
+# keeps the server options and the admin password. The installer uses sudo
+# itself, so the user needs passwordless sudo (the default on cloud servers).
+- name: Install or update arkflix-server and the CLI
+  shell: set -o pipefail && curl -fsSL {{ arkflix_server_installer_url }} | bash -s -- --server {{ arkflix_server_args }}
+  args:
+    executable: /bin/bash
+  become: false
+  when: not ansible_check_mode
