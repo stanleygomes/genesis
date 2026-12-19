@@ -27,6 +27,7 @@ This repository manages Ansible-based setup for a Linux workstation. Keep change
 ## Variables and Defaults
 
 - Put shared values in [ansible/group_vars/all.yml](ansible/group_vars/all.yml).
+- Playbooks only list roles (plus their tags, toggles and the fact gathering). Any new task goes in a role, never in `pre_tasks`/`post_tasks`.
 - Put role-specific defaults in `ansible/roles/<name>/defaults/main.yml`.
 - Keep role variables and defaults close to the role that uses them.
 

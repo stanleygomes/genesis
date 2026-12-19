@@ -24,26 +24,6 @@
       tags:
         - always
 
-    - name: Look for the memory server already configured here
-      shell: |
-        [ ! -f /etc/systemd/system/ai-memory.service ] || { echo server; exit; }
-        sed -n 's/^ *-L 127\.0\.0\.1:.* \([^ ]*\)$/\1/p' ~/.config/systemd/user/ai-memory-tunnel.service 2>/dev/null || true
-      register: agents_memory
-      changed_when: false
-      check_mode: false
-      become: false
-      tags:
-        - always
-
-    # The server itself needs no tunnel
-    - name: Decide where the memory is
-      set_fact:
-        agents_memory_host: "{{ '' if found == 'server' else (lookup('ansible.builtin.env', 'MEMORY_HOST') | default(found, true)) }}"
-      vars:
-        found: "{{ agents_memory.stdout | trim }}"
-      tags:
-        - always
-
   roles:
     - git
     - github-cli
@@ -59,24 +39,8 @@
     - role: todoist-cli
       tags:
         - todoist
-    # The data stays on the server: without one, no memory is installed here
-    - role: ai-memory
-      tags:
-        - memory
-      when: agents_memory_host | length > 0
+    # Last: installs nothing without the SSH host of the server
     - role: ai_memory_tunnel
       become: false
       tags:
         - memory
-      vars:
-        ai_memory_tunnel_host: "{{ agents_memory_host }}"
-      when: agents_memory_host | length > 0
-
-  post_tasks:
-    - name: Say what is left to do by hand
-      debug:
-        msg:
-          - "Log in once, if you have not: claude, td auth login, gh auth login"
-          - "Memory: {{ 'on ' ~ agents_memory_host if agents_memory_host else 'not shared (set MEMORY_HOST to use the one of the server)' }}"
-      tags:
-        - always

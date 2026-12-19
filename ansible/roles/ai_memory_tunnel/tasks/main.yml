@@ -1,124 +1,32 @@
 ---
-# Makes this machine use the memory of the VPS: hooks and MCP keep the same
-# local address, served by a permanent SSH tunnel. The local data stays on disk.
-# Every machine shares one token on purpose: with a token per user, sessions and
-# handoffs would get an owner and the other machine would not see them.
-
-- name: Read the token of the memory server
-  command:
-    argv:
-      - ssh
-      - -o
-      - BatchMode=yes
-      - -o
-      - ConnectTimeout=15
-      - "{{ ai_memory_tunnel_host }}"
-      - cat ~/.local/share/ai-memory/auth-tokens/default
-  register: ai_memory_tunnel_token
-  changed_when: false
-  check_mode: false
-  no_log: true
-  failed_when: ai_memory_tunnel_token.rc != 0 or ai_memory_tunnel_token.stdout | trim | length == 0
-
-- name: Look for a local ai-memory server
-  command: systemctl --user cat ai-memory.service
-  register: ai_memory_tunnel_local
-  changed_when: false
-  failed_when: false
-  check_mode: false
-
-- name: Turn off the local ai-memory server (its data stays on disk)
-  systemd_service:
-    name: ai-memory.service
-    scope: user
-    state: stopped
-    enabled: false
-  when: ai_memory_tunnel_local.rc == 0
-
-- name: Create the token folder
-  file:
-    path: "{{ ai_memory_tunnel_data }}/auth-tokens"
-    state: directory
-    mode: "0700"
-
-- name: Keep the first local tokens
+# Where the memory is: MEMORY_HOST, or the host of the tunnel already installed.
+# The data stays on the server: without a host, no memory is installed here.
+- name: Look for the memory server already configured here
   shell: |
-    for f in auth-tokens/default auth-header auth-token; do
-      if [ -f "$f" ] && [ ! -f "$f.local-old" ] && ! grep -qF "$REMOTE" "$f"; then
-        cp -p "$f" "$f.local-old" && echo "kept $f"
-      fi
-    done
-  args:
-    chdir: "{{ ai_memory_tunnel_data }}"
-  environment:
-    REMOTE: "{{ ai_memory_tunnel_token.stdout | trim }}"
-  register: ai_memory_tunnel_kept
-  changed_when: ai_memory_tunnel_kept.stdout | default('') | length > 0
-  no_log: true
-
-# The hooks read auth-header and auth-token, the CLI reads auth-tokens/default.
-- name: Use the token of the server
-  copy:
-    content: "{{ item.content }}"
-    dest: "{{ ai_memory_tunnel_data }}/{{ item.path }}"
-    mode: "0600"
-  loop:
-    - path: auth-tokens/default
-      content: "{{ ai_memory_tunnel_token.stdout | trim }}\n"
-    - path: auth-token
-      content: "{{ ai_memory_tunnel_token.stdout | trim }}"
-    - path: auth-header
-      content: "Authorization: Bearer {{ ai_memory_tunnel_token.stdout | trim }}\n"
-  no_log: true
-
-# A queued event keeps the token of its time: an old one blocks the queue (401).
-- name: Put the new token in the queued events
-  script:
-    cmd: respool.py {{ (ai_memory_tunnel_data ~ '/hook-spool') | quote }} {{ (ai_memory_tunnel_data ~ '/auth-token') | quote }}
-    executable: python3 -I
-  register: ai_memory_tunnel_spool
-  changed_when: "'updated 0' not in ai_memory_tunnel_spool.stdout"
-  when: not ansible_check_mode
-
-- name: Create the user units folder
-  file:
-    path: "{{ ansible_facts.env.HOME }}/.config/systemd/user"
-    state: directory
-    mode: "0755"
-
-- name: Install the tunnel unit
-  template:
-    src: ai-memory-tunnel.service.j2
-    dest: "{{ ansible_facts.env.HOME }}/.config/systemd/user/{{ ai_memory_tunnel_unit }}"
-    mode: "0644"
-  notify: Restart the ai-memory tunnel
-
-- name: Start the tunnel
-  systemd_service:
-    name: "{{ ai_memory_tunnel_unit }}"
-    scope: user
-    enabled: true
-    state: started
-    daemon_reload: true
-  when: not ansible_check_mode
-
-- name: Restart the tunnel now if it changed
-  meta: flush_handlers
-
-- name: Verify that the server accepts the token through the tunnel
-  uri:
-    url: "http://127.0.0.1:{{ ai_memory_tunnel_port }}/admin/projects"
-    headers:
-      Authorization: "Bearer {{ ai_memory_tunnel_token.stdout | trim }}"
-  register: ai_memory_tunnel_check
-  until: ai_memory_tunnel_check is succeeded
-  retries: 20
-  delay: 1
-  no_log: true
-  when: not ansible_check_mode
-
-- name: Send the events queued while the server was out of reach
-  command: "{{ ai_memory_tunnel_bin }} recover"
+    [ ! -f /etc/systemd/system/ai-memory.service ] || { echo server; exit; }
+    sed -n 's/^ *-L 127\.0\.0\.1:.* \([^ ]*\)$/\1/p' ~/.config/systemd/user/{{ ai_memory_tunnel_unit }} 2>/dev/null || true
+  register: ai_memory_tunnel_found
   changed_when: false
-  failed_when: false
-  when: not ansible_check_mode
+  check_mode: false
+  when: ai_memory_tunnel_host | length == 0
+
+# The server itself needs no tunnel
+- name: Decide where the memory is
+  set_fact:
+    ai_memory_tunnel_host: "{{ '' if found == 'server' else (lookup('ansible.builtin.env', 'MEMORY_HOST') | default(found, true)) }}"
+  vars:
+    found: "{{ ai_memory_tunnel_found.stdout | trim }}"
+  when: ai_memory_tunnel_host | length == 0
+
+- name: Say where the memory is
+  debug:
+    msg: "Memory: {{ 'on ' ~ ai_memory_tunnel_host if ai_memory_tunnel_host else 'no tunnel here (set MEMORY_HOST to use the one of the server)' }}"
+
+- name: Install the ai-memory program
+  import_role:
+    name: ai-memory
+  when: ai_memory_tunnel_host | length > 0
+
+- name: Connect to the memory of the server
+  import_tasks: tunnel.yml
+  when: ai_memory_tunnel_host | length > 0

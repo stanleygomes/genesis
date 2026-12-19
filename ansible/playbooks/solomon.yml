@@ -5,8 +5,6 @@
   # ansible.cfg turns it on by default; here only the tasks that need root do
   become: false
   gather_facts: false
-  vars:
-    solomon_settings: /etc/genesis/solomon.yml
 
   # Only for the server. Other machines use the playbook "agents".
   pre_tasks:
@@ -15,50 +13,11 @@
       tags:
         - always
 
-    # This repository is public: users, folders and services of the server stay on it.
-    # README, "Solomon server", shows what goes in the file.
-    - name: Look for the private settings of the server
-      stat:
-        path: "{{ solomon_settings }}"
-      register: solomon_settings_file
-      tags:
-        - always
-
-    - name: Look for a server already installed
-      stat:
-        path: /etc/systemd/system/ai-memory.service
-      register: solomon_installed
-      tags:
-        - always
-
-    - name: Stop a server that lost its settings
-      fail:
-        msg: "{{ solomon_settings }} is missing: restore it from the backup (see the README)."
-      when: solomon_installed.stat.exists and not solomon_settings_file.stat.exists
-      tags:
-        - always
-
-    - name: Explain that this machine is not the server
-      debug:
-        msg: "Nothing to do: without {{ solomon_settings }} this is not the server. For the agents: genesis update agents"
-      when: not solomon_settings_file.stat.exists
-      tags:
-        - always
-
-    - name: Leave other machines alone
-      meta: end_play
-      when: not solomon_settings_file.stat.exists
-      tags:
-        - always
-
-    - name: Load the private settings of the server
-      include_vars:
-        file: "{{ solomon_settings }}"
-      no_log: true
-      tags:
-        - always
-
   roles:
+    # First: on a machine that is not the server, it ends the play
+    - role: solomon_settings
+      tags:
+        - always
     - role: vps_base
       tags:
         - vps

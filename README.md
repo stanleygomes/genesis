@@ -187,6 +187,7 @@ Here is a list of all roles available in this repository:
 | `python`          | Installs Python runtime dependencies, Astral `uv` tool, and Python 3.14.                                                                                      |
 | `rex`             | Installs Rex terminal multiplexer (`rex`) from the official Superlogical APT repository and enables the personal `rex.socket` server (`rex server install`). |
 | `rust`            | Installs Rust via `rustup` (stable) in `~/.cargo` plus the native libraries GUI crates link against (clang, xkbcommon, Wayland, Vulkan). |
+| `solomon_settings` | Loads the private settings of the server (`/etc/genesis/solomon.yml`) and ends the play on any other machine. |
 | `system`          | Installs GNOME Tweaks, Extension Manager and exiftool CR3 thumbnails for Nautilus.                                                                   |
 | `starship`        | Installs and configures Starship prompt for Bash and Zsh.                                                                                                     |
 | `tailscale`       | Installs Tailscale from its official APT repository and enables `tailscaled` (login stays manual: `sudo tailscale up`).                                      |
@@ -240,7 +241,7 @@ Then log in once: `claude`, `td auth login`, `gh auth login`.
 
 > Target: the VPS, and only it. Needs passwordless sudo. On any other machine it does nothing.
 
-`genesis update solomon` runs: vps_base, vps_audit, beszel, ai_memory_server, cli-tools, app_user, github_app, app_deploy, ai_user, backrest.
+`genesis update solomon` runs: solomon_settings, vps_base, vps_audit, beszel, ai_memory_server, cli-tools, app_user, github_app, app_deploy, ai_user, backrest.
 
 - **Solomon server:** users, folders and services stay out of this public repository, in `/etc/genesis/solomon.yml` on the VPS (owner `root`, mode `0640`, in the backup). It sets the variables of the roles above; each `defaults/main.yml` explains its own. Without the file the playbook stops.
 - **Deploy:** `genesis update solomon` on the VPS. A version that does not stay up is undone.

@@ -1,0 +1,32 @@
+---
+# Runs first: stops the play on a machine that is not the server.
+# This repository is public: users, folders and services of the server stay on it.
+# README, "Solomon server", shows what goes in the file.
+- name: Look for the private settings of the server
+  stat:
+    path: "{{ solomon_settings }}"
+  register: solomon_settings_file
+
+- name: Look for a server already installed
+  stat:
+    path: /etc/systemd/system/ai-memory.service
+  register: solomon_installed
+
+- name: Stop a server that lost its settings
+  fail:
+    msg: "{{ solomon_settings }} is missing: restore it from the backup (see the README)."
+  when: solomon_installed.stat.exists and not solomon_settings_file.stat.exists
+
+- name: Explain that this machine is not the server
+  debug:
+    msg: "Nothing to do: without {{ solomon_settings }} this is not the server. For the agents: genesis update agents"
+  when: not solomon_settings_file.stat.exists
+
+- name: Leave other machines alone
+  meta: end_play
+  when: not solomon_settings_file.stat.exists
+
+- name: Load the private settings of the server
+  include_vars:
+    file: "{{ solomon_settings }}"
+  no_log: true
