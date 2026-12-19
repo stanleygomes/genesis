@@ -1,33 +1,35 @@
 ---
 name: solomon-daily-bread
 description: Daily Bible study in Portuguese (Pão Diário), reformed protestant, going through the whole Bible in order, one story a day from Genesis to Revelation, with optional narration and illustration. Use when the user asks for the daily bread or Bible study of the day, wants to see an old one, know where they are in the plan, or jump to another day.
-compatibility: Requires Python 3.11+ and SOLOMON_DB pointing to the shared database. Narration requires uv and internet access.
+compatibility: Requires the sqlite3 command and SOLOMON_DB pointing to the shared database. Narration requires the edge-tts command and internet access.
 ---
 
 # Pão Diário
 
-Run from the folder of this skill. The history lives in one shared SQLite database, in `SOLOMON_DB`. If it is missing, this is not the
-machine that keeps it: **do not create another one**, tell the user.
+The rules of the database are in the `solomon-database` skill. Here, `DB` is
+`sqlite3 -bail -cmd '.timeout 30000' "file:${SOLOMON_DB:?}?mode=rw"`. The studies are in `daily_bread_days`.
 
 ## Study of the day
 
-1. `python3 scripts/bread.py next` gives the day and the passage. If today is done, show it and stop.
-2. Write the study as [references/study.md](references/study.md) says, in a temporary file.
-3. Optional, only if the user wants it:
-   - **Narration**, free and without a key. Write the study as plain text (no Markdown) first; the text
-     is sent to the voice service of Microsoft Edge:
-     `uvx edge-tts --voice pt-BR-AntonioNeural --file study.txt --write-media study.mp3`
-   - **Illustration**, if you have a tool that makes images: the style is in the same reference.
-4. Record: `python3 scripts/bread.py save <day> study.md --scene "<scene>" [--audio F] [--image F]`.
-   This advances the plan, so do it only with the study ready.
-5. Show the study. By email, use the `solomon-send-email` skill.
+1. See where the plan is. If the last study is from today, show its `markdown` and stop.
 
-## Other commands
+   ```sql
+   SELECT s.value AS last_day, d.ref, d.sent_on FROM settings s
+   LEFT JOIN daily_bread_days d ON d.day = s.value WHERE s.scope = 'daily_bread' AND s.key = 'day';
+   ```
 
-```bash
-python3 scripts/bread.py show [day]     # a saved study (default: the last)
-python3 scripts/bread.py goto 120       # the next one becomes day 120
-python3 scripts/bread.py check-plan     # after a change in assets/plan.csv
-```
+2. The next day is the last one + 1 (1 if there is none): `grep '^20,' assets/plan.csv` gives the passage and
+   the title. The plan has 1362 days.
+3. In a temporary folder, write `study.md` as [references/study.md](references/study.md) says, and `day.json`:
+   `{"day": 20, "ref": "Gênesis 18:1-15", "title": "...", "scene": "<in English>"}`.
+4. Optional, only if the user wants it. The files go to `media/daily_bread/`, next to the database, and their
+   paths in `day.json`:
+   - **Narration** (`"audio": "daily_bread/audio/dia-0020.mp3"`), free and without a key. Write the study as
+     plain text first; it is sent to the voice service of Microsoft Edge:
+     `edge-tts --voice pt-BR-AntonioNeural --file study.txt --write-media dia-0020.mp3`
+   - **Illustration** (`"image": "daily_bread/img/<date>-dia-0020.png"`), if you have a tool that makes images:
+     the style is in the same reference.
+5. In that folder, run `DB < <this skill>/scripts/save.sql`. It advances the plan, adds the header and footer,
+   and prints the study: show it. By email, use the `solomon-send-email` skill.
 
-`assets/plan.csv`: line N is day N. A new line in the middle moves all the following days.
+To jump, set `value` in `settings` (scope `daily_bread`, key `day`) to the day before the one the user wants.

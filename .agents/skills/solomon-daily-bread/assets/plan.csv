@@ -1,1363 +1,1363 @@
-livro,inicio,fim,titulo
-Gênesis,1:1,2:3,A criação
-Gênesis,2:4,2:25,O jardim do Éden
-Gênesis,3:1,3:24,A queda
-Gênesis,4:1,4:26,Caim e Abel
-Gênesis,5:1,5:32,De Adão a Noé
-Gênesis,6:1,6:22,A corrupção humana e a arca
-Gênesis,7:1,8:19,O dilúvio
-Gênesis,8:20,9:17,A aliança com Noé
-Gênesis,9:18,9:29,A embriaguez de Noé
-Gênesis,10:1,10:32,A tabela das nações
-Gênesis,11:1,11:9,A torre de Babel
-Gênesis,11:10,11:32,De Sem a Abrão
-Gênesis,12:1,12:9,O chamado de Abrão
-Gênesis,12:10,12:20,Abrão no Egito
-Gênesis,13:1,13:18,Abrão e Ló se separam
-Gênesis,14:1,14:24,Abrão livra Ló; Melquisedeque
-Gênesis,15:1,15:21,A aliança de Deus com Abrão
-Gênesis,16:1,16:16,Agar e Ismael
-Gênesis,17:1,17:27,"A circuncisão, sinal da aliança"
-Gênesis,18:1,18:15,Os três visitantes de Abraão
-Gênesis,18:16,18:33,Abraão intercede por Sodoma
-Gênesis,19:1,19:29,A destruição de Sodoma e Gomorra
-Gênesis,19:30,19:38,Ló e suas filhas
-Gênesis,20:1,20:18,Abraão e Abimeleque
-Gênesis,21:1,21:21,O nascimento de Isaque; Agar expulsa
-Gênesis,21:22,21:34,A aliança em Berseba
-Gênesis,22:1,22:24,O sacrifício de Isaque
-Gênesis,23:1,23:20,A morte e o sepultamento de Sara
-Gênesis,24:1,24:67,Uma esposa para Isaque
-Gênesis,25:1,25:18,A morte de Abraão; os filhos de Ismael
-Gênesis,25:19,25:34,Esaú vende a primogenitura
-Gênesis,26:1,26:35,Isaque e Abimeleque
-Gênesis,27:1,27:40,Jacó obtém a bênção de Isaque
-Gênesis,27:41,28:9,Jacó foge para Harã
-Gênesis,28:10,28:22,A escada de Jacó em Betel
-Gênesis,29:1,29:30,"Jacó, Lia e Raquel"
-Gênesis,29:31,30:24,Os filhos de Jacó
-Gênesis,30:25,30:43,Jacó prospera às custas de Labão
-Gênesis,31:1,31:55,Jacó foge de Labão
-Gênesis,32:1,32:32,Jacó luta com Deus em Peniel
-Gênesis,33:1,33:20,O reencontro de Jacó e Esaú
-Gênesis,34:1,34:31,Diná e a vingança em Siquém
-Gênesis,35:1,35:29,O retorno a Betel; morte de Raquel
-Gênesis,36:1,36:43,Os descendentes de Esaú
-Gênesis,37:1,37:36,José vendido pelos irmãos
-Gênesis,38:1,38:30,Judá e Tamar
-Gênesis,39:1,39:23,José e a mulher de Potifar
-Gênesis,40:1,40:23,José interpreta sonhos na prisão
-Gênesis,41:1,41:57,Os sonhos de Faraó; José governador
-Gênesis,42:1,42:38,Os irmãos de José no Egito
-Gênesis,43:1,43:34,A segunda viagem com Benjamim
-Gênesis,44:1,44:34,A taça de prata
-Gênesis,45:1,45:28,José se revela aos irmãos
-Gênesis,46:1,46:34,Jacó desce ao Egito
-Gênesis,47:1,47:31,Israel em Gósen; a fome no Egito
-Gênesis,48:1,48:22,Jacó abençoa Efraim e Manassés
-Gênesis,49:1,49:33,A bênção de Jacó aos doze filhos
-Gênesis,50:1,50:26,A morte de Jacó e de José
-Êxodo,1:1,1:22,A opressão de Israel no Egito
-Êxodo,2:1,2:25,O nascimento e a fuga de Moisés
-Êxodo,3:1,4:17,A sarça ardente
-Êxodo,4:18,4:31,Moisés volta ao Egito
-Êxodo,5:1,6:1,Tijolos sem palha
-Êxodo,6:2,6:30,Deus renova a promessa a Moisés
-Êxodo,7:1,7:25,A vara de Arão; as águas em sangue
-Êxodo,8:1,8:32,"As rãs, os piolhos e as moscas"
-Êxodo,9:1,9:35,"A peste, as úlceras e a chuva de pedras"
-Êxodo,10:1,10:29,Os gafanhotos e as trevas
-Êxodo,11:1,11:10,O anúncio da última praga
-Êxodo,12:1,12:28,A instituição da Páscoa
-Êxodo,12:29,12:51,A morte dos primogênitos e o êxodo
-Êxodo,13:1,13:16,A consagração dos primogênitos
-Êxodo,13:17,14:31,A travessia do mar Vermelho
-Êxodo,15:1,15:21,O cântico de Moisés e Miriã
-Êxodo,15:22,16:36,As águas de Mara e o maná
-Êxodo,17:1,17:16,Água da rocha; a vitória sobre Amaleque
-Êxodo,18:1,18:27,O conselho de Jetro
-Êxodo,19:1,19:25,Israel ao pé do Sinai
-Êxodo,20:1,20:26,Os Dez Mandamentos
-Êxodo,21:1,21:36,Leis sobre escravos e violência
-Êxodo,22:1,22:31,Leis sobre propriedade e justiça social
-Êxodo,23:1,23:33,"Justiça, sábados e festas anuais"
-Êxodo,24:1,24:18,A aliança é confirmada
-Êxodo,25:1,25:40,"A arca, a mesa e o candelabro"
-Êxodo,26:1,26:37,O tabernáculo
-Êxodo,27:1,27:21,O altar do holocausto e o átrio
-Êxodo,28:1,28:43,As vestes sacerdotais
-Êxodo,29:1,29:46,A consagração dos sacerdotes
-Êxodo,30:1,30:38,O altar do incenso e o óleo da unção
-Êxodo,31:1,31:18,Os artífices e o sinal do sábado
-Êxodo,32:1,32:35,O bezerro de ouro
-Êxodo,33:1,33:23,A presença de Deus e a sua glória
-Êxodo,34:1,34:35,As novas tábuas da lei
-Êxodo,35:1,36:7,As ofertas voluntárias do povo
-Êxodo,36:8,36:38,A construção do tabernáculo
-Êxodo,37:1,37:29,A arca e os móveis do santuário
-Êxodo,38:1,38:31,"O altar, a bacia e o átrio"
-Êxodo,39:1,39:43,As vestes sacerdotais confeccionadas
-Êxodo,40:1,40:38,A glória do Senhor enche o tabernáculo
-Levítico,1:1,1:17,O holocausto
-Levítico,2:1,2:16,A oferta de manjares
-Levítico,3:1,3:17,O sacrifício pacífico
-Levítico,4:1,4:35,A oferta pelo pecado
-Levítico,5:1,6:7,A oferta pela culpa
-Levítico,6:8,7:38,Instruções aos sacerdotes sobre as ofertas
-Levítico,8:1,8:36,A consagração de Arão e seus filhos
-Levítico,9:1,9:24,Arão inicia seu ministério
-Levítico,10:1,10:20,O fogo estranho de Nadabe e Abiú
-Levítico,11:1,11:47,Animais puros e impuros
-Levítico,12:1,12:8,A purificação da mulher após o parto
-Levítico,13:1,13:59,Leis sobre a lepra
-Levítico,14:1,14:57,A purificação do leproso
-Levítico,15:1,15:33,As impurezas do corpo
-Levítico,16:1,16:34,O Dia da Expiação
-Levítico,17:1,17:16,A santidade do sangue
-Levítico,18:1,18:30,Relações ilícitas
-Levítico,19:1,19:37,Sede santos
-Levítico,20:1,20:27,Penas para os pecados graves
-Levítico,21:1,22:16,A santidade dos sacerdotes
-Levítico,22:17,22:33,Ofertas aceitáveis ao Senhor
-Levítico,23:1,23:44,As festas do Senhor
-Levítico,24:1,24:23,"O candelabro, os pães e o blasfemo"
-Levítico,25:1,25:55,O ano sabático e o jubileu
-Levítico,26:1,26:46,Bênçãos e maldições da aliança
-Levítico,27:1,27:34,Votos e dízimos
-Números,1:1,1:54,O primeiro recenseamento
-Números,2:1,2:34,A disposição do acampamento
-Números,3:1,3:51,Os levitas e os primogênitos
-Números,4:1,4:49,O serviço dos levitas
-Números,5:1,5:31,Leis de pureza e a prova do ciúme
-Números,6:1,6:27,O nazireado e a bênção sacerdotal
-Números,7:1,7:41,As ofertas dos príncipes (I)
-Números,7:42,7:89,As ofertas dos príncipes (II)
-Números,8:1,8:26,O candelabro e a consagração dos levitas
-Números,9:1,9:23,A Páscoa no deserto e a nuvem
-Números,10:1,10:36,As trombetas e a partida do Sinai
-Números,11:1,11:35,As codornizes e os setenta anciãos
-Números,12:1,12:16,Miriã e Arão contra Moisés
-Números,13:1,13:33,Os doze espias
-Números,14:1,14:45,A rebelião do povo em Cades
-Números,15:1,15:41,Leis sobre ofertas e o sábado
-Números,16:1,16:50,A rebelião de Corá
-Números,17:1,17:13,A vara de Arão floresce
-Números,18:1,18:32,Deveres e direitos dos sacerdotes e levitas
-Números,19:1,19:22,A novilha vermelha
-Números,20:1,20:29,As águas de Meribá e a morte de Arão
-Números,21:1,21:35,A serpente de bronze e as primeiras vitórias
-Números,22:1,22:41,Balaão e a jumenta
-Números,23:1,24:25,Os oráculos de Balaão
-Números,25:1,25:18,A idolatria em Baal-Peor
-Números,26:1,26:65,O segundo recenseamento
-Números,27:1,27:23,As filhas de Zelofeade; Josué sucessor
-Números,28:1,28:31,As ofertas diárias e das festas
-Números,29:1,29:40,As festas do sétimo mês
-Números,30:1,30:16,Os votos
-Números,31:1,31:54,A guerra contra Midiã
-Números,32:1,32:42,As tribos do outro lado do Jordão
-Números,33:1,33:56,As jornadas de Israel no deserto
-Números,34:1,34:29,As fronteiras de Canaã
-Números,35:1,35:34,As cidades dos levitas e de refúgio
-Números,36:1,36:13,A herança das filhas de Zelofeade
-Deuteronômio,1:1,1:46,De Horebe a Cades-Barneia
-Deuteronômio,2:1,2:37,A jornada pelo deserto
-Deuteronômio,3:1,3:29,A conquista de Basã; Moisés vê a terra
-Deuteronômio,4:1,4:49,Exortação à obediência
-Deuteronômio,5:1,5:33,Os Dez Mandamentos repetidos
-Deuteronômio,6:1,6:25,O grande mandamento
-Deuteronômio,7:1,7:26,Um povo santo ao Senhor
-Deuteronômio,8:1,8:20,Não te esqueças do Senhor
-Deuteronômio,9:1,10:11,A rebeldia de Israel lembrada
-Deuteronômio,10:12,11:32,O que o Senhor requer de ti
-Deuteronômio,12:1,12:32,O lugar que o Senhor escolher
-Deuteronômio,13:1,13:18,Contra a idolatria
-Deuteronômio,14:1,14:29,Alimentos puros e o dízimo
-Deuteronômio,15:1,15:23,O ano da remissão
-Deuteronômio,16:1,16:17,As três festas anuais
-Deuteronômio,16:18,17:20,Os juízes e o rei
-Deuteronômio,18:1,18:22,"Sacerdotes, levitas e o profeta"
-Deuteronômio,19:1,19:21,As cidades de refúgio
-Deuteronômio,20:1,20:20,Leis sobre a guerra
-Deuteronômio,21:1,21:23,O homicídio incerto e outras leis
-Deuteronômio,22:1,22:30,Leis sobre o próximo e o casamento
-Deuteronômio,23:1,23:25,A congregação do Senhor e outras leis
-Deuteronômio,24:1,24:22,O divórcio e a justiça para o pobre
-Deuteronômio,25:1,25:19,O levirato e os pesos justos
-Deuteronômio,26:1,26:19,As primícias e os dízimos
-Deuteronômio,27:1,27:26,As maldições do monte Ebal
-Deuteronômio,28:1,28:68,Bênçãos e maldições
-Deuteronômio,29:1,29:29,A aliança em Moabe
-Deuteronômio,30:1,30:20,Escolhe a vida
-Deuteronômio,31:1,31:29,Josué sucede Moisés
-Deuteronômio,31:30,32:47,O cântico de Moisés
-Deuteronômio,32:48,33:29,A bênção de Moisés às tribos
-Deuteronômio,34:1,34:12,A morte de Moisés
-Josué,1:1,1:18,Deus comissiona Josué
-Josué,2:1,2:24,Raabe e os espias
-Josué,3:1,4:24,A travessia do Jordão
-Josué,5:1,5:12,Circuncisão e Páscoa em Gilgal
-Josué,5:13,6:27,A queda de Jericó
-Josué,7:1,7:26,O pecado de Acã
-Josué,8:1,8:29,A tomada de Ai
-Josué,8:30,8:35,A aliança renovada no monte Ebal
-Josué,9:1,9:27,O engano dos gibeonitas
-Josué,10:1,10:27,O sol se detém em Gibeom
-Josué,10:28,10:43,A conquista do sul
-Josué,11:1,11:23,A conquista do norte
-Josué,12:1,12:24,Os reis vencidos
-Josué,13:1,13:33,A herança a leste do Jordão
-Josué,14:1,14:15,Calebe recebe Hebrom
-Josué,15:1,15:63,A herança de Judá
-Josué,16:1,17:18,A herança de Efraim e Manassés
-Josué,18:1,18:28,Siló e a herança de Benjamim
-Josué,19:1,19:51,A herança das demais tribos
-Josué,20:1,20:9,As cidades de refúgio
-Josué,21:1,21:45,As cidades dos levitas
-Josué,22:1,22:34,O altar junto ao Jordão
-Josué,23:1,23:16,A despedida de Josué
-Josué,24:1,24:33,A aliança renovada em Siquém
-Juízes,1:1,2:5,A conquista incompleta
-Juízes,2:6,3:6,O ciclo dos juízes
-Juízes,3:7,3:31,"Otniel, Eúde e Sangar"
-Juízes,4:1,4:24,Débora e Baraque
-Juízes,5:1,5:32,O cântico de Débora
-Juízes,6:1,6:40,O chamado de Gideão
-Juízes,7:1,8:3,Gideão e os trezentos
-Juízes,8:4,8:35,Gideão persegue os midianitas
-Juízes,9:1,9:57,A usurpação de Abimeleque
-Juízes,10:1,10:18,"Tola, Jair e a opressão amonita"
-Juízes,11:1,11:40,Jefté e o seu voto
-Juízes,12:1,12:15,Jefté e Efraim; juízes menores
-Juízes,13:1,13:25,O nascimento de Sansão
-Juízes,14:1,15:20,Sansão e os filisteus
-Juízes,16:1,16:31,Sansão e Dalila
-Juízes,17:1,18:31,Mica e a migração dos danitas
-Juízes,19:1,19:30,O crime de Gibeá
-Juízes,20:1,20:48,A guerra contra Benjamim
-Juízes,21:1,21:25,Esposas para Benjamim
-Rute,1:1,1:22,Noemi e Rute
-Rute,2:1,2:23,Rute no campo de Boaz
-Rute,3:1,3:18,Rute na eira de Boaz
-Rute,4:1,4:22,Boaz resgata Rute
-1 Samuel,1:1,1:28,O nascimento de Samuel
-1 Samuel,2:1,2:11,O cântico de Ana
-1 Samuel,2:12,2:36,Os filhos de Eli
-1 Samuel,3:1,3:21,O chamado de Samuel
-1 Samuel,4:1,4:22,A arca tomada pelos filisteus
-1 Samuel,5:1,6:21,A arca entre os filisteus
-1 Samuel,7:1,7:17,A vitória em Mispa
-1 Samuel,8:1,8:22,Israel pede um rei
-1 Samuel,9:1,10:16,Saul é ungido rei
-1 Samuel,10:17,11:15,Saul proclamado e confirmado rei
-1 Samuel,12:1,12:25,O discurso de despedida de Samuel
-1 Samuel,13:1,13:23,A desobediência de Saul
-1 Samuel,14:1,14:52,Jônatas em Micmás
-1 Samuel,15:1,15:35,Saul rejeitado como rei
-1 Samuel,16:1,16:23,Davi é ungido
-1 Samuel,17:1,17:58,Davi e Golias
-1 Samuel,18:1,18:30,Saul tem inveja de Davi
-1 Samuel,19:1,19:24,Saul persegue Davi
-1 Samuel,20:1,20:43,A aliança de Davi e Jônatas
-1 Samuel,21:1,21:15,Davi em Nobe e em Gate
-1 Samuel,22:1,22:23,Saul mata os sacerdotes de Nobe
-1 Samuel,23:1,23:29,Davi em Queila e no deserto de Zife
-1 Samuel,24:1,24:22,Davi poupa Saul na caverna
-1 Samuel,25:1,25:44,Davi e Abigail
-1 Samuel,26:1,26:25,Davi poupa Saul outra vez
-1 Samuel,27:1,28:2,Davi entre os filisteus
-1 Samuel,28:3,28:25,Saul e a médium de En-Dor
-1 Samuel,29:1,30:31,Davi dispensado; a vitória em Ziclague
-1 Samuel,31:1,31:13,A morte de Saul
-2 Samuel,1:1,1:27,Davi lamenta Saul e Jônatas
-2 Samuel,2:1,2:32,Davi rei em Hebrom; a guerra civil
-2 Samuel,3:1,3:39,Abner e Joabe
-2 Samuel,4:1,4:12,A morte de Is-Bosete
-2 Samuel,5:1,5:25,Davi rei sobre todo o Israel
-2 Samuel,6:1,6:23,A arca levada a Jerusalém
-2 Samuel,7:1,7:29,A aliança de Deus com Davi
-2 Samuel,8:1,9:13,As vitórias de Davi; Mefibosete
-2 Samuel,10:1,10:19,A guerra contra os amonitas
-2 Samuel,11:1,11:27,Davi e Bate-Seba
-2 Samuel,12:1,12:31,Natã repreende Davi
-2 Samuel,13:1,13:39,"Amnom, Tamar e a vingança de Absalão"
-2 Samuel,14:1,14:33,Absalão volta a Jerusalém
-2 Samuel,15:1,15:37,A conspiração de Absalão
-2 Samuel,16:1,16:14,Davi foge: Ziba e Simei
-2 Samuel,16:15,17:29,Os conselhos de Aitofel e Husai
-2 Samuel,18:1,18:33,A morte de Absalão
-2 Samuel,19:1,19:43,Davi volta a Jerusalém
-2 Samuel,20:1,20:26,A revolta de Seba
-2 Samuel,21:1,21:22,Os gibeonitas vingados; os gigantes
-2 Samuel,22:1,22:51,O cântico de libertação de Davi
-2 Samuel,23:1,23:39,As últimas palavras de Davi; os valentes
-2 Samuel,24:1,24:25,O censo e a praga
-1 Reis,1:1,1:53,Salomão feito rei
-1 Reis,2:1,2:46,A morte de Davi; Salomão firma o reino
-1 Reis,3:1,3:28,A sabedoria de Salomão
-1 Reis,4:1,4:34,A administração e a glória de Salomão
-1 Reis,5:1,5:18,Os preparativos para o templo
-1 Reis,6:1,6:38,A construção do templo
-1 Reis,7:1,7:51,O palácio e os utensílios do templo
-1 Reis,8:1,8:21,A arca levada ao templo
-1 Reis,8:22,8:66,A oração da dedicação do templo
-1 Reis,9:1,9:28,Deus responde a Salomão
-1 Reis,10:1,10:29,A rainha de Sabá
-1 Reis,11:1,11:43,A apostasia de Salomão
-1 Reis,12:1,12:24,A divisão do reino
-1 Reis,12:25,13:34,Os bezerros de Jeroboão e o homem de Deus
-1 Reis,14:1,14:31,O juízo sobre Jeroboão; Roboão
-1 Reis,15:1,15:34,Abias e Asa; Nadabe e Baasa
-1 Reis,16:1,16:28,De Baasa a Onri
-1 Reis,16:29,17:24,Acabe; Elias e a viúva de Sarepta
-1 Reis,18:1,18:46,Elias e os profetas de Baal
-1 Reis,19:1,19:21,Elias no Horebe
-1 Reis,20:1,20:43,Acabe vence os sírios
-1 Reis,21:1,21:29,A vinha de Nabote
-1 Reis,22:1,22:40,Micaías e a morte de Acabe
-1 Reis,22:41,22:54,Josafá e Acazias
-2 Reis,1:1,1:18,Elias e Acazias
-2 Reis,2:1,2:25,Elias arrebatado ao céu
-2 Reis,3:1,3:27,A guerra contra Moabe
-2 Reis,4:1,4:44,Os milagres de Eliseu
-2 Reis,5:1,5:27,A cura de Naamã
-2 Reis,6:1,6:23,O machado e os carros de fogo
-2 Reis,6:24,7:20,O cerco de Samaria
-2 Reis,8:1,8:29,"A sunamita, Hazael e os reis de Judá"
-2 Reis,9:1,9:37,Jeú ungido rei
-2 Reis,10:1,10:36,Jeú extermina a casa de Acabe
-2 Reis,11:1,11:21,Atalia e o menino Joás
-2 Reis,12:1,12:21,Joás restaura o templo
-2 Reis,13:1,13:25,A morte de Eliseu
-2 Reis,14:1,14:29,Amazias e Jeroboão II
-2 Reis,15:1,15:38,Os reis do declínio
-2 Reis,16:1,16:20,O reinado de Acaz
-2 Reis,17:1,17:41,A queda de Samaria
-2 Reis,18:1,18:37,Ezequias e Senaqueribe
-2 Reis,19:1,19:37,O livramento de Jerusalém
-2 Reis,20:1,20:21,A doença de Ezequias
-2 Reis,21:1,21:26,Manassés e Amom
-2 Reis,22:1,22:20,Josias e o livro da Lei
-2 Reis,23:1,23:30,A reforma de Josias
-2 Reis,23:31,24:20,Os últimos reis de Judá
-2 Reis,25:1,25:30,A queda de Jerusalém
-1 Crônicas,1:1,1:54,De Adão a Esaú
-1 Crônicas,2:1,2:55,Os descendentes de Judá
-1 Crônicas,3:1,3:24,Os filhos de Davi e a linhagem real
-1 Crônicas,4:1,4:43,As famílias de Judá e Simeão
-1 Crônicas,5:1,5:26,As tribos a leste do Jordão
-1 Crônicas,6:1,6:30,A genealogia de Levi
-1 Crônicas,6:31,6:81,Os cantores e as cidades dos levitas
-1 Crônicas,7:1,7:40,As tribos do norte
-1 Crônicas,8:1,8:40,A genealogia de Benjamim
-1 Crônicas,9:1,9:44,Os que voltaram a Jerusalém
-1 Crônicas,10:1,10:14,A morte de Saul
-1 Crônicas,11:1,11:47,Davi rei; os seus valentes
-1 Crônicas,12:1,12:40,Os que se juntaram a Davi
-1 Crônicas,13:1,13:14,Uzá e a arca
-1 Crônicas,14:1,14:17,Davi firmado em Jerusalém
-1 Crônicas,15:1,15:29,A arca sobe a Jerusalém
-1 Crônicas,16:1,16:43,O cântico de gratidão de Davi
-1 Crônicas,17:1,17:27,A aliança de Deus com Davi
-1 Crônicas,18:1,18:17,As vitórias de Davi
-1 Crônicas,19:1,20:8,A guerra contra os amonitas
-1 Crônicas,21:1,21:30,O censo de Davi
-1 Crônicas,22:1,22:19,Davi prepara a construção do templo
-1 Crônicas,23:1,23:32,As divisões dos levitas
-1 Crônicas,24:1,24:31,Os turnos dos sacerdotes
-1 Crônicas,25:1,25:31,Os cantores do templo
-1 Crônicas,26:1,26:32,Os porteiros e os oficiais
-1 Crônicas,27:1,27:34,Os oficiais do reino
-1 Crônicas,28:1,28:21,Davi instrui Salomão
-1 Crônicas,29:1,29:30,As ofertas e a morte de Davi
-2 Crônicas,1:1,1:17,A sabedoria de Salomão
-2 Crônicas,2:1,2:18,Os preparativos para o templo
-2 Crônicas,3:1,4:22,A construção do templo
-2 Crônicas,5:1,6:11,A arca e a glória no templo
-2 Crônicas,6:12,6:42,A oração de Salomão
-2 Crônicas,7:1,7:22,A dedicação e a resposta de Deus
-2 Crônicas,8:1,8:18,As obras de Salomão
-2 Crônicas,9:1,9:31,A rainha de Sabá; a morte de Salomão
-2 Crônicas,10:1,10:19,A divisão do reino
-2 Crônicas,11:1,12:16,O reinado de Roboão
-2 Crônicas,13:1,13:22,Abias contra Jeroboão
-2 Crônicas,14:1,15:19,As reformas de Asa
-2 Crônicas,16:1,16:14,A falha de Asa
-2 Crônicas,17:1,17:19,Josafá fortalece o reino
-2 Crônicas,18:1,18:34,Micaías e a morte de Acabe
-2 Crônicas,19:1,19:11,As reformas de Josafá
-2 Crônicas,20:1,20:37,A vitória de Josafá
-2 Crônicas,21:1,21:20,O reinado de Jeorão
-2 Crônicas,22:1,23:21,"Acazias, Atalia e Joás"
-2 Crônicas,24:1,24:27,O reinado de Joás
-2 Crônicas,25:1,25:28,O reinado de Amazias
-2 Crônicas,26:1,26:23,O orgulho de Uzias
-2 Crônicas,27:1,28:27,Jotão e Acaz
-2 Crônicas,29:1,29:36,Ezequias purifica o templo
-2 Crônicas,30:1,30:27,A Páscoa de Ezequias
-2 Crônicas,31:1,31:21,As reformas de Ezequias
-2 Crônicas,32:1,32:33,Senaqueribe ameaça Jerusalém
-2 Crônicas,33:1,33:25,Manassés e Amom
-2 Crônicas,34:1,34:33,Josias e o livro da Lei
-2 Crônicas,35:1,35:27,A Páscoa de Josias
-2 Crônicas,36:1,36:23,A queda de Jerusalém
-Esdras,1:1,1:11,O decreto de Ciro
-Esdras,2:1,2:70,A lista dos que voltaram
-Esdras,3:1,3:13,O altar e os alicerces do templo
-Esdras,4:1,4:24,A oposição à reconstrução
-Esdras,5:1,5:17,A obra retomada; a carta a Dario
-Esdras,6:1,6:22,O decreto de Dario; o templo dedicado
-Esdras,7:1,7:28,Esdras vai a Jerusalém
-Esdras,8:1,8:36,A viagem de Esdras
-Esdras,9:1,9:15,A oração de Esdras
-Esdras,10:1,10:44,Os casamentos mistos desfeitos
-Neemias,1:1,1:11,A oração de Neemias
-Neemias,2:1,2:20,Neemias vai a Jerusalém
-Neemias,3:1,3:32,A reconstrução dos muros
-Neemias,4:1,4:23,A oposição aos construtores
-Neemias,5:1,5:19,Neemias defende os pobres
-Neemias,6:1,7:4,O muro concluído
-Neemias,7:5,7:73,A lista dos que voltaram
-Neemias,8:1,8:18,Esdras lê a Lei
-Neemias,9:1,9:38,A confissão do povo
-Neemias,10:1,10:39,O pacto do povo
-Neemias,11:1,11:36,Os moradores de Jerusalém
-Neemias,12:1,12:47,Os sacerdotes e a dedicação do muro
-Neemias,13:1,13:31,As reformas finais de Neemias
-Ester,1:1,1:22,A rainha Vasti deposta
-Ester,2:1,2:23,Ester feita rainha
-Ester,3:1,3:15,A trama de Hamã
-Ester,4:1,4:17,Ester decide interceder
-Ester,5:1,5:14,O banquete de Ester
-Ester,6:1,6:14,Mordecai honrado
-Ester,7:1,7:10,Hamã enforcado
-Ester,8:1,8:17,O decreto do rei
-Ester,9:1,10:3,A festa de Purim
-Jó,1:1,1:22,Prólogo: a primeira provação de Jó
-Jó,2:1,2:13,A segunda provação; chegam os amigos
-Jó,3:1,3:26,Jó amaldiçoa o dia do seu nascimento
-Jó,4:1,5:27,Primeiro discurso de Elifaz
-Jó,6:1,7:21,Jó responde a Elifaz
-Jó,8:1,8:22,Primeiro discurso de Bildade
-Jó,9:1,10:22,Jó responde: como pode o homem ser justo?
-Jó,11:1,11:20,Primeiro discurso de Zofar
-Jó,12:1,13:12,Jó responde: a sabedoria e o poder de Deus
-Jó,13:13,14:22,Jó apela a Deus; a brevidade da vida
-Jó,15:1,15:35,Segundo discurso de Elifaz
-Jó,16:1,17:16,Jó: consoladores molestos
-Jó,18:1,18:21,Segundo discurso de Bildade
-Jó,19:1,19:29,Eu sei que o meu Redentor vive
-Jó,20:1,20:29,Segundo discurso de Zofar
-Jó,21:1,21:34,Jó: a prosperidade dos ímpios
-Jó,22:1,22:30,Terceiro discurso de Elifaz
-Jó,23:1,24:25,Jó: quem me dera achar a Deus!
-Jó,25:1,26:14,Bildade e a resposta de Jó: a grandeza de Deus
-Jó,27:1,27:23,Jó mantém a sua integridade
-Jó,28:1,28:28,Onde se achará a sabedoria?
-Jó,29:1,29:25,Jó lembra a sua prosperidade passada
-Jó,30:1,30:31,A miséria presente de Jó
-Jó,31:1,31:40,Jó jura a sua inocência
-Jó,32:1,32:22,Eliú entra em cena
-Jó,33:1,33:33,Eliú: Deus fala ao homem
-Jó,34:1,34:37,Eliú defende a justiça de Deus
-Jó,35:1,35:16,Eliú: Deus não depende do homem
-Jó,36:1,37:24,Eliú exalta a majestade de Deus
-Jó,38:1,38:38,O Senhor responde do redemoinho
-Jó,38:39,39:30,Deus e os animais da criação
-Jó,40:1,40:24,Jó se cala; o beemote
-Jó,41:1,41:34,O leviatã
-Jó,42:1,42:17,Jó se arrepende e é restaurado
-Salmos,1:1,1:6,Os dois caminhos
-Salmos,2:1,2:12,O reino do Ungido
-Salmos,3:1,3:8,Confiança em meio ao perigo
-Salmos,4:1,4:8,Oração da noite
-Salmos,5:1,5:12,Oração da manhã
-Salmos,6:1,6:10,Súplica na aflição
-Salmos,7:1,7:17,"O Senhor, justo juiz"
-Salmos,8:1,8:9,A glória de Deus e a dignidade do homem
-Salmos,9:1,10:18,Louvor ao justo Juiz; contra o ímpio
-Salmos,11:1,11:7,O Senhor é o refúgio do justo
-Salmos,12:1,12:8,As palavras puras do Senhor
-Salmos,13:1,13:6,"Até quando, Senhor?"
-Salmos,14:1,14:7,A loucura do ímpio
-Salmos,15:1,15:5,Quem habitará no teu santo monte?
-Salmos,16:1,16:11,A herança do fiel
-Salmos,17:1,17:15,Oração do justo perseguido
-Salmos,18:1,18:50,Cântico de livramento de Davi
-Salmos,19:1,19:14,A glória de Deus na criação e na lei
-Salmos,20:1,20:9,Oração pelo rei
-Salmos,21:1,21:13,Ação de graças pela vitória do rei
-Salmos,22:1,22:31,"Deus meu, por que me desamparaste?"
-Salmos,23:1,23:6,O Senhor é o meu pastor
-Salmos,24:1,24:10,O Rei da glória
-Salmos,25:1,25:22,Oração por direção e perdão
-Salmos,26:1,26:12,Protesto de integridade
-Salmos,27:1,27:14,O Senhor é a minha luz
-Salmos,28:1,28:9,Súplica e ação de graças
-Salmos,29:1,29:11,A voz do Senhor na tempestade
-Salmos,30:1,30:12,Ação de graças pelo livramento
-Salmos,31:1,31:24,Nas tuas mãos entrego o meu espírito
-Salmos,32:1,32:11,A bem-aventurança do perdão
-Salmos,33:1,33:22,Louvor ao Criador e Senhor da história
-Salmos,34:1,34:22,Provai e vede que o Senhor é bom
-Salmos,35:1,35:28,Súplica contra os perseguidores
-Salmos,36:1,36:12,A maldade do homem e a bondade de Deus
-Salmos,37:1,37:40,Não te indignes por causa dos malfeitores
-Salmos,38:1,38:22,Oração de um penitente aflito
-Salmos,39:1,39:13,A brevidade da vida
-Salmos,40:1,40:17,Esperei confiantemente pelo Senhor
-Salmos,41:1,41:13,Feliz o que acode ao necessitado
-Salmos,42:1,43:5,A alma sedenta de Deus
-Salmos,44:1,44:26,Lamento do povo derrotado
-Salmos,45:1,45:17,Cântico das bodas do Rei
-Salmos,46:1,46:11,Deus é o nosso refúgio e fortaleza
-Salmos,47:1,47:9,"Deus, Rei de toda a terra"
-Salmos,48:1,48:14,"A glória de Sião, cidade de Deus"
-Salmos,49:1,49:20,A vaidade das riquezas
-Salmos,50:1,50:23,Deus julga o seu povo
-Salmos,51:1,51:19,Oração de arrependimento de Davi
-Salmos,52:1,52:9,O fim do soberbo
-Salmos,53:1,53:6,A loucura dos ímpios
-Salmos,54:1,54:7,Oração por livramento
-Salmos,55:1,55:23,Confia os teus cuidados ao Senhor
-Salmos,56:1,56:13,Em Deus ponho a minha confiança
-Salmos,57:1,57:11,Refúgio à sombra das tuas asas
-Salmos,58:1,58:11,Deus julga os juízes injustos
-Salmos,59:1,59:17,Oração contra os inimigos
-Salmos,60:1,60:12,Oração depois da derrota
-Salmos,61:1,61:8,Leva-me para a rocha
-Salmos,62:1,62:12,Só em Deus descansa a minha alma
-Salmos,63:1,63:11,A minha alma tem sede de ti
-Salmos,64:1,64:10,Deus castiga os maquinadores
-Salmos,65:1,65:13,Louvor pelas bênçãos da terra
-Salmos,66:1,66:20,Louvor pelas obras de Deus
-Salmos,67:1,67:7,"Louvem-te os povos, ó Deus"
-Salmos,68:1,68:35,A marcha triunfal de Deus
-Salmos,69:1,69:36,Clamor do aflito: o zelo da tua casa
-Salmos,70:1,70:5,Apressa-te em socorrer-me
-Salmos,71:1,71:24,Oração na velhice
-Salmos,72:1,72:20,O reino do Rei justo
-Salmos,73:1,73:28,A prosperidade dos ímpios e o santuário
-Salmos,74:1,74:23,Lamento pela ruína do santuário
-Salmos,75:1,75:10,Deus é o juiz
-Salmos,76:1,76:12,O Deus vitorioso de Sião
-Salmos,77:1,77:20,Consolo na lembrança das obras de Deus
-Salmos,78:1,78:39,Lições da história de Israel (I)
-Salmos,78:40,78:72,Lições da história de Israel (II)
-Salmos,79:1,79:13,Lamento pela destruição de Jerusalém
-Salmos,80:1,80:19,Restaura-nos: a videira de Israel
-Salmos,81:1,81:16,Exortação à fidelidade
-Salmos,82:1,82:8,Deus julga os juízes da terra
-Salmos,83:1,83:18,Oração contra a coalizão inimiga
-Salmos,84:1,84:12,Quão amáveis são os teus tabernáculos
-Salmos,85:1,85:13,Oração pela restauração
-Salmos,86:1,86:17,Oração do aflito ao Deus misericordioso
-Salmos,87:1,87:7,"Sião, mãe das nações"
-Salmos,88:1,88:18,Lamento nas trevas profundas
-Salmos,89:1,89:52,A aliança do Senhor com Davi
-Salmos,90:1,90:17,A eternidade de Deus e a fragilidade humana
-Salmos,91:1,91:16,Sob a proteção do Altíssimo
-Salmos,92:1,92:15,Louvor no dia de sábado
-Salmos,93:1,93:5,O Senhor reina
-Salmos,94:1,94:23,"Deus, vingador dos oprimidos"
-Salmos,95:1,95:11,"Vinde, adoremos ao Senhor"
-Salmos,96:1,96:13,Cantai ao Senhor um cântico novo
-Salmos,97:1,97:12,O Senhor reina: regozije-se a terra
-Salmos,98:1,98:9,O Senhor vem julgar a terra
-Salmos,99:1,99:9,Santo é o Senhor nosso Deus
-Salmos,100:1,100:5,Celebrai com júbilo ao Senhor
-Salmos,101:1,101:8,O propósito do rei íntegro
-Salmos,102:1,102:28,Oração do aflito
-Salmos,103:1,103:22,"Bendize, ó minha alma, ao Senhor"
-Salmos,104:1,104:35,A glória de Deus na criação
-Salmos,105:1,105:45,A fidelidade de Deus na história de Israel
-Salmos,106:1,106:48,A infidelidade de Israel e a misericórdia de Deus
-Salmos,107:1,107:43,Deus livra os que clamam
-Salmos,108:1,108:13,Louvor e confiança na vitória
-Salmos,109:1,109:31,Clamor contra o acusador
-Salmos,110:1,110:7,O Rei-Sacerdote à direita de Deus
-Salmos,111:1,111:10,As grandes obras do Senhor
-Salmos,112:1,112:10,Feliz o homem que teme ao Senhor
-Salmos,113:1,113:9,O Senhor exalta o humilde
-Salmos,114:1,114:8,O Êxodo: a terra treme
-Salmos,115:1,115:18,A Deus a glória; a vaidade dos ídolos
-Salmos,116:1,116:19,Ação de graças pelo livramento da morte
-Salmos,117:1,118:29,"Louvai, nações; a pedra angular"
-Salmos,119:1,119:24,Bem-aventurados os íntegros (Álefe–Guímel)
-Salmos,119:25,119:48,Ensina-me os teus decretos (Dálete–Vau)
-Salmos,119:49,119:72,Bom me foi ter sido afligido (Zain–Tete)
-Salmos,119:73,119:96,Para sempre está firmada a tua palavra (Iode–Lâmede)
-Salmos,119:97,119:120,Lâmpada para os meus pés (Mem–Sâmeque)
-Salmos,119:121,119:144,Maravilhosos são os teus testemunhos (Aim–Tsadê)
-Salmos,119:145,119:176,Clamo de todo o coração (Cofe–Tau)
-Salmos,120:1,120:7,Clamor de quem vive entre inimigos da paz
-Salmos,121:1,121:8,O Senhor é o teu guarda
-Salmos,122:1,122:9,Oração pela paz de Jerusalém
-Salmos,123:1,124:8,"Os olhos no Senhor, nosso socorro"
-Salmos,125:1,125:5,Os que confiam são como o monte Sião
-Salmos,126:1,126:6,Os que com lágrimas semeiam
-Salmos,127:1,128:6,A bênção do Senhor sobre a casa
-Salmos,129:1,129:8,Muitas vezes me angustiaram
-Salmos,130:1,131:3,Das profundezas; a alma sossegada
-Salmos,132:1,132:18,O Senhor escolheu Sião
-Salmos,133:1,134:3,A união dos irmãos; bênção noturna
-Salmos,135:1,135:21,Louvor ao Senhor soberano
-Salmos,136:1,136:26,A sua misericórdia dura para sempre
-Salmos,137:1,137:9,Junto aos rios da Babilônia
-Salmos,138:1,138:8,Louvor de todo o coração
-Salmos,139:1,139:24,"Senhor, tu me sondas e me conheces"
-Salmos,140:1,140:13,Livra-me do homem perverso
-Salmos,141:1,141:10,Oração da tarde
-Salmos,142:1,142:7,Clamor na caverna
-Salmos,143:1,143:12,Oração por livramento e direção
-Salmos,144:1,144:15,"Bendito seja o Senhor, minha rocha"
-Salmos,145:1,145:21,Grande é o Senhor e mui digno de louvor
-Salmos,146:1,146:10,Não confieis em príncipes
-Salmos,147:1,147:20,Louvor ao Deus que restaura Jerusalém
-Salmos,148:1,148:14,Louvem ao Senhor céus e terra
-Salmos,149:1,149:9,Cântico novo dos santos
-Salmos,150:1,150:6,Tudo o que tem fôlego louve ao Senhor
-Provérbios,1:1,1:19,Propósito do livro; contra os maus
-Provérbios,1:20,1:33,A Sabedoria clama nas ruas
-Provérbios,2:1,2:22,Os benefícios da sabedoria
-Provérbios,3:1,3:12,Confia no Senhor de todo o coração
-Provérbios,3:13,3:35,Feliz quem acha a sabedoria
-Provérbios,4:1,4:27,Adquire a sabedoria; guarda o coração
-Provérbios,5:1,5:23,Advertência contra a mulher adúltera
-Provérbios,6:1,6:19,"Fiança, preguiça e as sete abominações"
-Provérbios,6:20,6:35,O preço do adultério
-Provérbios,7:1,7:27,A sedução da mulher adúltera
-Provérbios,8:1,8:36,O discurso da Sabedoria
-Provérbios,9:1,9:18,O banquete da Sabedoria e da Loucura
-Provérbios,10:1,10:32,Provérbios de Salomão: o justo e o ímpio
-Provérbios,11:1,11:31,A balança justa e a integridade
-Provérbios,12:1,12:28,Quem ama a disciplina ama o saber
-Provérbios,13:1,13:25,O filho sábio e a esperança do justo
-Provérbios,14:1,14:35,O caminho que parece direito
-Provérbios,15:1,15:33,A resposta branda e o temor do Senhor
-Provérbios,16:1,16:33,"O homem propõe, o Senhor dispõe"
-Provérbios,17:1,17:28,O amigo ama em todo o tempo
-Provérbios,18:1,18:24,O nome do Senhor é torre forte
-Provérbios,19:1,19:29,O pobre íntegro e o conselho do Senhor
-Provérbios,20:1,20:30,O vinho escarnecedor; pesos falsos
-Provérbios,21:1,21:31,O coração do rei na mão do Senhor
-Provérbios,22:1,22:16,O bom nome e a educação da criança
-Provérbios,22:17,23:14,As palavras dos sábios
-Provérbios,23:15,23:35,"Filho, sê sábio; os males do vinho"
-Provérbios,24:1,24:34,Não invejes os maus; o campo do preguiçoso
-Provérbios,25:1,25:28,Provérbios copiados pelos homens de Ezequias
-Provérbios,26:1,26:28,"O tolo, o preguiçoso e o maldizente"
-Provérbios,27:1,27:27,Não te glories do dia de amanhã
-Provérbios,28:1,28:28,O justo é ousado como o leão
-Provérbios,29:1,29:27,"Não havendo profecia, o povo se corrompe"
-Provérbios,30:1,30:33,As palavras de Agur
-Provérbios,31:1,31:9,As palavras do rei Lemuel
-Provérbios,31:10,31:31,A mulher virtuosa
-Eclesiastes,1:1,1:18,Tudo é vaidade; a busca da sabedoria
-Eclesiastes,2:1,2:26,A vaidade dos prazeres e do trabalho
-Eclesiastes,3:1,3:22,Tudo tem o seu tempo
-Eclesiastes,4:1,4:16,"Opressão, inveja e companheirismo"
-Eclesiastes,5:1,5:20,O culto a Deus e a vaidade das riquezas
-Eclesiastes,6:1,6:12,Bens que não satisfazem
-Eclesiastes,7:1,7:29,Sabedoria para os dias maus
-Eclesiastes,8:1,8:17,Obediência ao rei; as obras de Deus
-Eclesiastes,9:1,9:18,A mesma sorte para todos; goza a vida
-Eclesiastes,10:1,10:20,Sabedoria e estultícia
-Eclesiastes,11:1,11:8,Lança o teu pão sobre as águas
-Eclesiastes,11:9,12:14,Lembra-te do teu Criador; conclusão
-Cantares,1:1,2:7,O amor da noiva e do noivo
-Cantares,2:8,3:5,O amado chega na primavera
-Cantares,3:6,5:1,O cortejo e as bodas
-Cantares,5:2,6:3,A noiva busca o amado
-Cantares,6:4,8:4,A formosura da amada
-Cantares,8:5,8:14,O amor é forte como a morte
-Isaías,1:1,1:31,Acusação contra Judá rebelde
-Isaías,2:1,2:22,O monte do Senhor e o Dia do Senhor
-Isaías,3:1,4:6,Juízo sobre Jerusalém e o Renovo
-Isaías,5:1,5:30,O cântico da vinha e os seis ais
-Isaías,6:1,6:13,A vocação de Isaías
-Isaías,7:1,7:25,Emanuel: o sinal dado a Acaz
-Isaías,8:1,9:7,Um menino nos nasceu
-Isaías,9:8,10:4,A mão estendida contra Israel
-Isaías,10:5,10:34,"Ai da Assíria, vara da ira de Deus"
-Isaías,11:1,12:6,O Renovo de Jessé e o cântico dos remidos
-Isaías,13:1,13:22,Oráculo contra Babilônia
-Isaías,14:1,14:23,A queda do rei de Babilônia
-Isaías,14:24,14:32,Oráculos contra a Assíria e a Filístia
-Isaías,15:1,16:14,Oráculo contra Moabe
-Isaías,17:1,17:14,Oráculo contra Damasco
-Isaías,18:1,18:7,Oráculo contra a Etiópia
-Isaías,19:1,20:6,Oráculo contra o Egito; Isaías despido
-Isaías,21:1,21:17,"Babilônia, Dumá e Arábia"
-Isaías,22:1,22:25,O vale da Visão; Sebna e Eliaquim
-Isaías,23:1,23:18,Oráculo contra Tiro
-Isaías,24:1,24:23,O juízo sobre toda a terra
-Isaías,25:1,26:21,O banquete no monte e o cântico de Judá
-Isaías,27:1,27:13,Leviatã vencido e a vinha restaurada
-Isaías,28:1,28:29,Ai de Efraim; a pedra angular em Sião
-Isaías,29:1,29:24,Ai de Ariel
-Isaías,30:1,30:33,Ai dos que confiam no Egito
-Isaías,31:1,32:20,O Egito não salva; o Rei justo
-Isaías,33:1,33:24,O Senhor é o nosso Rei
-Isaías,34:1,35:10,Juízo sobre Edom e o Caminho Santo
-Isaías,36:1,36:22,Senaqueribe ameaça Jerusalém
-Isaías,37:1,37:38,A oração de Ezequias e o livramento
-Isaías,38:1,38:22,A doença e o cântico de Ezequias
-Isaías,39:1,39:8,Os embaixadores de Babilônia
-Isaías,40:1,40:31,Consolai o meu povo
-Isaías,41:1,41:29,O Senhor ajuda Israel
-Isaías,42:1,42:25,O Servo do Senhor
-Isaías,43:1,43:28,O único Redentor de Israel
-Isaías,44:1,44:28,A loucura da idolatria
-Isaías,45:1,45:25,"Ciro, o ungido do Senhor"
-Isaías,46:1,47:15,Os ídolos e a queda de Babilônia
-Isaías,48:1,48:22,Saí de Babilônia
-Isaías,49:1,49:26,"O Servo, luz para os gentios"
-Isaías,50:1,50:11,O Servo obediente
-Isaías,51:1,51:16,Consolo para Sião
-Isaías,51:17,52:12,"Desperta, Jerusalém!"
-Isaías,52:13,53:12,O Servo sofredor
-Isaías,54:1,54:17,A glória futura de Sião
-Isaías,55:1,55:13,Convite à graça
-Isaías,56:1,56:8,Salvação para os estrangeiros
-Isaías,56:9,57:21,Atalaias cegos e a idolatria de Israel
-Isaías,58:1,58:14,O verdadeiro jejum
-Isaías,59:1,59:21,O pecado e o Redentor de Sião
-Isaías,60:1,60:22,A glória de Sião
-Isaías,61:1,61:11,O Espírito do Senhor está sobre mim
-Isaías,62:1,63:6,O novo nome de Sião e o vingador
-Isaías,63:7,64:12,Oração do povo arrependido
-Isaías,65:1,65:25,Novos céus e nova terra
-Isaías,66:1,66:24,Juízo final e glória das nações
-Jeremias,1:1,1:19,A vocação de Jeremias
-Jeremias,2:1,2:37,A infidelidade de Israel
-Jeremias,3:1,4:4,Convite ao arrependimento
-Jeremias,4:5,4:31,O desastre que vem do norte
-Jeremias,5:1,5:31,Nenhum justo em Jerusalém
-Jeremias,6:1,6:30,O cerco de Jerusalém
-Jeremias,7:1,8:3,O sermão no templo
-Jeremias,8:4,9:1,O pranto do profeta pelo povo
-Jeremias,9:2,9:26,Glorie-se em conhecer o Senhor
-Jeremias,10:1,10:25,O Deus verdadeiro e os ídolos
-Jeremias,11:1,11:17,A aliança violada
-Jeremias,11:18,12:17,A conspiração de Anatote e a queixa
-Jeremias,13:1,13:27,O cinto de linho
-Jeremias,14:1,15:9,A seca e a intercessão rejeitada
-Jeremias,15:10,15:21,A queixa de Jeremias e a resposta
-Jeremias,16:1,16:21,Jeremias proibido de casar
-Jeremias,17:1,17:27,O pecado gravado; a guarda do sábado
-Jeremias,18:1,18:23,Na casa do oleiro
-Jeremias,19:1,20:6,A botija quebrada; Pasur
-Jeremias,20:7,20:18,O lamento de Jeremias
-Jeremias,21:1,21:14,Resposta a Zedequias
-Jeremias,22:1,22:30,Contra os reis de Judá
-Jeremias,23:1,23:8,O Renovo justo
-Jeremias,23:9,23:40,Contra os falsos profetas
-Jeremias,24:1,24:10,Os dois cestos de figos
-Jeremias,25:1,25:38,Setenta anos e o cálice da ira
-Jeremias,26:1,26:24,Jeremias ameaçado de morte
-Jeremias,27:1,27:22,O jugo de Babilônia
-Jeremias,28:1,28:17,"Hananias, o falso profeta"
-Jeremias,29:1,29:32,Carta aos exilados
-Jeremias,30:1,30:24,Promessa de restauração
-Jeremias,31:1,31:26,A volta do remanescente
-Jeremias,31:27,31:40,A nova aliança
-Jeremias,32:1,32:44,Jeremias compra um campo
-Jeremias,33:1,33:26,O Renovo de Davi e a restauração
-Jeremias,34:1,34:22,Zedequias e os escravos libertos
-Jeremias,35:1,35:19,A fidelidade dos recabitas
-Jeremias,36:1,36:32,O rolo queimado por Jeoaquim
-Jeremias,37:1,37:21,Jeremias preso
-Jeremias,38:1,38:28,Jeremias no poço
-Jeremias,39:1,39:18,A queda de Jerusalém
-Jeremias,40:1,41:18,Gedalias governador e seu assassinato
-Jeremias,42:1,43:7,A fuga para o Egito
-Jeremias,43:8,44:30,Jeremias no Egito; a rainha dos céus
-Jeremias,45:1,45:5,Mensagem a Baruque
-Jeremias,46:1,46:28,Oráculo contra o Egito
-Jeremias,47:1,47:7,Oráculo contra os filisteus
-Jeremias,48:1,48:47,Oráculo contra Moabe
-Jeremias,49:1,49:22,Oráculos contra Amom e Edom
-Jeremias,49:23,49:39,"Contra Damasco, Quedar e Elão"
-Jeremias,50:1,50:46,Oráculo contra Babilônia
-Jeremias,51:1,51:33,A vingança do Senhor sobre Babilônia
-Jeremias,51:34,51:64,O rolo lançado no Eufrates
-Jeremias,52:1,52:34,A queda de Jerusalém e o exílio
-Lamentações,1:1,1:22,A desolação de Jerusalém
-Lamentações,2:1,2:22,A ira do Senhor sobre Sião
-Lamentações,3:1,3:39,As misericórdias que se renovam
-Lamentações,3:40,3:66,Esquadrinhemos os nossos caminhos
-Lamentações,4:1,4:22,O ouro escurecido de Sião
-Lamentações,5:1,5:22,Oração pela restauração
-Ezequiel,1:1,1:28,A visão da glória de Deus
-Ezequiel,2:1,3:15,A vocação de Ezequiel
-Ezequiel,3:16,3:27,O atalaia da casa de Israel
-Ezequiel,4:1,5:17,O cerco de Jerusalém encenado
-Ezequiel,6:1,6:14,Profecia contra os montes de Israel
-Ezequiel,7:1,7:27,O fim chegou
-Ezequiel,8:1,8:18,As abominações no templo
-Ezequiel,9:1,9:11,A marca na testa dos fiéis
-Ezequiel,10:1,10:22,A glória deixa o templo
-Ezequiel,11:1,11:25,Juízo dos príncipes e promessa de novo coração
-Ezequiel,12:1,12:28,O sinal do exílio
-Ezequiel,13:1,13:23,Contra os falsos profetas
-Ezequiel,14:1,14:11,Contra os idólatras que consultam o profeta
-Ezequiel,14:12,14:23,"Ainda que Noé, Daniel e Jó estivessem"
-Ezequiel,15:1,15:8,A videira inútil
-Ezequiel,16:1,16:63,"Jerusalém, a esposa infiel"
-Ezequiel,17:1,17:24,A parábola das duas águias
-Ezequiel,18:1,18:32,"A alma que pecar, essa morrerá"
-Ezequiel,19:1,19:14,Lamentação sobre os príncipes de Israel
-Ezequiel,20:1,20:44,A história da rebeldia de Israel
-Ezequiel,20:45,21:32,A espada do Senhor desembainhada
-Ezequiel,22:1,22:31,Os pecados de Jerusalém
-Ezequiel,23:1,23:49,"Oolá e Oolibá, as irmãs infiéis"
-Ezequiel,24:1,24:14,A parábola da panela ao fogo
-Ezequiel,24:15,24:27,A morte da mulher de Ezequiel
-Ezequiel,25:1,25:17,"Contra Amom, Moabe, Edom e Filístia"
-Ezequiel,26:1,26:21,Profecia contra Tiro
-Ezequiel,27:1,27:36,Lamentação sobre Tiro
-Ezequiel,28:1,28:26,Contra o rei de Tiro e contra Sidom
-Ezequiel,29:1,29:21,Profecia contra o Egito
-Ezequiel,30:1,30:26,O dia do Egito
-Ezequiel,31:1,31:18,"Faraó, o cedro do Líbano"
-Ezequiel,32:1,32:32,Lamentação sobre Faraó
-Ezequiel,33:1,33:20,O atalaia e a responsabilidade pessoal
-Ezequiel,33:21,33:33,A notícia da queda de Jerusalém
-Ezequiel,34:1,34:31,Os maus pastores e o Bom Pastor
-Ezequiel,35:1,35:15,Contra o monte Seir
-Ezequiel,36:1,36:15,Promessa aos montes de Israel
-Ezequiel,36:16,36:38,Um coração novo e um espírito novo
-Ezequiel,37:1,37:14,O vale de ossos secos
-Ezequiel,37:15,37:28,Os dois pedaços de madeira
-Ezequiel,38:1,38:23,Gogue invade a terra de Israel
-Ezequiel,39:1,39:29,A derrota de Gogue
-Ezequiel,40:1,40:49,O novo templo: átrios e portas
-Ezequiel,41:1,42:20,O santuário e as câmaras dos sacerdotes
-Ezequiel,43:1,43:27,A glória volta ao templo
-Ezequiel,44:1,44:31,"O príncipe, os levitas e os sacerdotes"
-Ezequiel,45:1,46:24,"A porção sagrada, o príncipe e as ofertas"
-Ezequiel,47:1,47:12,O rio que sai do templo
-Ezequiel,47:13,48:35,A partilha da terra entre as tribos
-Daniel,1:1,1:21,Daniel e seus amigos na Babilônia
-Daniel,2:1,2:49,O sonho da grande estátua
-Daniel,3:1,3:30,A fornalha ardente
-Daniel,4:1,4:37,A humilhação de Nabucodonosor
-Daniel,5:1,5:31,A escrita na parede
-Daniel,6:1,6:28,Daniel na cova dos leões
-Daniel,7:1,7:28,Os quatro animais e o Filho do Homem
-Daniel,8:1,8:27,O carneiro e o bode
-Daniel,9:1,9:27,A oração de Daniel e as setenta semanas
-Daniel,10:1,10:21,A visão junto ao rio Tigre
-Daniel,11:1,11:45,Os reis do Norte e do Sul
-Daniel,12:1,12:13,O tempo do fim
-Oseias,1:1,1:11,O casamento de Oseias e seus filhos
-Oseias,2:1,3:5,O amor de Deus pela esposa infiel
-Oseias,4:1,4:19,A contenda do Senhor com Israel
-Oseias,5:1,6:3,Juízo sobre Efraim e chamado à volta
-Oseias,6:4,7:16,A inconstância de Efraim
-Oseias,8:1,8:14,Semeiam ventos e segarão tormentas
-Oseias,9:1,9:17,O castigo de Efraim
-Oseias,10:1,10:15,"Israel, vide frondosa"
-Oseias,11:1,11:12,O amor de Deus por Israel
-Oseias,12:1,12:14,Jacó e a infidelidade de Efraim
-Oseias,13:1,13:16,O juízo sobre Efraim
-Oseias,14:1,14:9,Convite ao arrependimento e promessa de cura
-Joel,1:1,1:20,A praga de gafanhotos
-Joel,2:1,2:17,O dia do Senhor e o chamado ao arrependimento
-Joel,2:18,2:32,A restauração e o derramamento do Espírito
-Joel,3:1,3:21,O juízo das nações no vale de Josafá
-Amós,1:1,2:16,Juízo sobre as nações e sobre Israel
-Amós,3:1,3:15,Testemunho contra a casa de Jacó
-Amós,4:1,4:13,"Contudo, não vos convertestes a mim"
-Amós,5:1,5:27,Buscai-me e vivei
-Amós,6:1,6:14,Ai dos que andam à vontade em Sião
-Amós,7:1,7:17,As visões e o conflito com Amazias
-Amós,8:1,8:14,O cesto de frutos de verão
-Amós,9:1,9:15,A ruína e a restauração do tabernáculo de Davi
-Obadias,1:1,1:21,O juízo contra Edom
-Jonas,1:1,1:17,Jonas foge da presença do Senhor
-Jonas,2:1,2:10,A oração de Jonas
-Jonas,3:1,3:10,O arrependimento de Nínive
-Jonas,4:1,4:11,A ira de Jonas e a compaixão de Deus
-Miqueias,1:1,1:16,Juízo sobre Samaria e Jerusalém
-Miqueias,2:1,2:13,Ai dos que tramam a iniquidade
-Miqueias,3:1,3:12,Contra os chefes e profetas de Israel
-Miqueias,4:1,4:13,O monte da casa do Senhor
-Miqueias,5:1,5:15,O governante que virá de Belém
-Miqueias,6:1,6:16,O que o Senhor pede de ti
-Miqueias,7:1,7:20,Quem é Deus semelhante a ti?
-Naum,1:1,1:15,O Senhor é Deus zeloso e vingador
-Naum,2:1,3:19,A queda de Nínive
-Habacuque,1:1,1:17,A queixa do profeta e a resposta de Deus
-Habacuque,2:1,2:20,O justo viverá pela sua fé
-Habacuque,3:1,3:19,A oração de Habacuque
-Sofonias,1:1,1:18,O grande dia do Senhor
-Sofonias,2:1,3:8,Juízo sobre as nações e sobre Jerusalém
-Sofonias,3:9,3:20,A restauração do remanescente
-Ageu,1:1,1:15,Chamado para reconstruir o templo
-Ageu,2:1,2:23,A glória da segunda casa e Zorobabel
-Zacarias,1:1,1:21,Chamado à conversão e as primeiras visões
-Zacarias,2:1,2:13,O homem com o cordel de medir
-Zacarias,3:1,3:10,A purificação do sumo sacerdote Josué
-Zacarias,4:1,4:14,O candelabro e as duas oliveiras
-Zacarias,5:1,5:11,O rolo voante e a mulher no efa
-Zacarias,6:1,6:15,Os quatro carros e a coroação de Josué
-Zacarias,7:1,8:23,O jejum verdadeiro e as promessas a Sião
-Zacarias,9:1,9:17,A vinda do Rei de Sião
-Zacarias,10:1,10:12,O Senhor fortalecerá a casa de Judá
-Zacarias,11:1,11:17,Os dois cajados e o pastor inútil
-Zacarias,12:1,13:9,O traspassado e a fonte purificadora
-Zacarias,14:1,14:21,O dia do Senhor e o seu reinado
-Malaquias,1:1,1:14,O amor de Deus e as ofertas impuras
-Malaquias,2:1,2:16,Contra os sacerdotes e o divórcio
-Malaquias,2:17,3:12,O mensageiro da aliança e os dízimos
-Malaquias,3:13,4:6,O livro memorial e o dia do Senhor
-Mateus,1:1,1:17,Genealogia de Jesus Cristo
-Mateus,1:18,1:25,O nascimento de Jesus
-Mateus,2:1,2:12,A visita dos magos
-Mateus,2:13,2:22,A fuga para o Egito e a volta a Nazaré
-Mateus,3:1,3:17,João Batista e o batismo de Jesus
-Mateus,4:1,4:11,A tentação de Jesus
-Mateus,4:12,4:25,Início do ministério na Galileia
-Mateus,5:1,5:16,As bem-aventuranças; sal e luz
-Mateus,5:17,5:48,Jesus e a lei
-Mateus,6:1,6:18,"Esmola, oração e jejum"
-Mateus,6:19,6:34,Tesouros no céu; a ansiedade
-Mateus,7:1,7:29,Não julgueis; a porta estreita; os dois alicerces
-Mateus,8:1,8:17,"O leproso, o servo do centurião e outras curas"
-Mateus,8:18,8:34,A tempestade acalmada; os endemoninhados gadarenos
-Mateus,9:1,9:17,O paralítico; a vocação de Mateus; o jejum
-Mateus,9:18,9:38,A filha de Jairo e outras curas
-Mateus,10:1,10:23,A missão dos doze
-Mateus,10:24,10:42,Não temais; o custo do discipulado
-Mateus,11:1,11:19,Jesus e João Batista
-Mateus,11:20,11:30,Ais sobre as cidades; vinde a mim
-Mateus,12:1,12:21,O Senhor do sábado
-Mateus,12:22,12:50,Jesus e Belzebu; o sinal de Jonas
-Mateus,13:1,13:23,A parábola do semeador
-Mateus,13:24,13:58,"O joio, a mostarda e outras parábolas"
-Mateus,14:1,14:21,Morte de João; a multiplicação para cinco mil
-Mateus,14:22,14:36,Jesus anda sobre o mar
-Mateus,15:1,15:20,A tradição dos anciãos
-Mateus,15:21,15:39,A mulher cananeia; quatro mil alimentados
-Mateus,16:1,16:12,O fermento dos fariseus e saduceus
-Mateus,16:13,16:28,A confissão de Pedro; o anúncio da paixão
-Mateus,17:1,17:13,A transfiguração
-Mateus,17:14,17:27,O menino lunático; o imposto do templo
-Mateus,18:1,18:14,O maior no reino; a ovelha perdida
-Mateus,18:15,18:35,Disciplina e perdão; o credor incompassivo
-Mateus,19:1,19:15,O divórcio; Jesus abençoa as crianças
-Mateus,19:16,19:30,O jovem rico
-Mateus,20:1,20:16,Os trabalhadores da vinha
-Mateus,20:17,20:34,O pedido da mãe de Tiago e João; dois cegos
-Mateus,21:1,21:17,A entrada triunfal; a purificação do templo
-Mateus,21:18,21:32,A figueira; a autoridade de Jesus; os dois filhos
-Mateus,21:33,21:46,A parábola dos lavradores maus
-Mateus,22:1,22:22,As bodas; o tributo a César
-Mateus,22:23,22:46,A ressurreição; o grande mandamento; o Cristo
-Mateus,23:1,23:39,Ais contra os escribas e fariseus
-Mateus,24:1,24:28,Os sinais do fim; a grande tribulação
-Mateus,24:29,24:51,A vinda do Filho do Homem; vigiai
-Mateus,25:1,25:30,As dez virgens; os talentos
-Mateus,25:31,25:46,O juízo final
-Mateus,26:1,26:16,A unção em Betânia; a traição de Judas
-Mateus,26:17,26:35,A Ceia do Senhor
-Mateus,26:36,26:56,Getsêmani e a prisão de Jesus
-Mateus,26:57,26:75,Jesus perante o Sinédrio; Pedro nega
-Mateus,27:1,27:26,A morte de Judas; Jesus perante Pilatos
-Mateus,27:27,27:56,A crucificação e a morte de Jesus
-Mateus,27:57,27:65,O sepultamento; a guarda do sepulcro
-Mateus,28:1,28:20,A ressurreição; a grande comissão
-Marcos,1:1,1:13,João Batista; o batismo e a tentação
-Marcos,1:14,1:34,Os primeiros discípulos; curas em Cafarnaum
-Marcos,1:35,1:45,Pregação na Galileia; a cura de um leproso
-Marcos,2:1,2:22,O paralítico; a vocação de Levi; o jejum
-Marcos,2:23,3:12,O Senhor do sábado; a mão ressequida
-Marcos,3:13,3:35,Os doze; Jesus e Belzebu; sua família
-Marcos,4:1,4:34,As parábolas do reino
-Marcos,4:35,5:20,A tempestade; o endemoninhado geraseno
-Marcos,5:21,5:43,A filha de Jairo; a mulher enferma
-Marcos,6:1,6:29,Rejeição em Nazaré; missão dos doze; morte de João
-Marcos,6:30,6:56,Cinco mil alimentados; Jesus anda sobre o mar
-Marcos,7:1,7:23,A tradição dos anciãos
-Marcos,7:24,7:37,A mulher siro-fenícia; o surdo e gago
-Marcos,8:1,8:21,Quatro mil alimentados; o fermento dos fariseus
-Marcos,8:22,9:1,O cego de Betsaida; a confissão de Pedro
-Marcos,9:2,9:29,A transfiguração; o menino endemoninhado
-Marcos,9:30,9:50,Quem é o maior
-Marcos,10:1,10:16,O divórcio; Jesus abençoa as crianças
-Marcos,10:17,10:31,O jovem rico
-Marcos,10:32,10:52,O pedido de Tiago e João; o cego Bartimeu
-Marcos,11:1,11:26,A entrada triunfal; a figueira; o templo
-Marcos,11:27,12:12,A autoridade de Jesus; os lavradores maus
-Marcos,12:13,12:44,"Tributo, ressurreição e a oferta da viúva"
-Marcos,13:1,13:37,O sermão profético
-Marcos,14:1,14:31,A unção em Betânia; a Ceia do Senhor
-Marcos,14:32,14:52,Getsêmani e a prisão de Jesus
-Marcos,14:53,14:72,Jesus perante o Sinédrio; Pedro nega
-Marcos,15:1,15:20,Jesus perante Pilatos
-Marcos,15:21,15:47,A crucificação e o sepultamento
-Marcos,16:1,16:20,A ressurreição
-Lucas,1:1,1:25,Prólogo; o anúncio do nascimento de João
-Lucas,1:26,1:56,O anúncio a Maria; o Magnificat
-Lucas,1:57,1:80,O nascimento de João; o cântico de Zacarias
-Lucas,2:1,2:21,O nascimento de Jesus; os pastores
-Lucas,2:22,2:40,A apresentação no templo; Simeão e Ana
-Lucas,2:41,2:52,O menino Jesus no templo
-Lucas,3:1,3:20,A pregação de João Batista
-Lucas,3:21,3:38,O batismo e a genealogia de Jesus
-Lucas,4:1,4:13,A tentação de Jesus
-Lucas,4:14,4:30,Jesus rejeitado em Nazaré
-Lucas,4:31,4:44,Curas em Cafarnaum
-Lucas,5:1,5:16,A pesca maravilhosa; a cura de um leproso
-Lucas,5:17,5:39,O paralítico; a vocação de Levi; o jejum
-Lucas,6:1,6:16,O Senhor do sábado; a escolha dos doze
-Lucas,6:17,6:36,Bem-aventuranças e ais; amai os inimigos
-Lucas,6:37,6:49,Não julgueis; a árvore e o fruto; os alicerces
-Lucas,7:1,7:17,O servo do centurião; o filho da viúva de Naim
-Lucas,7:18,7:35,Jesus e João Batista
-Lucas,7:36,8:3,A pecadora perdoada; as mulheres que serviam
-Lucas,8:4,8:21,O semeador; a candeia; a família de Jesus
-Lucas,8:22,8:39,A tempestade; o endemoninhado geraseno
-Lucas,8:40,8:56,A filha de Jairo; a mulher enferma
-Lucas,9:1,9:17,A missão dos doze; cinco mil alimentados
-Lucas,9:18,9:36,A confissão de Pedro; a transfiguração
-Lucas,9:37,9:62,O menino endemoninhado; o custo de seguir
-Lucas,10:1,10:24,A missão dos setenta
-Lucas,10:25,10:42,O bom samaritano; Marta e Maria
-Lucas,11:1,11:13,Jesus ensina a orar
-Lucas,11:14,11:36,Jesus e Belzebu; o sinal de Jonas
-Lucas,11:37,11:54,Ais contra fariseus e intérpretes da lei
-Lucas,12:1,12:21,O fermento dos fariseus; o rico insensato
-Lucas,12:22,12:34,A ansiedade; o tesouro no céu
-Lucas,12:35,12:59,Vigilância; divisão; os sinais dos tempos
-Lucas,13:1,13:21,Arrependimento; a mulher encurvada
-Lucas,13:22,13:35,A porta estreita; lamento sobre Jerusalém
-Lucas,14:1,14:24,À mesa com fariseus; a grande ceia
-Lucas,14:25,14:35,O custo do discipulado
-Lucas,15:1,15:10,A ovelha e a dracma perdidas
-Lucas,15:11,15:32,O filho pródigo
-Lucas,16:1,16:18,O administrador infiel
-Lucas,16:19,16:31,O rico e Lázaro
-Lucas,17:1,17:19,"Perdão, fé, serviço; os dez leprosos"
-Lucas,17:20,17:37,A vinda do reino
-Lucas,18:1,18:17,A viúva importuna; o fariseu e o publicano
-Lucas,18:18,18:43,O jovem rico; o cego de Jericó
-Lucas,19:1,19:27,Zaqueu; a parábola das minas
-Lucas,19:28,19:48,A entrada triunfal; a purificação do templo
-Lucas,20:1,20:19,A autoridade de Jesus; os lavradores maus
-Lucas,20:20,20:47,O tributo; a ressurreição; o filho de Davi
-Lucas,21:1,21:38,A oferta da viúva; o sermão profético
-Lucas,22:1,22:38,A traição de Judas; a Ceia do Senhor
-Lucas,22:39,22:70,Getsêmani; a prisão; Pedro nega
-Lucas,23:1,23:25,Jesus perante Pilatos e Herodes
-Lucas,23:26,23:56,A crucificação e o sepultamento
-Lucas,24:1,24:12,A ressurreição
-Lucas,24:13,24:35,O caminho de Emaús
-Lucas,24:36,24:53,Jesus aparece aos discípulos; a ascensão
-João,1:1,1:18,O Verbo se fez carne
-João,1:19,1:34,O testemunho de João Batista
-João,1:35,1:51,Os primeiros discípulos
-João,2:1,2:12,As bodas de Caná
-João,2:13,2:25,A purificação do templo
-João,3:1,3:21,Jesus e Nicodemos
-João,3:22,3:36,Convém que ele cresça
-João,4:1,4:42,A mulher samaritana
-João,4:43,4:54,A cura do filho do oficial
-João,5:1,5:18,O paralítico de Betesda
-João,5:19,5:47,A autoridade do Filho
-João,6:1,6:21,Cinco mil alimentados; Jesus anda sobre o mar
-João,6:22,6:59,O pão da vida
-João,6:60,6:71,Muitos se retiram; a confissão de Pedro
-João,7:1,7:36,Jesus na festa dos tabernáculos
-João,7:37,8:11,Rios de água viva; a mulher adúltera
-João,8:12,8:30,A luz do mundo
-João,8:31,8:59,"A verdade vos libertará; antes de Abraão, Eu Sou"
-João,9:1,9:41,A cura do cego de nascença
-João,10:1,10:21,O bom pastor
-João,10:22,10:42,Na festa da dedicação
-João,11:1,11:44,A ressurreição de Lázaro
-João,11:45,12:11,A conspiração; a unção em Betânia
-João,12:12,12:36,A entrada triunfal; é chegada a hora
-João,12:37,12:50,A incredulidade dos judeus
-João,13:1,13:20,Jesus lava os pés dos discípulos
-João,13:21,13:38,O traidor; o novo mandamento
-João,14:1,14:31,"O caminho, a verdade e a vida; o Consolador"
-João,15:1,15:27,A videira verdadeira; o ódio do mundo
-João,16:1,16:33,A obra do Espírito; a tristeza em alegria
-João,17:1,17:26,A oração sacerdotal
-João,18:1,18:27,A prisão de Jesus; Pedro nega
-João,18:28,19:16,Jesus perante Pilatos
-João,19:17,19:42,A crucificação e o sepultamento
-João,20:1,20:18,O sepulcro vazio; Maria Madalena
-João,20:19,20:31,Jesus aparece aos discípulos; Tomé
-João,21:1,21:25,Junto ao mar de Tiberíades; Pedro restaurado
-Atos,1:1,1:26,A ascensão; a escolha de Matias
-Atos,2:1,2:13,O Pentecostes
-Atos,2:14,2:47,O sermão de Pedro; a primeira igreja
-Atos,3:1,3:26,A cura do coxo; o sermão no pórtico
-Atos,4:1,4:31,Pedro e João perante o Sinédrio
-Atos,4:32,5:11,Os bens em comum; Ananias e Safira
-Atos,5:12,5:42,Os apóstolos presos e libertados
-Atos,6:1,6:15,A escolha dos sete; a prisão de Estêvão
-Atos,7:1,7:53,O discurso de Estêvão
-Atos,7:54,8:3,O martírio de Estêvão; a perseguição
-Atos,8:4,8:25,"Filipe em Samaria; Simão, o mágico"
-Atos,8:26,8:40,Filipe e o eunuco etíope
-Atos,9:1,9:31,A conversão de Saulo
-Atos,9:32,9:43,Pedro cura Eneias e ressuscita Dorcas
-Atos,10:1,10:33,Cornélio e a visão de Pedro
-Atos,10:34,10:48,O Espírito derramado sobre os gentios
-Atos,11:1,11:18,Pedro presta contas em Jerusalém
-Atos,11:19,11:30,A igreja em Antioquia
-Atos,12:1,12:25,Tiago morto; Pedro liberto; a morte de Herodes
-Atos,13:1,13:12,Barnabé e Saulo enviados; Chipre
-Atos,13:13,13:52,Paulo em Antioquia da Pisídia
-Atos,14:1,14:28,"Icônio, Listra e Derbe"
-Atos,15:1,15:35,O concílio de Jerusalém
-Atos,15:36,16:15,Paulo e Barnabé se separam; Lídia
-Atos,16:16,16:40,Paulo e Silas na prisão em Filipos
-Atos,17:1,17:15,Tessalônica e Bereia
-Atos,17:16,17:34,Paulo em Atenas
-Atos,18:1,18:22,Paulo em Corinto
-Atos,18:23,19:20,Apolo; Paulo em Éfeso
-Atos,19:21,19:41,O tumulto em Éfeso
-Atos,20:1,20:16,Macedônia e Trôade; Êutico
-Atos,20:17,20:38,A despedida dos presbíteros de Éfeso
-Atos,21:1,21:26,A viagem a Jerusalém
-Atos,21:27,22:29,A prisão no templo; a defesa de Paulo
-Atos,22:30,23:35,Perante o Sinédrio; a conspiração
-Atos,24:1,24:27,Paulo perante Félix
-Atos,25:1,25:27,Paulo perante Festo; apela para César
-Atos,26:1,26:32,A defesa de Paulo perante Agripa
-Atos,27:1,27:44,A viagem e o naufrágio
-Atos,28:1,28:31,Malta; Paulo em Roma
-Romanos,1:1,1:7,Saudação aos santos em Roma
-Romanos,1:8,1:17,"O evangelho, poder de Deus"
-Romanos,1:18,1:32,A ira de Deus contra a impiedade
-Romanos,2:1,2:16,O justo juízo de Deus
-Romanos,2:17,2:29,Os judeus e a lei
-Romanos,3:1,3:20,Todos estão debaixo do pecado
-Romanos,3:21,3:31,A justificação pela fé
-Romanos,4:1,4:25,Abraão justificado pela fé
-Romanos,5:1,5:11,Paz com Deus
-Romanos,5:12,5:21,Adão e Cristo
-Romanos,6:1,6:14,"Mortos para o pecado, vivos para Deus"
-Romanos,6:15,6:23,Servos da justiça
-Romanos,7:1,7:6,Livres da lei
-Romanos,7:7,7:25,A luta contra o pecado
-Romanos,8:1,8:17,A vida no Espírito
-Romanos,8:18,8:30,A glória futura
-Romanos,8:31,8:39,Mais que vencedores
-Romanos,9:1,9:18,A eleição soberana de Deus
-Romanos,9:19,9:33,O oleiro e o barro
-Romanos,10:1,10:21,A justiça que vem da fé
-Romanos,11:1,11:10,O remanescente segundo a graça
-Romanos,11:11,11:24,Os ramos enxertados
-Romanos,11:25,11:36,Todo o Israel será salvo
-Romanos,12:1,12:8,O sacrifício vivo e os dons
-Romanos,12:9,12:21,O amor sem hipocrisia
-Romanos,13:1,13:7,A submissão às autoridades
-Romanos,13:8,13:14,O amor e o dia que se aproxima
-Romanos,14:1,14:12,Não julgueis o irmão
-Romanos,14:13,14:23,Não escandalizeis o fraco
-Romanos,15:1,15:13,Acolhei-vos uns aos outros
-Romanos,15:14,15:33,O ministério e os planos de Paulo
-Romanos,16:1,16:16,Saudações pessoais
-Romanos,16:17,16:27,Advertências finais e doxologia
-1 Coríntios,1:1,1:9,Saudação e ação de graças
-1 Coríntios,1:10,1:17,Divisões na igreja
-1 Coríntios,1:18,1:31,A loucura da cruz
-1 Coríntios,2:1,2:16,A sabedoria de Deus revelada pelo Espírito
-1 Coríntios,3:1,3:9,Cooperadores de Deus
-1 Coríntios,3:10,3:23,O fundamento e o santuário de Deus
-1 Coríntios,4:1,4:21,Ministros de Cristo
-1 Coríntios,5:1,5:13,A imoralidade na igreja
-1 Coríntios,6:1,6:11,Demandas entre irmãos
-1 Coríntios,6:12,6:20,O corpo é santuário do Espírito
-1 Coríntios,7:1,7:16,Instruções sobre o casamento
-1 Coríntios,7:17,7:24,Permanecer na vocação
-1 Coríntios,7:25,7:40,Solteiros e viúvas
-1 Coríntios,8:1,8:13,Comida sacrificada a ídolos
-1 Coríntios,9:1,9:18,Os direitos do apóstolo
-1 Coríntios,9:19,9:27,Tudo para com todos
-1 Coríntios,10:1,10:13,Os exemplos de Israel
-1 Coríntios,10:14,11:1,Fugi da idolatria
-1 Coríntios,11:2,11:16,O véu e a ordem no culto
-1 Coríntios,11:17,11:34,A Ceia do Senhor
-1 Coríntios,12:1,12:11,Os dons espirituais
-1 Coríntios,12:12,12:31,"Um só corpo, muitos membros"
-1 Coríntios,13:1,13:13,O amor
-1 Coríntios,14:1,14:25,Profecia e línguas
-1 Coríntios,14:26,14:40,A ordem no culto
-1 Coríntios,15:1,15:11,A ressurreição de Cristo
-1 Coríntios,15:12,15:34,Se não há ressurreição
-1 Coríntios,15:35,15:58,O corpo ressurreto
-1 Coríntios,16:1,16:24,A coleta e saudações finais
-2 Coríntios,1:1,1:11,O Deus de toda consolação
-2 Coríntios,1:12,2:4,A mudança de planos de Paulo
-2 Coríntios,2:5,2:17,Perdão ao ofensor e o triunfo em Cristo
-2 Coríntios,3:1,3:18,Ministros da nova aliança
-2 Coríntios,4:1,4:18,Tesouro em vasos de barro
-2 Coríntios,5:1,5:10,A habitação celestial
-2 Coríntios,5:11,5:21,O ministério da reconciliação
-2 Coríntios,6:1,6:13,As provas do ministério
-2 Coríntios,6:14,7:1,Não vos ponhais em jugo desigual
-2 Coríntios,7:2,7:16,A tristeza segundo Deus
-2 Coríntios,8:1,8:15,A graça da liberalidade
-2 Coríntios,8:16,8:24,Tito e os irmãos enviados
-2 Coríntios,9:1,9:15,Deus ama quem dá com alegria
-2 Coríntios,10:1,10:18,Paulo defende sua autoridade
-2 Coríntios,11:1,11:15,Os falsos apóstolos
-2 Coríntios,11:16,11:33,Os sofrimentos de Paulo
-2 Coríntios,12:1,12:10,O espinho na carne
-2 Coríntios,12:11,12:21,O cuidado de Paulo pelos coríntios
-2 Coríntios,13:1,13:14,Exortações finais
-Gálatas,1:1,1:10,Não há outro evangelho
-Gálatas,1:11,1:24,O chamado de Paulo
-Gálatas,2:1,2:10,Paulo reconhecido pelos apóstolos
-Gálatas,2:11,2:21,Paulo repreende Pedro
-Gálatas,3:1,3:14,"Pela fé, não pelas obras da lei"
-Gálatas,3:15,3:29,A lei e a promessa
-Gálatas,4:1,4:11,"Filhos, não escravos"
-Gálatas,4:12,4:20,A preocupação de Paulo com os gálatas
-Gálatas,4:21,4:31,Agar e Sara
-Gálatas,5:1,5:15,A liberdade em Cristo
-Gálatas,5:16,5:26,As obras da carne e o fruto do Espírito
-Gálatas,6:1,6:18,Levai as cargas uns dos outros
-Efésios,1:1,1:14,As bênçãos espirituais em Cristo
-Efésios,1:15,1:23,Oração por sabedoria
-Efésios,2:1,2:10,Salvos pela graça
-Efésios,2:11,2:22,Um só povo em Cristo
-Efésios,3:1,3:13,O mistério revelado aos gentios
-Efésios,3:14,3:21,Oração pelo amor de Cristo
-Efésios,4:1,4:16,A unidade do corpo
-Efésios,4:17,4:32,O novo homem
-Efésios,5:1,5:21,Imitadores de Deus
-Efésios,5:22,5:33,Maridos e mulheres
-Efésios,6:1,6:9,"Filhos, pais, servos e senhores"
-Efésios,6:10,6:24,A armadura de Deus
-Filipenses,1:1,1:11,Ação de graças e oração
-Filipenses,1:12,1:26,Para mim o viver é Cristo
-Filipenses,1:27,2:11,A humildade de Cristo
-Filipenses,2:12,2:30,Desenvolvei a vossa salvação
-Filipenses,3:1,3:11,Tudo é perda diante de Cristo
-Filipenses,3:12,4:1,Prossigo para o alvo
-Filipenses,4:2,4:9,Alegrai-vos sempre no Senhor
-Filipenses,4:10,4:23,A gratidão de Paulo
-Colossenses,1:1,1:14,Ação de graças e oração
-Colossenses,1:15,1:23,A supremacia de Cristo
-Colossenses,1:24,2:5,O ministério de Paulo
-Colossenses,2:6,2:23,A plenitude em Cristo
-Colossenses,3:1,3:17,A nova vida em Cristo
-Colossenses,3:18,4:1,Deveres na família
-Colossenses,4:2,4:18,Exortações e saudações finais
-1 Tessalonicenses,1:1,1:10,A fé exemplar dos tessalonicenses
-1 Tessalonicenses,2:1,2:16,O ministério de Paulo em Tessalônica
-1 Tessalonicenses,2:17,3:13,A saudade de Paulo e o relato de Timóteo
-1 Tessalonicenses,4:1,4:12,Uma vida que agrada a Deus
-1 Tessalonicenses,4:13,4:18,A vinda do Senhor
-1 Tessalonicenses,5:1,5:11,O Dia do Senhor
-1 Tessalonicenses,5:12,5:28,Exortações finais
-2 Tessalonicenses,1:1,1:12,O justo juízo na vinda de Cristo
-2 Tessalonicenses,2:1,2:12,O homem da iniquidade
-2 Tessalonicenses,2:13,3:5,Permanecei firmes
-2 Tessalonicenses,3:6,3:18,Contra a ociosidade
-1 Timóteo,1:1,1:11,Contra os falsos mestres
-1 Timóteo,1:12,1:20,A graça de Deus para com Paulo
-1 Timóteo,2:1,2:15,A oração e o culto
-1 Timóteo,3:1,3:13,Bispos e diáconos
-1 Timóteo,3:14,4:5,O mistério da piedade e a apostasia
-1 Timóteo,4:6,4:16,O bom ministro de Cristo
-1 Timóteo,5:1,5:16,O cuidado das viúvas
-1 Timóteo,5:17,6:2,Presbíteros e servos
-1 Timóteo,6:3,6:10,A piedade com contentamento
-1 Timóteo,6:11,6:21,Combate o bom combate da fé
-2 Timóteo,1:1,1:18,Não te envergonhes do evangelho
-2 Timóteo,2:1,2:13,O bom soldado de Cristo
-2 Timóteo,2:14,2:26,O obreiro aprovado
-2 Timóteo,3:1,3:17,Os últimos dias e as Escrituras
-2 Timóteo,4:1,4:8,Prega a palavra
-2 Timóteo,4:9,4:22,Instruções pessoais
-Tito,1:1,1:16,Presbíteros e falsos mestres em Creta
-Tito,2:1,2:15,A sã doutrina e a graça educadora
-Tito,3:1,3:15,Salvos pela misericórdia de Deus
-Filemom,1:1,1:25,Paulo intercede por Onésimo
-Hebreus,1:1,1:14,O Filho superior aos anjos
-Hebreus,2:1,2:18,Tão grande salvação
-Hebreus,3:1,3:19,Cristo superior a Moisés
-Hebreus,4:1,4:13,O descanso do povo de Deus
-Hebreus,4:14,5:10,"Jesus, o grande sumo sacerdote"
-Hebreus,5:11,6:12,Advertência contra a apostasia
-Hebreus,6:13,6:20,A firmeza da promessa de Deus
-Hebreus,7:1,7:28,O sacerdócio de Melquisedeque
-Hebreus,8:1,8:13,A nova aliança
-Hebreus,9:1,9:14,O santuário terreno e o sangue de Cristo
-Hebreus,9:15,9:28,"Cristo, mediador da nova aliança"
-Hebreus,10:1,10:18,O sacrifício único de Cristo
-Hebreus,10:19,10:39,Perseverança na fé
-Hebreus,11:1,11:16,A fé dos antigos
-Hebreus,11:17,11:40,Os heróis da fé
-Hebreus,12:1,12:13,A disciplina do Senhor
-Hebreus,12:14,12:29,O monte Sião e o reino inabalável
-Hebreus,13:1,13:25,Exortações finais
-Tiago,1:1,1:18,Provações e tentações
-Tiago,1:19,1:27,Praticantes da palavra
-Tiago,2:1,2:13,Contra a acepção de pessoas
-Tiago,2:14,2:26,A fé sem obras é morta
-Tiago,3:1,3:12,O domínio da língua
-Tiago,3:13,4:10,A sabedoria do alto e a humildade
-Tiago,4:11,5:6,Advertência aos presunçosos e aos ricos
-Tiago,5:7,5:20,Paciência e oração
-1 Pedro,1:1,1:12,Uma viva esperança
-1 Pedro,1:13,1:25,Sede santos
-1 Pedro,2:1,2:10,"Pedras vivas, povo de Deus"
-1 Pedro,2:11,2:25,Submissão e o exemplo de Cristo
-1 Pedro,3:1,3:7,Esposas e maridos
-1 Pedro,3:8,3:22,Sofrer por causa da justiça
-1 Pedro,4:1,4:11,Vivendo para a vontade de Deus
-1 Pedro,4:12,4:19,Sofrendo como cristão
-1 Pedro,5:1,5:14,Pastoreai o rebanho de Deus
-2 Pedro,1:1,1:11,Crescimento na graça
-2 Pedro,1:12,1:21,A palavra profética
-2 Pedro,2:1,2:22,Os falsos mestres
-2 Pedro,3:1,3:18,A promessa da vinda do Senhor
-1 João,1:1,1:10,Deus é luz
-1 João,2:1,2:17,"Cristo, nosso Advogado"
-1 João,2:18,2:29,Os anticristos
-1 João,3:1,3:10,Filhos de Deus
-1 João,3:11,3:24,Amemos uns aos outros
-1 João,4:1,4:6,Provai os espíritos
-1 João,4:7,4:21,Deus é amor
-1 João,5:1,5:12,A fé que vence o mundo
-1 João,5:13,5:21,A certeza da vida eterna
-2 João,1:1,1:13,Andar na verdade e no amor
-3 João,1:1,1:15,"Gaio, Diótrefes e Demétrio"
-Judas,1:1,1:25,Batalhar pela fé
-Apocalipse,1:1,1:8,Prólogo e saudação
-Apocalipse,1:9,1:20,A visão do Filho do Homem
-Apocalipse,2:1,2:11,As cartas a Éfeso e a Esmirna
-Apocalipse,2:12,2:29,As cartas a Pérgamo e a Tiatira
-Apocalipse,3:1,3:13,As cartas a Sardes e a Filadélfia
-Apocalipse,3:14,3:22,A carta a Laodiceia
-Apocalipse,4:1,4:11,O trono no céu
-Apocalipse,5:1,5:14,O livro selado e o Cordeiro
-Apocalipse,6:1,6:17,Os seis selos
-Apocalipse,7:1,7:17,Os selados e a grande multidão
-Apocalipse,8:1,8:13,O sétimo selo e as quatro trombetas
-Apocalipse,9:1,9:21,A quinta e a sexta trombetas
-Apocalipse,10:1,10:11,O anjo e o livrinho
-Apocalipse,11:1,11:19,As duas testemunhas e a sétima trombeta
-Apocalipse,12:1,12:18,A mulher e o dragão
-Apocalipse,13:1,13:18,As duas bestas
-Apocalipse,14:1,14:20,O Cordeiro e a ceifa da terra
-Apocalipse,15:1,16:21,As sete taças da ira
-Apocalipse,17:1,17:18,A grande meretriz
-Apocalipse,18:1,18:24,A queda de Babilônia
-Apocalipse,19:1,19:10,As bodas do Cordeiro
-Apocalipse,19:11,19:21,O cavaleiro do cavalo branco
-Apocalipse,20:1,20:15,O milênio e o juízo final
-Apocalipse,21:1,21:8,Novo céu e nova terra
-Apocalipse,21:9,22:5,A nova Jerusalém
-Apocalipse,22:6,22:21,Eis que venho sem demora
+day,ref,title
+1,Gênesis 1:1–2:3,A criação
+2,Gênesis 2:4-25,O jardim do Éden
+3,Gênesis 3,A queda
+4,Gênesis 4,Caim e Abel
+5,Gênesis 5,De Adão a Noé
+6,Gênesis 6,A corrupção humana e a arca
+7,Gênesis 7:1–8:19,O dilúvio
+8,Gênesis 8:20–9:17,A aliança com Noé
+9,Gênesis 9:18-29,A embriaguez de Noé
+10,Gênesis 10,A tabela das nações
+11,Gênesis 11:1-9,A torre de Babel
+12,Gênesis 11:10-32,De Sem a Abrão
+13,Gênesis 12:1-9,O chamado de Abrão
+14,Gênesis 12:10-20,Abrão no Egito
+15,Gênesis 13,Abrão e Ló se separam
+16,Gênesis 14,Abrão livra Ló; Melquisedeque
+17,Gênesis 15,A aliança de Deus com Abrão
+18,Gênesis 16,Agar e Ismael
+19,Gênesis 17,"A circuncisão, sinal da aliança"
+20,Gênesis 18:1-15,Os três visitantes de Abraão
+21,Gênesis 18:16-33,Abraão intercede por Sodoma
+22,Gênesis 19:1-29,A destruição de Sodoma e Gomorra
+23,Gênesis 19:30-38,Ló e suas filhas
+24,Gênesis 20,Abraão e Abimeleque
+25,Gênesis 21:1-21,O nascimento de Isaque; Agar expulsa
+26,Gênesis 21:22-34,A aliança em Berseba
+27,Gênesis 22,O sacrifício de Isaque
+28,Gênesis 23,A morte e o sepultamento de Sara
+29,Gênesis 24,Uma esposa para Isaque
+30,Gênesis 25:1-18,A morte de Abraão; os filhos de Ismael
+31,Gênesis 25:19-34,Esaú vende a primogenitura
+32,Gênesis 26,Isaque e Abimeleque
+33,Gênesis 27:1-40,Jacó obtém a bênção de Isaque
+34,Gênesis 27:41–28:9,Jacó foge para Harã
+35,Gênesis 28:10-22,A escada de Jacó em Betel
+36,Gênesis 29:1-30,"Jacó, Lia e Raquel"
+37,Gênesis 29:31–30:24,Os filhos de Jacó
+38,Gênesis 30:25-43,Jacó prospera às custas de Labão
+39,Gênesis 31,Jacó foge de Labão
+40,Gênesis 32,Jacó luta com Deus em Peniel
+41,Gênesis 33,O reencontro de Jacó e Esaú
+42,Gênesis 34,Diná e a vingança em Siquém
+43,Gênesis 35,O retorno a Betel; morte de Raquel
+44,Gênesis 36,Os descendentes de Esaú
+45,Gênesis 37,José vendido pelos irmãos
+46,Gênesis 38,Judá e Tamar
+47,Gênesis 39,José e a mulher de Potifar
+48,Gênesis 40,José interpreta sonhos na prisão
+49,Gênesis 41,Os sonhos de Faraó; José governador
+50,Gênesis 42,Os irmãos de José no Egito
+51,Gênesis 43,A segunda viagem com Benjamim
+52,Gênesis 44,A taça de prata
+53,Gênesis 45,José se revela aos irmãos
+54,Gênesis 46,Jacó desce ao Egito
+55,Gênesis 47,Israel em Gósen; a fome no Egito
+56,Gênesis 48,Jacó abençoa Efraim e Manassés
+57,Gênesis 49,A bênção de Jacó aos doze filhos
+58,Gênesis 50,A morte de Jacó e de José
+59,Êxodo 1,A opressão de Israel no Egito
+60,Êxodo 2,O nascimento e a fuga de Moisés
+61,Êxodo 3:1–4:17,A sarça ardente
+62,Êxodo 4:18-31,Moisés volta ao Egito
+63,Êxodo 5:1–6:1,Tijolos sem palha
+64,Êxodo 6:2-30,Deus renova a promessa a Moisés
+65,Êxodo 7,A vara de Arão; as águas em sangue
+66,Êxodo 8,"As rãs, os piolhos e as moscas"
+67,Êxodo 9,"A peste, as úlceras e a chuva de pedras"
+68,Êxodo 10,Os gafanhotos e as trevas
+69,Êxodo 11,O anúncio da última praga
+70,Êxodo 12:1-28,A instituição da Páscoa
+71,Êxodo 12:29-51,A morte dos primogênitos e o êxodo
+72,Êxodo 13:1-16,A consagração dos primogênitos
+73,Êxodo 13:17–14:31,A travessia do mar Vermelho
+74,Êxodo 15:1-21,O cântico de Moisés e Miriã
+75,Êxodo 15:22–16:36,As águas de Mara e o maná
+76,Êxodo 17,Água da rocha; a vitória sobre Amaleque
+77,Êxodo 18,O conselho de Jetro
+78,Êxodo 19,Israel ao pé do Sinai
+79,Êxodo 20,Os Dez Mandamentos
+80,Êxodo 21,Leis sobre escravos e violência
+81,Êxodo 22,Leis sobre propriedade e justiça social
+82,Êxodo 23,"Justiça, sábados e festas anuais"
+83,Êxodo 24,A aliança é confirmada
+84,Êxodo 25,"A arca, a mesa e o candelabro"
+85,Êxodo 26,O tabernáculo
+86,Êxodo 27,O altar do holocausto e o átrio
+87,Êxodo 28,As vestes sacerdotais
+88,Êxodo 29,A consagração dos sacerdotes
+89,Êxodo 30,O altar do incenso e o óleo da unção
+90,Êxodo 31,Os artífices e o sinal do sábado
+91,Êxodo 32,O bezerro de ouro
+92,Êxodo 33,A presença de Deus e a sua glória
+93,Êxodo 34,As novas tábuas da lei
+94,Êxodo 35:1–36:7,As ofertas voluntárias do povo
+95,Êxodo 36:8-38,A construção do tabernáculo
+96,Êxodo 37,A arca e os móveis do santuário
+97,Êxodo 38,"O altar, a bacia e o átrio"
+98,Êxodo 39,As vestes sacerdotais confeccionadas
+99,Êxodo 40,A glória do Senhor enche o tabernáculo
+100,Levítico 1,O holocausto
+101,Levítico 2,A oferta de manjares
+102,Levítico 3,O sacrifício pacífico
+103,Levítico 4,A oferta pelo pecado
+104,Levítico 5:1–6:7,A oferta pela culpa
+105,Levítico 6:8–7:38,Instruções aos sacerdotes sobre as ofertas
+106,Levítico 8,A consagração de Arão e seus filhos
+107,Levítico 9,Arão inicia seu ministério
+108,Levítico 10,O fogo estranho de Nadabe e Abiú
+109,Levítico 11,Animais puros e impuros
+110,Levítico 12,A purificação da mulher após o parto
+111,Levítico 13,Leis sobre a lepra
+112,Levítico 14,A purificação do leproso
+113,Levítico 15,As impurezas do corpo
+114,Levítico 16,O Dia da Expiação
+115,Levítico 17,A santidade do sangue
+116,Levítico 18,Relações ilícitas
+117,Levítico 19,Sede santos
+118,Levítico 20,Penas para os pecados graves
+119,Levítico 21:1–22:16,A santidade dos sacerdotes
+120,Levítico 22:17-33,Ofertas aceitáveis ao Senhor
+121,Levítico 23,As festas do Senhor
+122,Levítico 24,"O candelabro, os pães e o blasfemo"
+123,Levítico 25,O ano sabático e o jubileu
+124,Levítico 26,Bênçãos e maldições da aliança
+125,Levítico 27,Votos e dízimos
+126,Números 1,O primeiro recenseamento
+127,Números 2,A disposição do acampamento
+128,Números 3,Os levitas e os primogênitos
+129,Números 4,O serviço dos levitas
+130,Números 5,Leis de pureza e a prova do ciúme
+131,Números 6,O nazireado e a bênção sacerdotal
+132,Números 7:1-41,As ofertas dos príncipes (I)
+133,Números 7:42-89,As ofertas dos príncipes (II)
+134,Números 8,O candelabro e a consagração dos levitas
+135,Números 9,A Páscoa no deserto e a nuvem
+136,Números 10,As trombetas e a partida do Sinai
+137,Números 11,As codornizes e os setenta anciãos
+138,Números 12,Miriã e Arão contra Moisés
+139,Números 13,Os doze espias
+140,Números 14,A rebelião do povo em Cades
+141,Números 15,Leis sobre ofertas e o sábado
+142,Números 16,A rebelião de Corá
+143,Números 17,A vara de Arão floresce
+144,Números 18,Deveres e direitos dos sacerdotes e levitas
+145,Números 19,A novilha vermelha
+146,Números 20,As águas de Meribá e a morte de Arão
+147,Números 21,A serpente de bronze e as primeiras vitórias
+148,Números 22,Balaão e a jumenta
+149,Números 23–24,Os oráculos de Balaão
+150,Números 25,A idolatria em Baal-Peor
+151,Números 26,O segundo recenseamento
+152,Números 27,As filhas de Zelofeade; Josué sucessor
+153,Números 28,As ofertas diárias e das festas
+154,Números 29,As festas do sétimo mês
+155,Números 30,Os votos
+156,Números 31,A guerra contra Midiã
+157,Números 32,As tribos do outro lado do Jordão
+158,Números 33,As jornadas de Israel no deserto
+159,Números 34,As fronteiras de Canaã
+160,Números 35,As cidades dos levitas e de refúgio
+161,Números 36,A herança das filhas de Zelofeade
+162,Deuteronômio 1,De Horebe a Cades-Barneia
+163,Deuteronômio 2,A jornada pelo deserto
+164,Deuteronômio 3,A conquista de Basã; Moisés vê a terra
+165,Deuteronômio 4,Exortação à obediência
+166,Deuteronômio 5,Os Dez Mandamentos repetidos
+167,Deuteronômio 6,O grande mandamento
+168,Deuteronômio 7,Um povo santo ao Senhor
+169,Deuteronômio 8,Não te esqueças do Senhor
+170,Deuteronômio 9:1–10:11,A rebeldia de Israel lembrada
+171,Deuteronômio 10:12–11:32,O que o Senhor requer de ti
+172,Deuteronômio 12,O lugar que o Senhor escolher
+173,Deuteronômio 13,Contra a idolatria
+174,Deuteronômio 14,Alimentos puros e o dízimo
+175,Deuteronômio 15,O ano da remissão
+176,Deuteronômio 16:1-17,As três festas anuais
+177,Deuteronômio 16:18–17:20,Os juízes e o rei
+178,Deuteronômio 18,"Sacerdotes, levitas e o profeta"
+179,Deuteronômio 19,As cidades de refúgio
+180,Deuteronômio 20,Leis sobre a guerra
+181,Deuteronômio 21,O homicídio incerto e outras leis
+182,Deuteronômio 22,Leis sobre o próximo e o casamento
+183,Deuteronômio 23,A congregação do Senhor e outras leis
+184,Deuteronômio 24,O divórcio e a justiça para o pobre
+185,Deuteronômio 25,O levirato e os pesos justos
+186,Deuteronômio 26,As primícias e os dízimos
+187,Deuteronômio 27,As maldições do monte Ebal
+188,Deuteronômio 28,Bênçãos e maldições
+189,Deuteronômio 29,A aliança em Moabe
+190,Deuteronômio 30,Escolhe a vida
+191,Deuteronômio 31:1-29,Josué sucede Moisés
+192,Deuteronômio 31:30–32:47,O cântico de Moisés
+193,Deuteronômio 32:48–33:29,A bênção de Moisés às tribos
+194,Deuteronômio 34,A morte de Moisés
+195,Josué 1,Deus comissiona Josué
+196,Josué 2,Raabe e os espias
+197,Josué 3–4,A travessia do Jordão
+198,Josué 5:1-12,Circuncisão e Páscoa em Gilgal
+199,Josué 5:13–6:27,A queda de Jericó
+200,Josué 7,O pecado de Acã
+201,Josué 8:1-29,A tomada de Ai
+202,Josué 8:30-35,A aliança renovada no monte Ebal
+203,Josué 9,O engano dos gibeonitas
+204,Josué 10:1-27,O sol se detém em Gibeom
+205,Josué 10:28-43,A conquista do sul
+206,Josué 11,A conquista do norte
+207,Josué 12,Os reis vencidos
+208,Josué 13,A herança a leste do Jordão
+209,Josué 14,Calebe recebe Hebrom
+210,Josué 15,A herança de Judá
+211,Josué 16–17,A herança de Efraim e Manassés
+212,Josué 18,Siló e a herança de Benjamim
+213,Josué 19,A herança das demais tribos
+214,Josué 20,As cidades de refúgio
+215,Josué 21,As cidades dos levitas
+216,Josué 22,O altar junto ao Jordão
+217,Josué 23,A despedida de Josué
+218,Josué 24,A aliança renovada em Siquém
+219,Juízes 1:1–2:5,A conquista incompleta
+220,Juízes 2:6–3:6,O ciclo dos juízes
+221,Juízes 3:7-31,"Otniel, Eúde e Sangar"
+222,Juízes 4,Débora e Baraque
+223,Juízes 5,O cântico de Débora
+224,Juízes 6,O chamado de Gideão
+225,Juízes 7:1–8:3,Gideão e os trezentos
+226,Juízes 8:4-35,Gideão persegue os midianitas
+227,Juízes 9,A usurpação de Abimeleque
+228,Juízes 10,"Tola, Jair e a opressão amonita"
+229,Juízes 11,Jefté e o seu voto
+230,Juízes 12,Jefté e Efraim; juízes menores
+231,Juízes 13,O nascimento de Sansão
+232,Juízes 14–15,Sansão e os filisteus
+233,Juízes 16,Sansão e Dalila
+234,Juízes 17–18,Mica e a migração dos danitas
+235,Juízes 19,O crime de Gibeá
+236,Juízes 20,A guerra contra Benjamim
+237,Juízes 21,Esposas para Benjamim
+238,Rute 1,Noemi e Rute
+239,Rute 2,Rute no campo de Boaz
+240,Rute 3,Rute na eira de Boaz
+241,Rute 4,Boaz resgata Rute
+242,1 Samuel 1,O nascimento de Samuel
+243,1 Samuel 2:1-11,O cântico de Ana
+244,1 Samuel 2:12-36,Os filhos de Eli
+245,1 Samuel 3,O chamado de Samuel
+246,1 Samuel 4,A arca tomada pelos filisteus
+247,1 Samuel 5–6,A arca entre os filisteus
+248,1 Samuel 7,A vitória em Mispa
+249,1 Samuel 8,Israel pede um rei
+250,1 Samuel 9:1–10:16,Saul é ungido rei
+251,1 Samuel 10:17–11:15,Saul proclamado e confirmado rei
+252,1 Samuel 12,O discurso de despedida de Samuel
+253,1 Samuel 13,A desobediência de Saul
+254,1 Samuel 14,Jônatas em Micmás
+255,1 Samuel 15,Saul rejeitado como rei
+256,1 Samuel 16,Davi é ungido
+257,1 Samuel 17,Davi e Golias
+258,1 Samuel 18,Saul tem inveja de Davi
+259,1 Samuel 19,Saul persegue Davi
+260,1 Samuel 20,A aliança de Davi e Jônatas
+261,1 Samuel 21,Davi em Nobe e em Gate
+262,1 Samuel 22,Saul mata os sacerdotes de Nobe
+263,1 Samuel 23,Davi em Queila e no deserto de Zife
+264,1 Samuel 24,Davi poupa Saul na caverna
+265,1 Samuel 25,Davi e Abigail
+266,1 Samuel 26,Davi poupa Saul outra vez
+267,1 Samuel 27:1–28:2,Davi entre os filisteus
+268,1 Samuel 28:3-25,Saul e a médium de En-Dor
+269,1 Samuel 29–30,Davi dispensado; a vitória em Ziclague
+270,1 Samuel 31,A morte de Saul
+271,2 Samuel 1,Davi lamenta Saul e Jônatas
+272,2 Samuel 2,Davi rei em Hebrom; a guerra civil
+273,2 Samuel 3,Abner e Joabe
+274,2 Samuel 4,A morte de Is-Bosete
+275,2 Samuel 5,Davi rei sobre todo o Israel
+276,2 Samuel 6,A arca levada a Jerusalém
+277,2 Samuel 7,A aliança de Deus com Davi
+278,2 Samuel 8–9,As vitórias de Davi; Mefibosete
+279,2 Samuel 10,A guerra contra os amonitas
+280,2 Samuel 11,Davi e Bate-Seba
+281,2 Samuel 12,Natã repreende Davi
+282,2 Samuel 13,"Amnom, Tamar e a vingança de Absalão"
+283,2 Samuel 14,Absalão volta a Jerusalém
+284,2 Samuel 15,A conspiração de Absalão
+285,2 Samuel 16:1-14,Davi foge: Ziba e Simei
+286,2 Samuel 16:15–17:29,Os conselhos de Aitofel e Husai
+287,2 Samuel 18,A morte de Absalão
+288,2 Samuel 19,Davi volta a Jerusalém
+289,2 Samuel 20,A revolta de Seba
+290,2 Samuel 21,Os gibeonitas vingados; os gigantes
+291,2 Samuel 22,O cântico de libertação de Davi
+292,2 Samuel 23,As últimas palavras de Davi; os valentes
+293,2 Samuel 24,O censo e a praga
+294,1 Reis 1,Salomão feito rei
+295,1 Reis 2,A morte de Davi; Salomão firma o reino
+296,1 Reis 3,A sabedoria de Salomão
+297,1 Reis 4,A administração e a glória de Salomão
+298,1 Reis 5,Os preparativos para o templo
+299,1 Reis 6,A construção do templo
+300,1 Reis 7,O palácio e os utensílios do templo
+301,1 Reis 8:1-21,A arca levada ao templo
+302,1 Reis 8:22-66,A oração da dedicação do templo
+303,1 Reis 9,Deus responde a Salomão
+304,1 Reis 10,A rainha de Sabá
+305,1 Reis 11,A apostasia de Salomão
+306,1 Reis 12:1-24,A divisão do reino
+307,1 Reis 12:25–13:34,Os bezerros de Jeroboão e o homem de Deus
+308,1 Reis 14,O juízo sobre Jeroboão; Roboão
+309,1 Reis 15,Abias e Asa; Nadabe e Baasa
+310,1 Reis 16:1-28,De Baasa a Onri
+311,1 Reis 16:29–17:24,Acabe; Elias e a viúva de Sarepta
+312,1 Reis 18,Elias e os profetas de Baal
+313,1 Reis 19,Elias no Horebe
+314,1 Reis 20,Acabe vence os sírios
+315,1 Reis 21,A vinha de Nabote
+316,1 Reis 22:1-40,Micaías e a morte de Acabe
+317,1 Reis 22:41-54,Josafá e Acazias
+318,2 Reis 1,Elias e Acazias
+319,2 Reis 2,Elias arrebatado ao céu
+320,2 Reis 3,A guerra contra Moabe
+321,2 Reis 4,Os milagres de Eliseu
+322,2 Reis 5,A cura de Naamã
+323,2 Reis 6:1-23,O machado e os carros de fogo
+324,2 Reis 6:24–7:20,O cerco de Samaria
+325,2 Reis 8,"A sunamita, Hazael e os reis de Judá"
+326,2 Reis 9,Jeú ungido rei
+327,2 Reis 10,Jeú extermina a casa de Acabe
+328,2 Reis 11,Atalia e o menino Joás
+329,2 Reis 12,Joás restaura o templo
+330,2 Reis 13,A morte de Eliseu
+331,2 Reis 14,Amazias e Jeroboão II
+332,2 Reis 15,Os reis do declínio
+333,2 Reis 16,O reinado de Acaz
+334,2 Reis 17,A queda de Samaria
+335,2 Reis 18,Ezequias e Senaqueribe
+336,2 Reis 19,O livramento de Jerusalém
+337,2 Reis 20,A doença de Ezequias
+338,2 Reis 21,Manassés e Amom
+339,2 Reis 22,Josias e o livro da Lei
+340,2 Reis 23:1-30,A reforma de Josias
+341,2 Reis 23:31–24:20,Os últimos reis de Judá
+342,2 Reis 25,A queda de Jerusalém
+343,1 Crônicas 1,De Adão a Esaú
+344,1 Crônicas 2,Os descendentes de Judá
+345,1 Crônicas 3,Os filhos de Davi e a linhagem real
+346,1 Crônicas 4,As famílias de Judá e Simeão
+347,1 Crônicas 5,As tribos a leste do Jordão
+348,1 Crônicas 6:1-30,A genealogia de Levi
+349,1 Crônicas 6:31-81,Os cantores e as cidades dos levitas
+350,1 Crônicas 7,As tribos do norte
+351,1 Crônicas 8,A genealogia de Benjamim
+352,1 Crônicas 9,Os que voltaram a Jerusalém
+353,1 Crônicas 10,A morte de Saul
+354,1 Crônicas 11,Davi rei; os seus valentes
+355,1 Crônicas 12,Os que se juntaram a Davi
+356,1 Crônicas 13,Uzá e a arca
+357,1 Crônicas 14,Davi firmado em Jerusalém
+358,1 Crônicas 15,A arca sobe a Jerusalém
+359,1 Crônicas 16,O cântico de gratidão de Davi
+360,1 Crônicas 17,A aliança de Deus com Davi
+361,1 Crônicas 18,As vitórias de Davi
+362,1 Crônicas 19–20,A guerra contra os amonitas
+363,1 Crônicas 21,O censo de Davi
+364,1 Crônicas 22,Davi prepara a construção do templo
+365,1 Crônicas 23,As divisões dos levitas
+366,1 Crônicas 24,Os turnos dos sacerdotes
+367,1 Crônicas 25,Os cantores do templo
+368,1 Crônicas 26,Os porteiros e os oficiais
+369,1 Crônicas 27,Os oficiais do reino
+370,1 Crônicas 28,Davi instrui Salomão
+371,1 Crônicas 29,As ofertas e a morte de Davi
+372,2 Crônicas 1,A sabedoria de Salomão
+373,2 Crônicas 2,Os preparativos para o templo
+374,2 Crônicas 3–4,A construção do templo
+375,2 Crônicas 5:1–6:11,A arca e a glória no templo
+376,2 Crônicas 6:12-42,A oração de Salomão
+377,2 Crônicas 7,A dedicação e a resposta de Deus
+378,2 Crônicas 8,As obras de Salomão
+379,2 Crônicas 9,A rainha de Sabá; a morte de Salomão
+380,2 Crônicas 10,A divisão do reino
+381,2 Crônicas 11–12,O reinado de Roboão
+382,2 Crônicas 13,Abias contra Jeroboão
+383,2 Crônicas 14–15,As reformas de Asa
+384,2 Crônicas 16,A falha de Asa
+385,2 Crônicas 17,Josafá fortalece o reino
+386,2 Crônicas 18,Micaías e a morte de Acabe
+387,2 Crônicas 19,As reformas de Josafá
+388,2 Crônicas 20,A vitória de Josafá
+389,2 Crônicas 21,O reinado de Jeorão
+390,2 Crônicas 22–23,"Acazias, Atalia e Joás"
+391,2 Crônicas 24,O reinado de Joás
+392,2 Crônicas 25,O reinado de Amazias
+393,2 Crônicas 26,O orgulho de Uzias
+394,2 Crônicas 27–28,Jotão e Acaz
+395,2 Crônicas 29,Ezequias purifica o templo
+396,2 Crônicas 30,A Páscoa de Ezequias
+397,2 Crônicas 31,As reformas de Ezequias
+398,2 Crônicas 32,Senaqueribe ameaça Jerusalém
+399,2 Crônicas 33,Manassés e Amom
+400,2 Crônicas 34,Josias e o livro da Lei
+401,2 Crônicas 35,A Páscoa de Josias
+402,2 Crônicas 36,A queda de Jerusalém
+403,Esdras 1,O decreto de Ciro
+404,Esdras 2,A lista dos que voltaram
+405,Esdras 3,O altar e os alicerces do templo
+406,Esdras 4,A oposição à reconstrução
+407,Esdras 5,A obra retomada; a carta a Dario
+408,Esdras 6,O decreto de Dario; o templo dedicado
+409,Esdras 7,Esdras vai a Jerusalém
+410,Esdras 8,A viagem de Esdras
+411,Esdras 9,A oração de Esdras
+412,Esdras 10,Os casamentos mistos desfeitos
+413,Neemias 1,A oração de Neemias
+414,Neemias 2,Neemias vai a Jerusalém
+415,Neemias 3,A reconstrução dos muros
+416,Neemias 4,A oposição aos construtores
+417,Neemias 5,Neemias defende os pobres
+418,Neemias 6:1–7:4,O muro concluído
+419,Neemias 7:5-73,A lista dos que voltaram
+420,Neemias 8,Esdras lê a Lei
+421,Neemias 9,A confissão do povo
+422,Neemias 10,O pacto do povo
+423,Neemias 11,Os moradores de Jerusalém
+424,Neemias 12,Os sacerdotes e a dedicação do muro
+425,Neemias 13,As reformas finais de Neemias
+426,Ester 1,A rainha Vasti deposta
+427,Ester 2,Ester feita rainha
+428,Ester 3,A trama de Hamã
+429,Ester 4,Ester decide interceder
+430,Ester 5,O banquete de Ester
+431,Ester 6,Mordecai honrado
+432,Ester 7,Hamã enforcado
+433,Ester 8,O decreto do rei
+434,Ester 9–10,A festa de Purim
+435,Jó 1,Prólogo: a primeira provação de Jó
+436,Jó 2,A segunda provação; chegam os amigos
+437,Jó 3,Jó amaldiçoa o dia do seu nascimento
+438,Jó 4–5,Primeiro discurso de Elifaz
+439,Jó 6–7,Jó responde a Elifaz
+440,Jó 8,Primeiro discurso de Bildade
+441,Jó 9–10,Jó responde: como pode o homem ser justo?
+442,Jó 11,Primeiro discurso de Zofar
+443,Jó 12:1–13:12,Jó responde: a sabedoria e o poder de Deus
+444,Jó 13:13–14:22,Jó apela a Deus; a brevidade da vida
+445,Jó 15,Segundo discurso de Elifaz
+446,Jó 16–17,Jó: consoladores molestos
+447,Jó 18,Segundo discurso de Bildade
+448,Jó 19,Eu sei que o meu Redentor vive
+449,Jó 20,Segundo discurso de Zofar
+450,Jó 21,Jó: a prosperidade dos ímpios
+451,Jó 22,Terceiro discurso de Elifaz
+452,Jó 23–24,Jó: quem me dera achar a Deus!
+453,Jó 25–26,Bildade e a resposta de Jó: a grandeza de Deus
+454,Jó 27,Jó mantém a sua integridade
+455,Jó 28,Onde se achará a sabedoria?
+456,Jó 29,Jó lembra a sua prosperidade passada
+457,Jó 30,A miséria presente de Jó
+458,Jó 31,Jó jura a sua inocência
+459,Jó 32,Eliú entra em cena
+460,Jó 33,Eliú: Deus fala ao homem
+461,Jó 34,Eliú defende a justiça de Deus
+462,Jó 35,Eliú: Deus não depende do homem
+463,Jó 36–37,Eliú exalta a majestade de Deus
+464,Jó 38:1-38,O Senhor responde do redemoinho
+465,Jó 38:39–39:30,Deus e os animais da criação
+466,Jó 40,Jó se cala; o beemote
+467,Jó 41,O leviatã
+468,Jó 42,Jó se arrepende e é restaurado
+469,Salmos 1,Os dois caminhos
+470,Salmos 2,O reino do Ungido
+471,Salmos 3,Confiança em meio ao perigo
+472,Salmos 4,Oração da noite
+473,Salmos 5,Oração da manhã
+474,Salmos 6,Súplica na aflição
+475,Salmos 7,"O Senhor, justo juiz"
+476,Salmos 8,A glória de Deus e a dignidade do homem
+477,Salmos 9–10,Louvor ao justo Juiz; contra o ímpio
+478,Salmos 11,O Senhor é o refúgio do justo
+479,Salmos 12,As palavras puras do Senhor
+480,Salmos 13,"Até quando, Senhor?"
+481,Salmos 14,A loucura do ímpio
+482,Salmos 15,Quem habitará no teu santo monte?
+483,Salmos 16,A herança do fiel
+484,Salmos 17,Oração do justo perseguido
+485,Salmos 18,Cântico de livramento de Davi
+486,Salmos 19,A glória de Deus na criação e na lei
+487,Salmos 20,Oração pelo rei
+488,Salmos 21,Ação de graças pela vitória do rei
+489,Salmos 22,"Deus meu, por que me desamparaste?"
+490,Salmos 23,O Senhor é o meu pastor
+491,Salmos 24,O Rei da glória
+492,Salmos 25,Oração por direção e perdão
+493,Salmos 26,Protesto de integridade
+494,Salmos 27,O Senhor é a minha luz
+495,Salmos 28,Súplica e ação de graças
+496,Salmos 29,A voz do Senhor na tempestade
+497,Salmos 30,Ação de graças pelo livramento
+498,Salmos 31,Nas tuas mãos entrego o meu espírito
+499,Salmos 32,A bem-aventurança do perdão
+500,Salmos 33,Louvor ao Criador e Senhor da história
+501,Salmos 34,Provai e vede que o Senhor é bom
+502,Salmos 35,Súplica contra os perseguidores
+503,Salmos 36,A maldade do homem e a bondade de Deus
+504,Salmos 37,Não te indignes por causa dos malfeitores
+505,Salmos 38,Oração de um penitente aflito
+506,Salmos 39,A brevidade da vida
+507,Salmos 40,Esperei confiantemente pelo Senhor
+508,Salmos 41,Feliz o que acode ao necessitado
+509,Salmos 42–43,A alma sedenta de Deus
+510,Salmos 44,Lamento do povo derrotado
+511,Salmos 45,Cântico das bodas do Rei
+512,Salmos 46,Deus é o nosso refúgio e fortaleza
+513,Salmos 47,"Deus, Rei de toda a terra"
+514,Salmos 48,"A glória de Sião, cidade de Deus"
+515,Salmos 49,A vaidade das riquezas
+516,Salmos 50,Deus julga o seu povo
+517,Salmos 51,Oração de arrependimento de Davi
+518,Salmos 52,O fim do soberbo
+519,Salmos 53,A loucura dos ímpios
+520,Salmos 54,Oração por livramento
+521,Salmos 55,Confia os teus cuidados ao Senhor
+522,Salmos 56,Em Deus ponho a minha confiança
+523,Salmos 57,Refúgio à sombra das tuas asas
+524,Salmos 58,Deus julga os juízes injustos
+525,Salmos 59,Oração contra os inimigos
+526,Salmos 60,Oração depois da derrota
+527,Salmos 61,Leva-me para a rocha
+528,Salmos 62,Só em Deus descansa a minha alma
+529,Salmos 63,A minha alma tem sede de ti
+530,Salmos 64,Deus castiga os maquinadores
+531,Salmos 65,Louvor pelas bênçãos da terra
+532,Salmos 66,Louvor pelas obras de Deus
+533,Salmos 67,"Louvem-te os povos, ó Deus"
+534,Salmos 68,A marcha triunfal de Deus
+535,Salmos 69,Clamor do aflito: o zelo da tua casa
+536,Salmos 70,Apressa-te em socorrer-me
+537,Salmos 71,Oração na velhice
+538,Salmos 72,O reino do Rei justo
+539,Salmos 73,A prosperidade dos ímpios e o santuário
+540,Salmos 74,Lamento pela ruína do santuário
+541,Salmos 75,Deus é o juiz
+542,Salmos 76,O Deus vitorioso de Sião
+543,Salmos 77,Consolo na lembrança das obras de Deus
+544,Salmos 78:1-39,Lições da história de Israel (I)
+545,Salmos 78:40-72,Lições da história de Israel (II)
+546,Salmos 79,Lamento pela destruição de Jerusalém
+547,Salmos 80,Restaura-nos: a videira de Israel
+548,Salmos 81,Exortação à fidelidade
+549,Salmos 82,Deus julga os juízes da terra
+550,Salmos 83,Oração contra a coalizão inimiga
+551,Salmos 84,Quão amáveis são os teus tabernáculos
+552,Salmos 85,Oração pela restauração
+553,Salmos 86,Oração do aflito ao Deus misericordioso
+554,Salmos 87,"Sião, mãe das nações"
+555,Salmos 88,Lamento nas trevas profundas
+556,Salmos 89,A aliança do Senhor com Davi
+557,Salmos 90,A eternidade de Deus e a fragilidade humana
+558,Salmos 91,Sob a proteção do Altíssimo
+559,Salmos 92,Louvor no dia de sábado
+560,Salmos 93,O Senhor reina
+561,Salmos 94,"Deus, vingador dos oprimidos"
+562,Salmos 95,"Vinde, adoremos ao Senhor"
+563,Salmos 96,Cantai ao Senhor um cântico novo
+564,Salmos 97,O Senhor reina: regozije-se a terra
+565,Salmos 98,O Senhor vem julgar a terra
+566,Salmos 99,Santo é o Senhor nosso Deus
+567,Salmos 100,Celebrai com júbilo ao Senhor
+568,Salmos 101,O propósito do rei íntegro
+569,Salmos 102,Oração do aflito
+570,Salmos 103,"Bendize, ó minha alma, ao Senhor"
+571,Salmos 104,A glória de Deus na criação
+572,Salmos 105,A fidelidade de Deus na história de Israel
+573,Salmos 106,A infidelidade de Israel e a misericórdia de Deus
+574,Salmos 107,Deus livra os que clamam
+575,Salmos 108,Louvor e confiança na vitória
+576,Salmos 109,Clamor contra o acusador
+577,Salmos 110,O Rei-Sacerdote à direita de Deus
+578,Salmos 111,As grandes obras do Senhor
+579,Salmos 112,Feliz o homem que teme ao Senhor
+580,Salmos 113,O Senhor exalta o humilde
+581,Salmos 114,O Êxodo: a terra treme
+582,Salmos 115,A Deus a glória; a vaidade dos ídolos
+583,Salmos 116,Ação de graças pelo livramento da morte
+584,Salmos 117–118,"Louvai, nações; a pedra angular"
+585,Salmos 119:1-24,Bem-aventurados os íntegros (Álefe–Guímel)
+586,Salmos 119:25-48,Ensina-me os teus decretos (Dálete–Vau)
+587,Salmos 119:49-72,Bom me foi ter sido afligido (Zain–Tete)
+588,Salmos 119:73-96,Para sempre está firmada a tua palavra (Iode–Lâmede)
+589,Salmos 119:97-120,Lâmpada para os meus pés (Mem–Sâmeque)
+590,Salmos 119:121-144,Maravilhosos são os teus testemunhos (Aim–Tsadê)
+591,Salmos 119:145-176,Clamo de todo o coração (Cofe–Tau)
+592,Salmos 120,Clamor de quem vive entre inimigos da paz
+593,Salmos 121,O Senhor é o teu guarda
+594,Salmos 122,Oração pela paz de Jerusalém
+595,Salmos 123–124,"Os olhos no Senhor, nosso socorro"
+596,Salmos 125,Os que confiam são como o monte Sião
+597,Salmos 126,Os que com lágrimas semeiam
+598,Salmos 127–128,A bênção do Senhor sobre a casa
+599,Salmos 129,Muitas vezes me angustiaram
+600,Salmos 130–131,Das profundezas; a alma sossegada
+601,Salmos 132,O Senhor escolheu Sião
+602,Salmos 133–134,A união dos irmãos; bênção noturna
+603,Salmos 135,Louvor ao Senhor soberano
+604,Salmos 136,A sua misericórdia dura para sempre
+605,Salmos 137,Junto aos rios da Babilônia
+606,Salmos 138,Louvor de todo o coração
+607,Salmos 139,"Senhor, tu me sondas e me conheces"
+608,Salmos 140,Livra-me do homem perverso
+609,Salmos 141,Oração da tarde
+610,Salmos 142,Clamor na caverna
+611,Salmos 143,Oração por livramento e direção
+612,Salmos 144,"Bendito seja o Senhor, minha rocha"
+613,Salmos 145,Grande é o Senhor e mui digno de louvor
+614,Salmos 146,Não confieis em príncipes
+615,Salmos 147,Louvor ao Deus que restaura Jerusalém
+616,Salmos 148,Louvem ao Senhor céus e terra
+617,Salmos 149,Cântico novo dos santos
+618,Salmos 150,Tudo o que tem fôlego louve ao Senhor
+619,Provérbios 1:1-19,Propósito do livro; contra os maus
+620,Provérbios 1:20-33,A Sabedoria clama nas ruas
+621,Provérbios 2,Os benefícios da sabedoria
+622,Provérbios 3:1-12,Confia no Senhor de todo o coração
+623,Provérbios 3:13-35,Feliz quem acha a sabedoria
+624,Provérbios 4,Adquire a sabedoria; guarda o coração
+625,Provérbios 5,Advertência contra a mulher adúltera
+626,Provérbios 6:1-19,"Fiança, preguiça e as sete abominações"
+627,Provérbios 6:20-35,O preço do adultério
+628,Provérbios 7,A sedução da mulher adúltera
+629,Provérbios 8,O discurso da Sabedoria
+630,Provérbios 9,O banquete da Sabedoria e da Loucura
+631,Provérbios 10,Provérbios de Salomão: o justo e o ímpio
+632,Provérbios 11,A balança justa e a integridade
+633,Provérbios 12,Quem ama a disciplina ama o saber
+634,Provérbios 13,O filho sábio e a esperança do justo
+635,Provérbios 14,O caminho que parece direito
+636,Provérbios 15,A resposta branda e o temor do Senhor
+637,Provérbios 16,"O homem propõe, o Senhor dispõe"
+638,Provérbios 17,O amigo ama em todo o tempo
+639,Provérbios 18,O nome do Senhor é torre forte
+640,Provérbios 19,O pobre íntegro e o conselho do Senhor
+641,Provérbios 20,O vinho escarnecedor; pesos falsos
+642,Provérbios 21,O coração do rei na mão do Senhor
+643,Provérbios 22:1-16,O bom nome e a educação da criança
+644,Provérbios 22:17–23:14,As palavras dos sábios
+645,Provérbios 23:15-35,"Filho, sê sábio; os males do vinho"
+646,Provérbios 24,Não invejes os maus; o campo do preguiçoso
+647,Provérbios 25,Provérbios copiados pelos homens de Ezequias
+648,Provérbios 26,"O tolo, o preguiçoso e o maldizente"
+649,Provérbios 27,Não te glories do dia de amanhã
+650,Provérbios 28,O justo é ousado como o leão
+651,Provérbios 29,"Não havendo profecia, o povo se corrompe"
+652,Provérbios 30,As palavras de Agur
+653,Provérbios 31:1-9,As palavras do rei Lemuel
+654,Provérbios 31:10-31,A mulher virtuosa
+655,Eclesiastes 1,Tudo é vaidade; a busca da sabedoria
+656,Eclesiastes 2,A vaidade dos prazeres e do trabalho
+657,Eclesiastes 3,Tudo tem o seu tempo
+658,Eclesiastes 4,"Opressão, inveja e companheirismo"
+659,Eclesiastes 5,O culto a Deus e a vaidade das riquezas
+660,Eclesiastes 6,Bens que não satisfazem
+661,Eclesiastes 7,Sabedoria para os dias maus
+662,Eclesiastes 8,Obediência ao rei; as obras de Deus
+663,Eclesiastes 9,A mesma sorte para todos; goza a vida
+664,Eclesiastes 10,Sabedoria e estultícia
+665,Eclesiastes 11:1-8,Lança o teu pão sobre as águas
+666,Eclesiastes 11:9–12:14,Lembra-te do teu Criador; conclusão
+667,Cantares 1:1–2:7,O amor da noiva e do noivo
+668,Cantares 2:8–3:5,O amado chega na primavera
+669,Cantares 3:6–5:1,O cortejo e as bodas
+670,Cantares 5:2–6:3,A noiva busca o amado
+671,Cantares 6:4–8:4,A formosura da amada
+672,Cantares 8:5-14,O amor é forte como a morte
+673,Isaías 1,Acusação contra Judá rebelde
+674,Isaías 2,O monte do Senhor e o Dia do Senhor
+675,Isaías 3–4,Juízo sobre Jerusalém e o Renovo
+676,Isaías 5,O cântico da vinha e os seis ais
+677,Isaías 6,A vocação de Isaías
+678,Isaías 7,Emanuel: o sinal dado a Acaz
+679,Isaías 8:1–9:7,Um menino nos nasceu
+680,Isaías 9:8–10:4,A mão estendida contra Israel
+681,Isaías 10:5-34,"Ai da Assíria, vara da ira de Deus"
+682,Isaías 11–12,O Renovo de Jessé e o cântico dos remidos
+683,Isaías 13,Oráculo contra Babilônia
+684,Isaías 14:1-23,A queda do rei de Babilônia
+685,Isaías 14:24-32,Oráculos contra a Assíria e a Filístia
+686,Isaías 15–16,Oráculo contra Moabe
+687,Isaías 17,Oráculo contra Damasco
+688,Isaías 18,Oráculo contra a Etiópia
+689,Isaías 19–20,Oráculo contra o Egito; Isaías despido
+690,Isaías 21,"Babilônia, Dumá e Arábia"
+691,Isaías 22,O vale da Visão; Sebna e Eliaquim
+692,Isaías 23,Oráculo contra Tiro
+693,Isaías 24,O juízo sobre toda a terra
+694,Isaías 25–26,O banquete no monte e o cântico de Judá
+695,Isaías 27,Leviatã vencido e a vinha restaurada
+696,Isaías 28,Ai de Efraim; a pedra angular em Sião
+697,Isaías 29,Ai de Ariel
+698,Isaías 30,Ai dos que confiam no Egito
+699,Isaías 31–32,O Egito não salva; o Rei justo
+700,Isaías 33,O Senhor é o nosso Rei
+701,Isaías 34–35,Juízo sobre Edom e o Caminho Santo
+702,Isaías 36,Senaqueribe ameaça Jerusalém
+703,Isaías 37,A oração de Ezequias e o livramento
+704,Isaías 38,A doença e o cântico de Ezequias
+705,Isaías 39,Os embaixadores de Babilônia
+706,Isaías 40,Consolai o meu povo
+707,Isaías 41,O Senhor ajuda Israel
+708,Isaías 42,O Servo do Senhor
+709,Isaías 43,O único Redentor de Israel
+710,Isaías 44,A loucura da idolatria
+711,Isaías 45,"Ciro, o ungido do Senhor"
+712,Isaías 46–47,Os ídolos e a queda de Babilônia
+713,Isaías 48,Saí de Babilônia
+714,Isaías 49,"O Servo, luz para os gentios"
+715,Isaías 50,O Servo obediente
+716,Isaías 51:1-16,Consolo para Sião
+717,Isaías 51:17–52:12,"Desperta, Jerusalém!"
+718,Isaías 52:13–53:12,O Servo sofredor
+719,Isaías 54,A glória futura de Sião
+720,Isaías 55,Convite à graça
+721,Isaías 56:1-8,Salvação para os estrangeiros
+722,Isaías 56:9–57:21,Atalaias cegos e a idolatria de Israel
+723,Isaías 58,O verdadeiro jejum
+724,Isaías 59,O pecado e o Redentor de Sião
+725,Isaías 60,A glória de Sião
+726,Isaías 61,O Espírito do Senhor está sobre mim
+727,Isaías 62:1–63:6,O novo nome de Sião e o vingador
+728,Isaías 63:7–64:12,Oração do povo arrependido
+729,Isaías 65,Novos céus e nova terra
+730,Isaías 66,Juízo final e glória das nações
+731,Jeremias 1,A vocação de Jeremias
+732,Jeremias 2,A infidelidade de Israel
+733,Jeremias 3:1–4:4,Convite ao arrependimento
+734,Jeremias 4:5-31,O desastre que vem do norte
+735,Jeremias 5,Nenhum justo em Jerusalém
+736,Jeremias 6,O cerco de Jerusalém
+737,Jeremias 7:1–8:3,O sermão no templo
+738,Jeremias 8:4–9:1,O pranto do profeta pelo povo
+739,Jeremias 9:2-26,Glorie-se em conhecer o Senhor
+740,Jeremias 10,O Deus verdadeiro e os ídolos
+741,Jeremias 11:1-17,A aliança violada
+742,Jeremias 11:18–12:17,A conspiração de Anatote e a queixa
+743,Jeremias 13,O cinto de linho
+744,Jeremias 14:1–15:9,A seca e a intercessão rejeitada
+745,Jeremias 15:10-21,A queixa de Jeremias e a resposta
+746,Jeremias 16,Jeremias proibido de casar
+747,Jeremias 17,O pecado gravado; a guarda do sábado
+748,Jeremias 18,Na casa do oleiro
+749,Jeremias 19:1–20:6,A botija quebrada; Pasur
+750,Jeremias 20:7-18,O lamento de Jeremias
+751,Jeremias 21,Resposta a Zedequias
+752,Jeremias 22,Contra os reis de Judá
+753,Jeremias 23:1-8,O Renovo justo
+754,Jeremias 23:9-40,Contra os falsos profetas
+755,Jeremias 24,Os dois cestos de figos
+756,Jeremias 25,Setenta anos e o cálice da ira
+757,Jeremias 26,Jeremias ameaçado de morte
+758,Jeremias 27,O jugo de Babilônia
+759,Jeremias 28,"Hananias, o falso profeta"
+760,Jeremias 29,Carta aos exilados
+761,Jeremias 30,Promessa de restauração
+762,Jeremias 31:1-26,A volta do remanescente
+763,Jeremias 31:27-40,A nova aliança
+764,Jeremias 32,Jeremias compra um campo
+765,Jeremias 33,O Renovo de Davi e a restauração
+766,Jeremias 34,Zedequias e os escravos libertos
+767,Jeremias 35,A fidelidade dos recabitas
+768,Jeremias 36,O rolo queimado por Jeoaquim
+769,Jeremias 37,Jeremias preso
+770,Jeremias 38,Jeremias no poço
+771,Jeremias 39,A queda de Jerusalém
+772,Jeremias 40–41,Gedalias governador e seu assassinato
+773,Jeremias 42:1–43:7,A fuga para o Egito
+774,Jeremias 43:8–44:30,Jeremias no Egito; a rainha dos céus
+775,Jeremias 45,Mensagem a Baruque
+776,Jeremias 46,Oráculo contra o Egito
+777,Jeremias 47,Oráculo contra os filisteus
+778,Jeremias 48,Oráculo contra Moabe
+779,Jeremias 49:1-22,Oráculos contra Amom e Edom
+780,Jeremias 49:23-39,"Contra Damasco, Quedar e Elão"
+781,Jeremias 50,Oráculo contra Babilônia
+782,Jeremias 51:1-33,A vingança do Senhor sobre Babilônia
+783,Jeremias 51:34-64,O rolo lançado no Eufrates
+784,Jeremias 52,A queda de Jerusalém e o exílio
+785,Lamentações 1,A desolação de Jerusalém
+786,Lamentações 2,A ira do Senhor sobre Sião
+787,Lamentações 3:1-39,As misericórdias que se renovam
+788,Lamentações 3:40-66,Esquadrinhemos os nossos caminhos
+789,Lamentações 4,O ouro escurecido de Sião
+790,Lamentações 5,Oração pela restauração
+791,Ezequiel 1,A visão da glória de Deus
+792,Ezequiel 2:1–3:15,A vocação de Ezequiel
+793,Ezequiel 3:16-27,O atalaia da casa de Israel
+794,Ezequiel 4–5,O cerco de Jerusalém encenado
+795,Ezequiel 6,Profecia contra os montes de Israel
+796,Ezequiel 7,O fim chegou
+797,Ezequiel 8,As abominações no templo
+798,Ezequiel 9,A marca na testa dos fiéis
+799,Ezequiel 10,A glória deixa o templo
+800,Ezequiel 11,Juízo dos príncipes e promessa de novo coração
+801,Ezequiel 12,O sinal do exílio
+802,Ezequiel 13,Contra os falsos profetas
+803,Ezequiel 14:1-11,Contra os idólatras que consultam o profeta
+804,Ezequiel 14:12-23,"Ainda que Noé, Daniel e Jó estivessem"
+805,Ezequiel 15,A videira inútil
+806,Ezequiel 16,"Jerusalém, a esposa infiel"
+807,Ezequiel 17,A parábola das duas águias
+808,Ezequiel 18,"A alma que pecar, essa morrerá"
+809,Ezequiel 19,Lamentação sobre os príncipes de Israel
+810,Ezequiel 20:1-44,A história da rebeldia de Israel
+811,Ezequiel 20:45–21:32,A espada do Senhor desembainhada
+812,Ezequiel 22,Os pecados de Jerusalém
+813,Ezequiel 23,"Oolá e Oolibá, as irmãs infiéis"
+814,Ezequiel 24:1-14,A parábola da panela ao fogo
+815,Ezequiel 24:15-27,A morte da mulher de Ezequiel
+816,Ezequiel 25,"Contra Amom, Moabe, Edom e Filístia"
+817,Ezequiel 26,Profecia contra Tiro
+818,Ezequiel 27,Lamentação sobre Tiro
+819,Ezequiel 28,Contra o rei de Tiro e contra Sidom
+820,Ezequiel 29,Profecia contra o Egito
+821,Ezequiel 30,O dia do Egito
+822,Ezequiel 31,"Faraó, o cedro do Líbano"
+823,Ezequiel 32,Lamentação sobre Faraó
+824,Ezequiel 33:1-20,O atalaia e a responsabilidade pessoal
+825,Ezequiel 33:21-33,A notícia da queda de Jerusalém
+826,Ezequiel 34,Os maus pastores e o Bom Pastor
+827,Ezequiel 35,Contra o monte Seir
+828,Ezequiel 36:1-15,Promessa aos montes de Israel
+829,Ezequiel 36:16-38,Um coração novo e um espírito novo
+830,Ezequiel 37:1-14,O vale de ossos secos
+831,Ezequiel 37:15-28,Os dois pedaços de madeira
+832,Ezequiel 38,Gogue invade a terra de Israel
+833,Ezequiel 39,A derrota de Gogue
+834,Ezequiel 40,O novo templo: átrios e portas
+835,Ezequiel 41–42,O santuário e as câmaras dos sacerdotes
+836,Ezequiel 43,A glória volta ao templo
+837,Ezequiel 44,"O príncipe, os levitas e os sacerdotes"
+838,Ezequiel 45–46,"A porção sagrada, o príncipe e as ofertas"
+839,Ezequiel 47:1-12,O rio que sai do templo
+840,Ezequiel 47:13–48:35,A partilha da terra entre as tribos
+841,Daniel 1,Daniel e seus amigos na Babilônia
+842,Daniel 2,O sonho da grande estátua
+843,Daniel 3,A fornalha ardente
+844,Daniel 4,A humilhação de Nabucodonosor
+845,Daniel 5,A escrita na parede
+846,Daniel 6,Daniel na cova dos leões
+847,Daniel 7,Os quatro animais e o Filho do Homem
+848,Daniel 8,O carneiro e o bode
+849,Daniel 9,A oração de Daniel e as setenta semanas
+850,Daniel 10,A visão junto ao rio Tigre
+851,Daniel 11,Os reis do Norte e do Sul
+852,Daniel 12,O tempo do fim
+853,Oseias 1,O casamento de Oseias e seus filhos
+854,Oseias 2–3,O amor de Deus pela esposa infiel
+855,Oseias 4,A contenda do Senhor com Israel
+856,Oseias 5:1–6:3,Juízo sobre Efraim e chamado à volta
+857,Oseias 6:4–7:16,A inconstância de Efraim
+858,Oseias 8,Semeiam ventos e segarão tormentas
+859,Oseias 9,O castigo de Efraim
+860,Oseias 10,"Israel, vide frondosa"
+861,Oseias 11,O amor de Deus por Israel
+862,Oseias 12,Jacó e a infidelidade de Efraim
+863,Oseias 13,O juízo sobre Efraim
+864,Oseias 14,Convite ao arrependimento e promessa de cura
+865,Joel 1,A praga de gafanhotos
+866,Joel 2:1-17,O dia do Senhor e o chamado ao arrependimento
+867,Joel 2:18-32,A restauração e o derramamento do Espírito
+868,Joel 3,O juízo das nações no vale de Josafá
+869,Amós 1–2,Juízo sobre as nações e sobre Israel
+870,Amós 3,Testemunho contra a casa de Jacó
+871,Amós 4,"Contudo, não vos convertestes a mim"
+872,Amós 5,Buscai-me e vivei
+873,Amós 6,Ai dos que andam à vontade em Sião
+874,Amós 7,As visões e o conflito com Amazias
+875,Amós 8,O cesto de frutos de verão
+876,Amós 9,A ruína e a restauração do tabernáculo de Davi
+877,Obadias 1,O juízo contra Edom
+878,Jonas 1,Jonas foge da presença do Senhor
+879,Jonas 2,A oração de Jonas
+880,Jonas 3,O arrependimento de Nínive
+881,Jonas 4,A ira de Jonas e a compaixão de Deus
+882,Miqueias 1,Juízo sobre Samaria e Jerusalém
+883,Miqueias 2,Ai dos que tramam a iniquidade
+884,Miqueias 3,Contra os chefes e profetas de Israel
+885,Miqueias 4,O monte da casa do Senhor
+886,Miqueias 5,O governante que virá de Belém
+887,Miqueias 6,O que o Senhor pede de ti
+888,Miqueias 7,Quem é Deus semelhante a ti?
+889,Naum 1,O Senhor é Deus zeloso e vingador
+890,Naum 2–3,A queda de Nínive
+891,Habacuque 1,A queixa do profeta e a resposta de Deus
+892,Habacuque 2,O justo viverá pela sua fé
+893,Habacuque 3,A oração de Habacuque
+894,Sofonias 1,O grande dia do Senhor
+895,Sofonias 2:1–3:8,Juízo sobre as nações e sobre Jerusalém
+896,Sofonias 3:9-20,A restauração do remanescente
+897,Ageu 1,Chamado para reconstruir o templo
+898,Ageu 2,A glória da segunda casa e Zorobabel
+899,Zacarias 1,Chamado à conversão e as primeiras visões
+900,Zacarias 2,O homem com o cordel de medir
+901,Zacarias 3,A purificação do sumo sacerdote Josué
+902,Zacarias 4,O candelabro e as duas oliveiras
+903,Zacarias 5,O rolo voante e a mulher no efa
+904,Zacarias 6,Os quatro carros e a coroação de Josué
+905,Zacarias 7–8,O jejum verdadeiro e as promessas a Sião
+906,Zacarias 9,A vinda do Rei de Sião
+907,Zacarias 10,O Senhor fortalecerá a casa de Judá
+908,Zacarias 11,Os dois cajados e o pastor inútil
+909,Zacarias 12–13,O traspassado e a fonte purificadora
+910,Zacarias 14,O dia do Senhor e o seu reinado
+911,Malaquias 1,O amor de Deus e as ofertas impuras
+912,Malaquias 2:1-16,Contra os sacerdotes e o divórcio
+913,Malaquias 2:17–3:12,O mensageiro da aliança e os dízimos
+914,Malaquias 3:13–4:6,O livro memorial e o dia do Senhor
+915,Mateus 1:1-17,Genealogia de Jesus Cristo
+916,Mateus 1:18-25,O nascimento de Jesus
+917,Mateus 2:1-12,A visita dos magos
+918,Mateus 2:13-22,A fuga para o Egito e a volta a Nazaré
+919,Mateus 3,João Batista e o batismo de Jesus
+920,Mateus 4:1-11,A tentação de Jesus
+921,Mateus 4:12-25,Início do ministério na Galileia
+922,Mateus 5:1-16,As bem-aventuranças; sal e luz
+923,Mateus 5:17-48,Jesus e a lei
+924,Mateus 6:1-18,"Esmola, oração e jejum"
+925,Mateus 6:19-34,Tesouros no céu; a ansiedade
+926,Mateus 7,Não julgueis; a porta estreita; os dois alicerces
+927,Mateus 8:1-17,"O leproso, o servo do centurião e outras curas"
+928,Mateus 8:18-34,A tempestade acalmada; os endemoninhados gadarenos
+929,Mateus 9:1-17,O paralítico; a vocação de Mateus; o jejum
+930,Mateus 9:18-38,A filha de Jairo e outras curas
+931,Mateus 10:1-23,A missão dos doze
+932,Mateus 10:24-42,Não temais; o custo do discipulado
+933,Mateus 11:1-19,Jesus e João Batista
+934,Mateus 11:20-30,Ais sobre as cidades; vinde a mim
+935,Mateus 12:1-21,O Senhor do sábado
+936,Mateus 12:22-50,Jesus e Belzebu; o sinal de Jonas
+937,Mateus 13:1-23,A parábola do semeador
+938,Mateus 13:24-58,"O joio, a mostarda e outras parábolas"
+939,Mateus 14:1-21,Morte de João; a multiplicação para cinco mil
+940,Mateus 14:22-36,Jesus anda sobre o mar
+941,Mateus 15:1-20,A tradição dos anciãos
+942,Mateus 15:21-39,A mulher cananeia; quatro mil alimentados
+943,Mateus 16:1-12,O fermento dos fariseus e saduceus
+944,Mateus 16:13-28,A confissão de Pedro; o anúncio da paixão
+945,Mateus 17:1-13,A transfiguração
+946,Mateus 17:14-27,O menino lunático; o imposto do templo
+947,Mateus 18:1-14,O maior no reino; a ovelha perdida
+948,Mateus 18:15-35,Disciplina e perdão; o credor incompassivo
+949,Mateus 19:1-15,O divórcio; Jesus abençoa as crianças
+950,Mateus 19:16-30,O jovem rico
+951,Mateus 20:1-16,Os trabalhadores da vinha
+952,Mateus 20:17-34,O pedido da mãe de Tiago e João; dois cegos
+953,Mateus 21:1-17,A entrada triunfal; a purificação do templo
+954,Mateus 21:18-32,A figueira; a autoridade de Jesus; os dois filhos
+955,Mateus 21:33-46,A parábola dos lavradores maus
+956,Mateus 22:1-22,As bodas; o tributo a César
+957,Mateus 22:23-46,A ressurreição; o grande mandamento; o Cristo
+958,Mateus 23,Ais contra os escribas e fariseus
+959,Mateus 24:1-28,Os sinais do fim; a grande tribulação
+960,Mateus 24:29-51,A vinda do Filho do Homem; vigiai
+961,Mateus 25:1-30,As dez virgens; os talentos
+962,Mateus 25:31-46,O juízo final
+963,Mateus 26:1-16,A unção em Betânia; a traição de Judas
+964,Mateus 26:17-35,A Ceia do Senhor
+965,Mateus 26:36-56,Getsêmani e a prisão de Jesus
+966,Mateus 26:57-75,Jesus perante o Sinédrio; Pedro nega
+967,Mateus 27:1-26,A morte de Judas; Jesus perante Pilatos
+968,Mateus 27:27-56,A crucificação e a morte de Jesus
+969,Mateus 27:57-65,O sepultamento; a guarda do sepulcro
+970,Mateus 28,A ressurreição; a grande comissão
+971,Marcos 1:1-13,João Batista; o batismo e a tentação
+972,Marcos 1:14-34,Os primeiros discípulos; curas em Cafarnaum
+973,Marcos 1:35-45,Pregação na Galileia; a cura de um leproso
+974,Marcos 2:1-22,O paralítico; a vocação de Levi; o jejum
+975,Marcos 2:23–3:12,O Senhor do sábado; a mão ressequida
+976,Marcos 3:13-35,Os doze; Jesus e Belzebu; sua família
+977,Marcos 4:1-34,As parábolas do reino
+978,Marcos 4:35–5:20,A tempestade; o endemoninhado geraseno
+979,Marcos 5:21-43,A filha de Jairo; a mulher enferma
+980,Marcos 6:1-29,Rejeição em Nazaré; missão dos doze; morte de João
+981,Marcos 6:30-56,Cinco mil alimentados; Jesus anda sobre o mar
+982,Marcos 7:1-23,A tradição dos anciãos
+983,Marcos 7:24-37,A mulher siro-fenícia; o surdo e gago
+984,Marcos 8:1-21,Quatro mil alimentados; o fermento dos fariseus
+985,Marcos 8:22–9:1,O cego de Betsaida; a confissão de Pedro
+986,Marcos 9:2-29,A transfiguração; o menino endemoninhado
+987,Marcos 9:30-50,Quem é o maior
+988,Marcos 10:1-16,O divórcio; Jesus abençoa as crianças
+989,Marcos 10:17-31,O jovem rico
+990,Marcos 10:32-52,O pedido de Tiago e João; o cego Bartimeu
+991,Marcos 11:1-26,A entrada triunfal; a figueira; o templo
+992,Marcos 11:27–12:12,A autoridade de Jesus; os lavradores maus
+993,Marcos 12:13-44,"Tributo, ressurreição e a oferta da viúva"
+994,Marcos 13,O sermão profético
+995,Marcos 14:1-31,A unção em Betânia; a Ceia do Senhor
+996,Marcos 14:32-52,Getsêmani e a prisão de Jesus
+997,Marcos 14:53-72,Jesus perante o Sinédrio; Pedro nega
+998,Marcos 15:1-20,Jesus perante Pilatos
+999,Marcos 15:21-47,A crucificação e o sepultamento
+1000,Marcos 16,A ressurreição
+1001,Lucas 1:1-25,Prólogo; o anúncio do nascimento de João
+1002,Lucas 1:26-56,O anúncio a Maria; o Magnificat
+1003,Lucas 1:57-80,O nascimento de João; o cântico de Zacarias
+1004,Lucas 2:1-21,O nascimento de Jesus; os pastores
+1005,Lucas 2:22-40,A apresentação no templo; Simeão e Ana
+1006,Lucas 2:41-52,O menino Jesus no templo
+1007,Lucas 3:1-20,A pregação de João Batista
+1008,Lucas 3:21-38,O batismo e a genealogia de Jesus
+1009,Lucas 4:1-13,A tentação de Jesus
+1010,Lucas 4:14-30,Jesus rejeitado em Nazaré
+1011,Lucas 4:31-44,Curas em Cafarnaum
+1012,Lucas 5:1-16,A pesca maravilhosa; a cura de um leproso
+1013,Lucas 5:17-39,O paralítico; a vocação de Levi; o jejum
+1014,Lucas 6:1-16,O Senhor do sábado; a escolha dos doze
+1015,Lucas 6:17-36,Bem-aventuranças e ais; amai os inimigos
+1016,Lucas 6:37-49,Não julgueis; a árvore e o fruto; os alicerces
+1017,Lucas 7:1-17,O servo do centurião; o filho da viúva de Naim
+1018,Lucas 7:18-35,Jesus e João Batista
+1019,Lucas 7:36–8:3,A pecadora perdoada; as mulheres que serviam
+1020,Lucas 8:4-21,O semeador; a candeia; a família de Jesus
+1021,Lucas 8:22-39,A tempestade; o endemoninhado geraseno
+1022,Lucas 8:40-56,A filha de Jairo; a mulher enferma
+1023,Lucas 9:1-17,A missão dos doze; cinco mil alimentados
+1024,Lucas 9:18-36,A confissão de Pedro; a transfiguração
+1025,Lucas 9:37-62,O menino endemoninhado; o custo de seguir
+1026,Lucas 10:1-24,A missão dos setenta
+1027,Lucas 10:25-42,O bom samaritano; Marta e Maria
+1028,Lucas 11:1-13,Jesus ensina a orar
+1029,Lucas 11:14-36,Jesus e Belzebu; o sinal de Jonas
+1030,Lucas 11:37-54,Ais contra fariseus e intérpretes da lei
+1031,Lucas 12:1-21,O fermento dos fariseus; o rico insensato
+1032,Lucas 12:22-34,A ansiedade; o tesouro no céu
+1033,Lucas 12:35-59,Vigilância; divisão; os sinais dos tempos
+1034,Lucas 13:1-21,Arrependimento; a mulher encurvada
+1035,Lucas 13:22-35,A porta estreita; lamento sobre Jerusalém
+1036,Lucas 14:1-24,À mesa com fariseus; a grande ceia
+1037,Lucas 14:25-35,O custo do discipulado
+1038,Lucas 15:1-10,A ovelha e a dracma perdidas
+1039,Lucas 15:11-32,O filho pródigo
+1040,Lucas 16:1-18,O administrador infiel
+1041,Lucas 16:19-31,O rico e Lázaro
+1042,Lucas 17:1-19,"Perdão, fé, serviço; os dez leprosos"
+1043,Lucas 17:20-37,A vinda do reino
+1044,Lucas 18:1-17,A viúva importuna; o fariseu e o publicano
+1045,Lucas 18:18-43,O jovem rico; o cego de Jericó
+1046,Lucas 19:1-27,Zaqueu; a parábola das minas
+1047,Lucas 19:28-48,A entrada triunfal; a purificação do templo
+1048,Lucas 20:1-19,A autoridade de Jesus; os lavradores maus
+1049,Lucas 20:20-47,O tributo; a ressurreição; o filho de Davi
+1050,Lucas 21,A oferta da viúva; o sermão profético
+1051,Lucas 22:1-38,A traição de Judas; a Ceia do Senhor
+1052,Lucas 22:39-70,Getsêmani; a prisão; Pedro nega
+1053,Lucas 23:1-25,Jesus perante Pilatos e Herodes
+1054,Lucas 23:26-56,A crucificação e o sepultamento
+1055,Lucas 24:1-12,A ressurreição
+1056,Lucas 24:13-35,O caminho de Emaús
+1057,Lucas 24:36-53,Jesus aparece aos discípulos; a ascensão
+1058,João 1:1-18,O Verbo se fez carne
+1059,João 1:19-34,O testemunho de João Batista
+1060,João 1:35-51,Os primeiros discípulos
+1061,João 2:1-12,As bodas de Caná
+1062,João 2:13-25,A purificação do templo
+1063,João 3:1-21,Jesus e Nicodemos
+1064,João 3:22-36,Convém que ele cresça
+1065,João 4:1-42,A mulher samaritana
+1066,João 4:43-54,A cura do filho do oficial
+1067,João 5:1-18,O paralítico de Betesda
+1068,João 5:19-47,A autoridade do Filho
+1069,João 6:1-21,Cinco mil alimentados; Jesus anda sobre o mar
+1070,João 6:22-59,O pão da vida
+1071,João 6:60-71,Muitos se retiram; a confissão de Pedro
+1072,João 7:1-36,Jesus na festa dos tabernáculos
+1073,João 7:37–8:11,Rios de água viva; a mulher adúltera
+1074,João 8:12-30,A luz do mundo
+1075,João 8:31-59,"A verdade vos libertará; antes de Abraão, Eu Sou"
+1076,João 9,A cura do cego de nascença
+1077,João 10:1-21,O bom pastor
+1078,João 10:22-42,Na festa da dedicação
+1079,João 11:1-44,A ressurreição de Lázaro
+1080,João 11:45–12:11,A conspiração; a unção em Betânia
+1081,João 12:12-36,A entrada triunfal; é chegada a hora
+1082,João 12:37-50,A incredulidade dos judeus
+1083,João 13:1-20,Jesus lava os pés dos discípulos
+1084,João 13:21-38,O traidor; o novo mandamento
+1085,João 14,"O caminho, a verdade e a vida; o Consolador"
+1086,João 15,A videira verdadeira; o ódio do mundo
+1087,João 16,A obra do Espírito; a tristeza em alegria
+1088,João 17,A oração sacerdotal
+1089,João 18:1-27,A prisão de Jesus; Pedro nega
+1090,João 18:28–19:16,Jesus perante Pilatos
+1091,João 19:17-42,A crucificação e o sepultamento
+1092,João 20:1-18,O sepulcro vazio; Maria Madalena
+1093,João 20:19-31,Jesus aparece aos discípulos; Tomé
+1094,João 21,Junto ao mar de Tiberíades; Pedro restaurado
+1095,Atos 1,A ascensão; a escolha de Matias
+1096,Atos 2:1-13,O Pentecostes
+1097,Atos 2:14-47,O sermão de Pedro; a primeira igreja
+1098,Atos 3,A cura do coxo; o sermão no pórtico
+1099,Atos 4:1-31,Pedro e João perante o Sinédrio
+1100,Atos 4:32–5:11,Os bens em comum; Ananias e Safira
+1101,Atos 5:12-42,Os apóstolos presos e libertados
+1102,Atos 6,A escolha dos sete; a prisão de Estêvão
+1103,Atos 7:1-53,O discurso de Estêvão
+1104,Atos 7:54–8:3,O martírio de Estêvão; a perseguição
+1105,Atos 8:4-25,"Filipe em Samaria; Simão, o mágico"
+1106,Atos 8:26-40,Filipe e o eunuco etíope
+1107,Atos 9:1-31,A conversão de Saulo
+1108,Atos 9:32-43,Pedro cura Eneias e ressuscita Dorcas
+1109,Atos 10:1-33,Cornélio e a visão de Pedro
+1110,Atos 10:34-48,O Espírito derramado sobre os gentios
+1111,Atos 11:1-18,Pedro presta contas em Jerusalém
+1112,Atos 11:19-30,A igreja em Antioquia
+1113,Atos 12,Tiago morto; Pedro liberto; a morte de Herodes
+1114,Atos 13:1-12,Barnabé e Saulo enviados; Chipre
+1115,Atos 13:13-52,Paulo em Antioquia da Pisídia
+1116,Atos 14,"Icônio, Listra e Derbe"
+1117,Atos 15:1-35,O concílio de Jerusalém
+1118,Atos 15:36–16:15,Paulo e Barnabé se separam; Lídia
+1119,Atos 16:16-40,Paulo e Silas na prisão em Filipos
+1120,Atos 17:1-15,Tessalônica e Bereia
+1121,Atos 17:16-34,Paulo em Atenas
+1122,Atos 18:1-22,Paulo em Corinto
+1123,Atos 18:23–19:20,Apolo; Paulo em Éfeso
+1124,Atos 19:21-41,O tumulto em Éfeso
+1125,Atos 20:1-16,Macedônia e Trôade; Êutico
+1126,Atos 20:17-38,A despedida dos presbíteros de Éfeso
+1127,Atos 21:1-26,A viagem a Jerusalém
+1128,Atos 21:27–22:29,A prisão no templo; a defesa de Paulo
+1129,Atos 22:30–23:35,Perante o Sinédrio; a conspiração
+1130,Atos 24,Paulo perante Félix
+1131,Atos 25,Paulo perante Festo; apela para César
+1132,Atos 26,A defesa de Paulo perante Agripa
+1133,Atos 27,A viagem e o naufrágio
+1134,Atos 28,Malta; Paulo em Roma
+1135,Romanos 1:1-7,Saudação aos santos em Roma
+1136,Romanos 1:8-17,"O evangelho, poder de Deus"
+1137,Romanos 1:18-32,A ira de Deus contra a impiedade
+1138,Romanos 2:1-16,O justo juízo de Deus
+1139,Romanos 2:17-29,Os judeus e a lei
+1140,Romanos 3:1-20,Todos estão debaixo do pecado
+1141,Romanos 3:21-31,A justificação pela fé
+1142,Romanos 4,Abraão justificado pela fé
+1143,Romanos 5:1-11,Paz com Deus
+1144,Romanos 5:12-21,Adão e Cristo
+1145,Romanos 6:1-14,"Mortos para o pecado, vivos para Deus"
+1146,Romanos 6:15-23,Servos da justiça
+1147,Romanos 7:1-6,Livres da lei
+1148,Romanos 7:7-25,A luta contra o pecado
+1149,Romanos 8:1-17,A vida no Espírito
+1150,Romanos 8:18-30,A glória futura
+1151,Romanos 8:31-39,Mais que vencedores
+1152,Romanos 9:1-18,A eleição soberana de Deus
+1153,Romanos 9:19-33,O oleiro e o barro
+1154,Romanos 10,A justiça que vem da fé
+1155,Romanos 11:1-10,O remanescente segundo a graça
+1156,Romanos 11:11-24,Os ramos enxertados
+1157,Romanos 11:25-36,Todo o Israel será salvo
+1158,Romanos 12:1-8,O sacrifício vivo e os dons
+1159,Romanos 12:9-21,O amor sem hipocrisia
+1160,Romanos 13:1-7,A submissão às autoridades
+1161,Romanos 13:8-14,O amor e o dia que se aproxima
+1162,Romanos 14:1-12,Não julgueis o irmão
+1163,Romanos 14:13-23,Não escandalizeis o fraco
+1164,Romanos 15:1-13,Acolhei-vos uns aos outros
+1165,Romanos 15:14-33,O ministério e os planos de Paulo
+1166,Romanos 16:1-16,Saudações pessoais
+1167,Romanos 16:17-27,Advertências finais e doxologia
+1168,1 Coríntios 1:1-9,Saudação e ação de graças
+1169,1 Coríntios 1:10-17,Divisões na igreja
+1170,1 Coríntios 1:18-31,A loucura da cruz
+1171,1 Coríntios 2,A sabedoria de Deus revelada pelo Espírito
+1172,1 Coríntios 3:1-9,Cooperadores de Deus
+1173,1 Coríntios 3:10-23,O fundamento e o santuário de Deus
+1174,1 Coríntios 4,Ministros de Cristo
+1175,1 Coríntios 5,A imoralidade na igreja
+1176,1 Coríntios 6:1-11,Demandas entre irmãos
+1177,1 Coríntios 6:12-20,O corpo é santuário do Espírito
+1178,1 Coríntios 7:1-16,Instruções sobre o casamento
+1179,1 Coríntios 7:17-24,Permanecer na vocação
+1180,1 Coríntios 7:25-40,Solteiros e viúvas
+1181,1 Coríntios 8,Comida sacrificada a ídolos
+1182,1 Coríntios 9:1-18,Os direitos do apóstolo
+1183,1 Coríntios 9:19-27,Tudo para com todos
+1184,1 Coríntios 10:1-13,Os exemplos de Israel
+1185,1 Coríntios 10:14–11:1,Fugi da idolatria
+1186,1 Coríntios 11:2-16,O véu e a ordem no culto
+1187,1 Coríntios 11:17-34,A Ceia do Senhor
+1188,1 Coríntios 12:1-11,Os dons espirituais
+1189,1 Coríntios 12:12-31,"Um só corpo, muitos membros"
+1190,1 Coríntios 13,O amor
+1191,1 Coríntios 14:1-25,Profecia e línguas
+1192,1 Coríntios 14:26-40,A ordem no culto
+1193,1 Coríntios 15:1-11,A ressurreição de Cristo
+1194,1 Coríntios 15:12-34,Se não há ressurreição
+1195,1 Coríntios 15:35-58,O corpo ressurreto
+1196,1 Coríntios 16,A coleta e saudações finais
+1197,2 Coríntios 1:1-11,O Deus de toda consolação
+1198,2 Coríntios 1:12–2:4,A mudança de planos de Paulo
+1199,2 Coríntios 2:5-17,Perdão ao ofensor e o triunfo em Cristo
+1200,2 Coríntios 3,Ministros da nova aliança
+1201,2 Coríntios 4,Tesouro em vasos de barro
+1202,2 Coríntios 5:1-10,A habitação celestial
+1203,2 Coríntios 5:11-21,O ministério da reconciliação
+1204,2 Coríntios 6:1-13,As provas do ministério
+1205,2 Coríntios 6:14–7:1,Não vos ponhais em jugo desigual
+1206,2 Coríntios 7:2-16,A tristeza segundo Deus
+1207,2 Coríntios 8:1-15,A graça da liberalidade
+1208,2 Coríntios 8:16-24,Tito e os irmãos enviados
+1209,2 Coríntios 9,Deus ama quem dá com alegria
+1210,2 Coríntios 10,Paulo defende sua autoridade
+1211,2 Coríntios 11:1-15,Os falsos apóstolos
+1212,2 Coríntios 11:16-33,Os sofrimentos de Paulo
+1213,2 Coríntios 12:1-10,O espinho na carne
+1214,2 Coríntios 12:11-21,O cuidado de Paulo pelos coríntios
+1215,2 Coríntios 13,Exortações finais
+1216,Gálatas 1:1-10,Não há outro evangelho
+1217,Gálatas 1:11-24,O chamado de Paulo
+1218,Gálatas 2:1-10,Paulo reconhecido pelos apóstolos
+1219,Gálatas 2:11-21,Paulo repreende Pedro
+1220,Gálatas 3:1-14,"Pela fé, não pelas obras da lei"
+1221,Gálatas 3:15-29,A lei e a promessa
+1222,Gálatas 4:1-11,"Filhos, não escravos"
+1223,Gálatas 4:12-20,A preocupação de Paulo com os gálatas
+1224,Gálatas 4:21-31,Agar e Sara
+1225,Gálatas 5:1-15,A liberdade em Cristo
+1226,Gálatas 5:16-26,As obras da carne e o fruto do Espírito
+1227,Gálatas 6,Levai as cargas uns dos outros
+1228,Efésios 1:1-14,As bênçãos espirituais em Cristo
+1229,Efésios 1:15-23,Oração por sabedoria
+1230,Efésios 2:1-10,Salvos pela graça
+1231,Efésios 2:11-22,Um só povo em Cristo
+1232,Efésios 3:1-13,O mistério revelado aos gentios
+1233,Efésios 3:14-21,Oração pelo amor de Cristo
+1234,Efésios 4:1-16,A unidade do corpo
+1235,Efésios 4:17-32,O novo homem
+1236,Efésios 5:1-21,Imitadores de Deus
+1237,Efésios 5:22-33,Maridos e mulheres
+1238,Efésios 6:1-9,"Filhos, pais, servos e senhores"
+1239,Efésios 6:10-24,A armadura de Deus
+1240,Filipenses 1:1-11,Ação de graças e oração
+1241,Filipenses 1:12-26,Para mim o viver é Cristo
+1242,Filipenses 1:27–2:11,A humildade de Cristo
+1243,Filipenses 2:12-30,Desenvolvei a vossa salvação
+1244,Filipenses 3:1-11,Tudo é perda diante de Cristo
+1245,Filipenses 3:12–4:1,Prossigo para o alvo
+1246,Filipenses 4:2-9,Alegrai-vos sempre no Senhor
+1247,Filipenses 4:10-23,A gratidão de Paulo
+1248,Colossenses 1:1-14,Ação de graças e oração
+1249,Colossenses 1:15-23,A supremacia de Cristo
+1250,Colossenses 1:24–2:5,O ministério de Paulo
+1251,Colossenses 2:6-23,A plenitude em Cristo
+1252,Colossenses 3:1-17,A nova vida em Cristo
+1253,Colossenses 3:18–4:1,Deveres na família
+1254,Colossenses 4:2-18,Exortações e saudações finais
+1255,1 Tessalonicenses 1,A fé exemplar dos tessalonicenses
+1256,1 Tessalonicenses 2:1-16,O ministério de Paulo em Tessalônica
+1257,1 Tessalonicenses 2:17–3:13,A saudade de Paulo e o relato de Timóteo
+1258,1 Tessalonicenses 4:1-12,Uma vida que agrada a Deus
+1259,1 Tessalonicenses 4:13-18,A vinda do Senhor
+1260,1 Tessalonicenses 5:1-11,O Dia do Senhor
+1261,1 Tessalonicenses 5:12-28,Exortações finais
+1262,2 Tessalonicenses 1,O justo juízo na vinda de Cristo
+1263,2 Tessalonicenses 2:1-12,O homem da iniquidade
+1264,2 Tessalonicenses 2:13–3:5,Permanecei firmes
+1265,2 Tessalonicenses 3:6-18,Contra a ociosidade
+1266,1 Timóteo 1:1-11,Contra os falsos mestres
+1267,1 Timóteo 1:12-20,A graça de Deus para com Paulo
+1268,1 Timóteo 2,A oração e o culto
+1269,1 Timóteo 3:1-13,Bispos e diáconos
+1270,1 Timóteo 3:14–4:5,O mistério da piedade e a apostasia
+1271,1 Timóteo 4:6-16,O bom ministro de Cristo
+1272,1 Timóteo 5:1-16,O cuidado das viúvas
+1273,1 Timóteo 5:17–6:2,Presbíteros e servos
+1274,1 Timóteo 6:3-10,A piedade com contentamento
+1275,1 Timóteo 6:11-21,Combate o bom combate da fé
+1276,2 Timóteo 1,Não te envergonhes do evangelho
+1277,2 Timóteo 2:1-13,O bom soldado de Cristo
+1278,2 Timóteo 2:14-26,O obreiro aprovado
+1279,2 Timóteo 3,Os últimos dias e as Escrituras
+1280,2 Timóteo 4:1-8,Prega a palavra
+1281,2 Timóteo 4:9-22,Instruções pessoais
+1282,Tito 1,Presbíteros e falsos mestres em Creta
+1283,Tito 2,A sã doutrina e a graça educadora
+1284,Tito 3,Salvos pela misericórdia de Deus
+1285,Filemom 1,Paulo intercede por Onésimo
+1286,Hebreus 1,O Filho superior aos anjos
+1287,Hebreus 2,Tão grande salvação
+1288,Hebreus 3,Cristo superior a Moisés
+1289,Hebreus 4:1-13,O descanso do povo de Deus
+1290,Hebreus 4:14–5:10,"Jesus, o grande sumo sacerdote"
+1291,Hebreus 5:11–6:12,Advertência contra a apostasia
+1292,Hebreus 6:13-20,A firmeza da promessa de Deus
+1293,Hebreus 7,O sacerdócio de Melquisedeque
+1294,Hebreus 8,A nova aliança
+1295,Hebreus 9:1-14,O santuário terreno e o sangue de Cristo
+1296,Hebreus 9:15-28,"Cristo, mediador da nova aliança"
+1297,Hebreus 10:1-18,O sacrifício único de Cristo
+1298,Hebreus 10:19-39,Perseverança na fé
+1299,Hebreus 11:1-16,A fé dos antigos
+1300,Hebreus 11:17-40,Os heróis da fé
+1301,Hebreus 12:1-13,A disciplina do Senhor
+1302,Hebreus 12:14-29,O monte Sião e o reino inabalável
+1303,Hebreus 13,Exortações finais
+1304,Tiago 1:1-18,Provações e tentações
+1305,Tiago 1:19-27,Praticantes da palavra
+1306,Tiago 2:1-13,Contra a acepção de pessoas
+1307,Tiago 2:14-26,A fé sem obras é morta
+1308,Tiago 3:1-12,O domínio da língua
+1309,Tiago 3:13–4:10,A sabedoria do alto e a humildade
+1310,Tiago 4:11–5:6,Advertência aos presunçosos e aos ricos
+1311,Tiago 5:7-20,Paciência e oração
+1312,1 Pedro 1:1-12,Uma viva esperança
+1313,1 Pedro 1:13-25,Sede santos
+1314,1 Pedro 2:1-10,"Pedras vivas, povo de Deus"
+1315,1 Pedro 2:11-25,Submissão e o exemplo de Cristo
+1316,1 Pedro 3:1-7,Esposas e maridos
+1317,1 Pedro 3:8-22,Sofrer por causa da justiça
+1318,1 Pedro 4:1-11,Vivendo para a vontade de Deus
+1319,1 Pedro 4:12-19,Sofrendo como cristão
+1320,1 Pedro 5,Pastoreai o rebanho de Deus
+1321,2 Pedro 1:1-11,Crescimento na graça
+1322,2 Pedro 1:12-21,A palavra profética
+1323,2 Pedro 2,Os falsos mestres
+1324,2 Pedro 3,A promessa da vinda do Senhor
+1325,1 João 1,Deus é luz
+1326,1 João 2:1-17,"Cristo, nosso Advogado"
+1327,1 João 2:18-29,Os anticristos
+1328,1 João 3:1-10,Filhos de Deus
+1329,1 João 3:11-24,Amemos uns aos outros
+1330,1 João 4:1-6,Provai os espíritos
+1331,1 João 4:7-21,Deus é amor
+1332,1 João 5:1-12,A fé que vence o mundo
+1333,1 João 5:13-21,A certeza da vida eterna
+1334,2 João 1,Andar na verdade e no amor
+1335,3 João 1,"Gaio, Diótrefes e Demétrio"
+1336,Judas 1,Batalhar pela fé
+1337,Apocalipse 1:1-8,Prólogo e saudação
+1338,Apocalipse 1:9-20,A visão do Filho do Homem
+1339,Apocalipse 2:1-11,As cartas a Éfeso e a Esmirna
+1340,Apocalipse 2:12-29,As cartas a Pérgamo e a Tiatira
+1341,Apocalipse 3:1-13,As cartas a Sardes e a Filadélfia
+1342,Apocalipse 3:14-22,A carta a Laodiceia
+1343,Apocalipse 4,O trono no céu
+1344,Apocalipse 5,O livro selado e o Cordeiro
+1345,Apocalipse 6,Os seis selos
+1346,Apocalipse 7,Os selados e a grande multidão
+1347,Apocalipse 8,O sétimo selo e as quatro trombetas
+1348,Apocalipse 9,A quinta e a sexta trombetas
+1349,Apocalipse 10,O anjo e o livrinho
+1350,Apocalipse 11,As duas testemunhas e a sétima trombeta
+1351,Apocalipse 12,A mulher e o dragão
+1352,Apocalipse 13,As duas bestas
+1353,Apocalipse 14,O Cordeiro e a ceifa da terra
+1354,Apocalipse 15–16,As sete taças da ira
+1355,Apocalipse 17,A grande meretriz
+1356,Apocalipse 18,A queda de Babilônia
+1357,Apocalipse 19:1-10,As bodas do Cordeiro
+1358,Apocalipse 19:11-21,O cavaleiro do cavalo branco
+1359,Apocalipse 20,O milênio e o juízo final
+1360,Apocalipse 21:1-8,Novo céu e nova terra
+1361,Apocalipse 21:9–22:5,A nova Jerusalém
+1362,Apocalipse 22:6-21,Eis que venho sem demora

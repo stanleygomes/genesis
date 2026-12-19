@@ -34,11 +34,11 @@ One short paragraph: the doctrine of the passage and how it points to Christ, wi
 - One or two short questions?
 ```
 
-Start at the first section: no title, introduction or final note (the script adds the header and footer).
+Start at the first section: no title, introduction or final note (`save.sql` adds the header and footer).
 
 ## Scene and illustration
 
-`--scene`: one sentence **in English** with the main scene (people, action, place, time of day). Only what is
+`scene`: one sentence **in English** with the main scene (people, action, place, time of day). Only what is
 seen: no written text. For the illustration, 1216x832:
 
 > Depict exactly the scene, faithful to the biblical account: no buildings, people, clothing or objects it

@@ -4,7 +4,7 @@ The reader has no time for the whole book. **700 to 1000 words, in Brazilian Por
 understand the part as if they had read it. Faithful to the author: what **they** defend, with **their**
 examples and numbers. Nothing invented, nothing from outside the text.
 
-`--gist`: the idea of the day in one sentence, up to 30 words. Do not repeat it in the summary.
+`gist`: the idea of the day in one sentence, up to 30 words. Do not repeat it in the summary.
 
 Sections, in this order:
 
