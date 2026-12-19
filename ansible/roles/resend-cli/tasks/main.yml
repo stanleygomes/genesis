@@ -1,0 +1,85 @@
+---
+# Official CLI of Resend: the agents and the skills send email with it.
+# The login is done by hand, once per machine (POST_INSTALL.md).
+- name: Check that there is a resend for this machine
+  assert:
+    that: resend_cli_arch in resend_cli_sha256
+    fail_msg: "No resend hash for {{ ansible_facts.architecture }}"
+    quiet: true
+
+- name: Look for the installed version
+  command: "{{ resend_cli_bin_dir }}/resend --version"
+  register: resend_cli_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: false
+
+- name: Look for the skills folders
+  stat:
+    path: "{{ item }}"
+  loop: "{{ resend_cli_skill_dirs }}"
+  register: resend_cli_dirs
+  become: false
+
+- name: Look for the skill in them
+  stat:
+    path: "{{ item }}/resend-cli/SKILL.md"
+  loop: "{{ resend_cli_skill_dirs }}"
+  register: resend_cli_skills
+  become: false
+
+- name: Install resend
+  when: resend_cli_version not in resend_cli_installed.stdout
+  become: false
+  block:
+    - name: Ensure ~/.local/bin directory exists
+      file:
+        path: "{{ resend_cli_bin_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Download resend
+      get_url:
+        url: "{{ resend_cli_repo }}/releases/download/v{{ resend_cli_version }}/resend-linux-{{ resend_cli_arch }}.tar.gz"
+        dest: "/tmp/resend-cli-{{ resend_cli_version }}.tar.gz"
+        checksum: "sha256:{{ resend_cli_sha256[resend_cli_arch] }}"
+        mode: "0644"
+
+    - name: Extract resend
+      unarchive:
+        src: "/tmp/resend-cli-{{ resend_cli_version }}.tar.gz"
+        dest: "{{ resend_cli_bin_dir }}"
+        remote_src: true
+        include: [resend]
+        mode: "0755"
+      when: not ansible_check_mode
+
+# The skill comes from the same version of the program
+- name: Install the official skill for the agents
+  shell: |
+    set -eo pipefail
+    curl -fsSL {{ resend_cli_repo }}/archive/refs/tags/v{{ resend_cli_version }}.tar.gz |
+      tar -xz --strip-components=2 -C {{ item.item | quote }} resend-cli-{{ resend_cli_version }}/skills/resend-cli
+  args:
+    executable: /bin/bash
+  loop: "{{ resend_cli_dirs.results }}"
+  loop_control:
+    index_var: number
+    label: "{{ item.item }}"
+  become: false
+  when:
+    - not ansible_check_mode
+    - item.stat.exists
+    - resend_cli_version not in resend_cli_installed.stdout or not resend_cli_skills.results[number].stat.exists
+
+- name: Look for the login
+  stat:
+    path: "{{ ansible_env.HOME }}/.config/resend/credentials.json"
+  register: resend_cli_login
+  become: false
+
+- name: Say how to log in
+  debug:
+    msg: "resend has no login yet: see POST_INSTALL.md."
+  when: not resend_cli_login.stat.exists

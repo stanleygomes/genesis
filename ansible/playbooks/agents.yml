@@ -42,6 +42,9 @@
     - role: gwscli
       tags:
         - gwscli
+    - role: resend-cli
+      tags:
+        - resend
     # Last: installs nothing without the SSH host of the server
     - role: ai_memory_tunnel
       become: false

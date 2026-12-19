@@ -38,6 +38,8 @@ regexes = [
   '''^noreply@''',
   '''@users\.noreply\.github\.com$''',
   '''^git@github\.com$''',
+  # Remetente público do Resend, igual para todas as contas
+  '''^onboarding@resend\.dev$''',
   # IDs de extensões do GNOME Shell (formato nome@autor.dominio)
   '''^[a-z0-9.-]+@[a-z0-9.-]+\.github\.(?:io|com)$''',
   '''^(?:ubuntu-dock|ding)@ubuntu\.com$''',

@@ -1,0 +1,13 @@
+---
+# Pinned on purpose: to update, read the changelog and change version + hashes.
+resend_cli_version: "2.34.0"
+resend_cli_arch: "{{ {'x86_64': 'x64', 'aarch64': 'arm64'}[ansible_facts.architecture] | default('') }}"
+resend_cli_sha256:
+  x64: "c18d0f38a1f128f2d142a23dc15ca51734781c2475749892ab7068587ea90ad7"
+  arm64: "3f052768a8e61c37dce80a9c12daef6c4be08544c2bbd6e070de94a723575999"
+resend_cli_repo: https://github.com/resend/resend-cli
+resend_cli_bin_dir: "{{ ansible_env.HOME }}/.local/bin"
+# Folders of skills that get the official one, only if they exist.
+resend_cli_skill_dirs:
+  - "{{ ansible_env.HOME }}/.agents/skills"        # Codex, and Claude by symlink
+  - "{{ ansible_env.HOME }}/.gemini/config/skills"  # Antigravity CLI

@@ -49,6 +49,16 @@ gwscli auth status      # confere
 
 3. Apague o JSON baixado: o `gwscli` já guardou o que precisa. Nunca coloque ele num repositório.
 
+**Email** (`resend`), uma vez por máquina que envia:
+
+1. Crie a conta grátis em `https://resend.com` **com o email que vai receber**: sem domínio próprio, o Resend só entrega nele.
+2. Em `https://resend.com/api-keys`, crie uma chave com a permissão **Sending access**: ela só envia, não lê nem administra nada.
+3. Rode e cole a chave quando ele pedir. Não passe a chave no comando, pra ela não ficar no histórico do terminal:
+
+```bash
+resend login
+```
+
 **Memória compartilhada:** adicione a chave pública da máquina só no usuário da IA do servidor e rode uma vez:
 
 ```bash

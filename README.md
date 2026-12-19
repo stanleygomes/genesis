@@ -186,6 +186,7 @@ Here is a list of all roles available in this repository:
 | `php`             | Installs PHP runtime, extensions, and Composer package manager.                                                                                               |
 | `playwright`      | Installs Playwright's Chromium (browser + headless shell) for the user and its system libraries (`install-deps`). |
 | `python`          | Installs Python runtime dependencies, Astral `uv` tool, and Python 3.14.                                                                                      |
+| `resend-cli` | Official Resend CLI (`resend`) with its skill: agents and skills send email with a key that can only send. Login by hand. |
 | `rex`             | Installs Rex terminal multiplexer (`rex`) from the official Superlogical APT repository and enables the personal `rex.socket` server (`rex server install`). |
 | `rust`            | Installs Rust via `rustup` (stable) in `~/.cargo` plus the native libraries GUI crates link against (clang, xkbcommon, Wayland, Vulkan). |
 | `solomon_settings` | Loads the private settings of the server (`/etc/genesis/solomon.yml`) and ends the play on any other machine. |
@@ -236,7 +237,7 @@ MEMORY_HOST=my-vps genesis update agents       # once, with it (SSH host of the 
 
 `my-vps` must enter as the user of the AI (role `ai_user`), which reads the memory and none of the secrets. For a new computer, add its public key only to that user: `~/.ssh/authorized_keys` on the server.
 
-Then log in once: [POST_INSTALL.md](POST_INSTALL.md), shown at the end of every run, has the steps for Claude, Todoist, GitHub, and Gmail and Calendar (`gwscli`).
+Then log in once: [POST_INSTALL.md](POST_INSTALL.md), shown at the end of every run, has the steps for Claude, Todoist, GitHub, Gmail and Calendar (`gwscli`), and email (`resend`).
 
 ### 6. Solomon server (`solomon.yml`)
 
