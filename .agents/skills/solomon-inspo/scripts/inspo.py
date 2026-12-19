@@ -6,6 +6,7 @@
 
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -21,7 +22,6 @@ from jinja2 import Environment, FileSystemLoader
 from PIL import Image
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-DATA = Path("~/.local/share/inspo").expanduser()
 PROFILES = Path("~/.config/inspo/profiles.txt").expanduser()
 ACTOR = "https://api.apify.com/v2/acts/apify~instagram-post-scraper"
 FIRST_DAYS = 7  # no run yet: only the last week
@@ -39,11 +39,20 @@ CREATE TABLE IF NOT EXISTS inspo_runs (
   id INTEGER PRIMARY KEY, started_at TEXT NOT NULL, since TEXT NOT NULL,
   profiles INTEGER NOT NULL, posts INTEGER, cost_usd REAL, status TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS media (
+  id INTEGER PRIMARY KEY, kind TEXT NOT NULL, path TEXT NOT NULL UNIQUE, sha256 TEXT,
+  mime TEXT, bytes INTEGER, ref TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
 """
 
 
-def folder(variable: str, default: Path) -> Path:
-  return Path(os.getenv(variable) or default).expanduser()
+def database() -> Path:
+  """The shared database. Never created here: a wrong path would split the history."""
+  path = Path(os.getenv("SOLOMON_DB") or "").expanduser()
+  if not path.is_file():
+    raise SystemExit("SOLOMON_DB must point to the shared database file")
+  return path.resolve()
 
 
 def now() -> str:
@@ -51,16 +60,14 @@ def now() -> str:
 
 
 def connect() -> sqlite3.Connection:
-  path = folder("INSPO_DB", DATA / "inspo.db")
-  path.parent.mkdir(parents=True, exist_ok=True)
-  con = sqlite3.connect(path, timeout=30)
+  con = sqlite3.connect(database(), timeout=30)
   con.row_factory = sqlite3.Row
   con.executescript(TABLES)
   return con
 
 
 def photo_file(image: str) -> Path:
-  return folder("INSPO_PHOTOS", DATA / "photos") / Path(image).name
+  return database().parent / "media/inspo/photos" / Path(image).name
 
 
 # ---------- collect ----------
@@ -132,25 +139,31 @@ def shrink(photo: Image.Image, width: int, quality: int) -> bytes:
   return out.getvalue()
 
 
-def save_photo(url: str, name: str) -> str:
+def save_photo(con: sqlite3.Connection, url: str, name: str, ref: str) -> str:
   """Keeps the photo: the links of Instagram expire in days."""
   response = httpx.get(url, timeout=60, follow_redirects=True)
   response.raise_for_status()
   file = photo_file(name)
   file.parent.mkdir(parents=True, exist_ok=True)
-  file.write_bytes(shrink(Image.open(io.BytesIO(response.content)), KEEP_WIDTH, 82))
+  data = shrink(Image.open(io.BytesIO(response.content)), KEEP_WIDTH, 82)
+  file.write_bytes(data)
+  con.execute(
+    "INSERT INTO media (kind, path, sha256, mime, bytes, ref)"
+    " VALUES ('photo', ?, ?, 'image/jpeg', ?, ?) ON CONFLICT (path) DO UPDATE SET"
+    " sha256 = excluded.sha256, bytes = excluded.bytes, ref = excluded.ref",
+    (f"inspo/photos/{name}", hashlib.sha256(data).hexdigest(), len(data), ref),
+  )
   return f"media/{name}"
 
 
 def store(con: sqlite3.Connection, item: dict, post: dict) -> list[str]:
   """New post -> photos on disk and one row. Returns the photos that failed."""
-  if con.execute("SELECT 1 FROM inspo_posts WHERE id = ?", (post["id"],)).fetchone():
-    return []
   urls = [url for url in item.get("images") or [] if url] or [item.get("displayUrl")]
   images, problems = [], []
   for number, url in enumerate(filter(None, urls[:MAX_PHOTOS])):
     try:
-      images.append(save_photo(url, f"{post['shortcode']}-{number}.jpg"))
+      name = f"{post['shortcode']}-{number}.jpg"
+      images.append(save_photo(con, url, name, f"post:{post['id']}"))
     except (httpx.HTTPError, OSError) as error:
       problems.append(f"photo {number} of {post['url']}: {type(error).__name__}")
   row = post | {"images": json.dumps(images), "collected_at": now()}
@@ -179,7 +192,9 @@ def collect(con: sqlite3.Connection, source: Path | None) -> list[str]:
     for item in items
     if item.get("error") and item["error"] != "no_items"
   ]
-  posts = [(item, post) for item in items if (post := parse(item, newer_than))]
+  known = {row[0] for row in con.execute("SELECT id FROM inspo_posts")}
+  posts = {p["id"]: (item, p) for item in items if (p := parse(item, newer_than))}
+  posts = [pair for post_id, pair in posts.items() if post_id not in known]
   for item, post in posts:
     problems += store(con, item, post)
   con.execute(
@@ -247,7 +262,7 @@ def send(posts: list[dict], dry_run: bool) -> None:
       file = Path(folder_name) / str(number)
       file.write_text(content, "utf-8")
       command += [flag, str(file)]
-    if subprocess.run(command + ["--dry-run"] * dry_run).returncode:
+    if subprocess.run(command + ["--dry-run"] * dry_run, check=False).returncode:
       raise SystemExit("not sent: the posts stay saved for the next run")
 
 

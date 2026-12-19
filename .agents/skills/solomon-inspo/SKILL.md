@@ -31,9 +31,10 @@ uv run --env-file <file> scripts/inspo.py --send-only              # sends what 
 | `INSPO_APIFY_TOKEN` | Apify API token |
 | `EMAIL_TO` | Who receives |
 | `RESEND_FROM` | Optional sender; needs a verified domain (default `onboarding@resend.dev`) |
-| `INSPO_DB`, `INSPO_PHOTOS` | Optional: database file and photo folder (default in `~/.local/share/inspo/`) |
+| `SOLOMON_DB` | The shared SQLite database, also read by other skills; photos go to `media/inspo/photos/` next to it |
 
-The history lives on one machine only: on another, do not collect, or it starts a second one.
+The history lives in one shared database. If `SOLOMON_DB` is missing, this is not the machine that
+keeps it: **do not create another one**, tell the user.
 
 ## Profiles
 
@@ -64,6 +65,7 @@ variables are `meta` and `posts` (`username`, `full_name`, `url`, `type`, `img`,
 `text`, `likes`). Try it offline, with a throwaway database:
 
 ```bash
-INSPO_DB=/tmp/inspo.db INSPO_PHOTOS=/tmp uv run scripts/inspo.py \
+mkdir -p /tmp/inspo && touch /tmp/inspo/test.db
+SOLOMON_DB=/tmp/inspo/test.db uv run scripts/inspo.py \
   --items assets/sample.json --preview /tmp/inspo.html
 ```
