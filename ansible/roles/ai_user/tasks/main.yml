@@ -47,11 +47,13 @@
   loop_control:
     label: "~/{{ item.path }}"
 
-- name: Let in the same SSH keys of the services
+# Only the first time: later, a new computer gets its key here and not in the services
+- name: Let in the SSH keys of the services, keeping the ones added later
   copy:
     src: "{{ ai_user_service_home }}/.ssh/authorized_keys"
     dest: "{{ ai_user_home }}/.ssh/authorized_keys"
     remote_src: true
+    force: false
     owner: "{{ ai_user_name }}"
     group: "{{ ai_user_name }}"
     mode: "0600"

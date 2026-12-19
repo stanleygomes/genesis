@@ -232,6 +232,8 @@ genesis update agents                          # without the shared memory
 MEMORY_HOST=my-vps genesis update agents       # once, with it (SSH host of the server); later runs remember
 ```
 
+`my-vps` must enter as the user of the AI (role `ai_user`), which reads the memory and none of the secrets. For a new computer, add its public key only to that user: `~/.ssh/authorized_keys` on the server.
+
 Then log in once: `claude`, `td auth login`, `gh auth login`.
 
 ### 6. Solomon server (`solomon.yml`)

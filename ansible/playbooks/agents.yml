@@ -4,6 +4,8 @@
 # (playbook solomon).
 #   genesis update agents                                    without shared memory
 #   MEMORY_HOST=<ssh host of the server> genesis update agents    once, with it
+# Enter the server as the user of the AI (role ai_user), never as the one of the
+# services: this computer only needs the memory, not the secrets.
 - name: AI agents
   hosts: localhost
   connection: local
