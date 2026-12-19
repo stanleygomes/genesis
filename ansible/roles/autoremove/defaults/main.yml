@@ -65,7 +65,6 @@ autoremove_user_paths:
   - "{{ ansible_env.HOME }}/.config/Claude"
   - "{{ ansible_env.HOME }}/.config/gideon"
   - "{{ ansible_env.HOME }}/.config/ghostty"
-  - "{{ ansible_env.HOME }}/.config/arkflix"
   - "{{ ansible_env.HOME }}/.local/bin/OpenBot.AppImage"
   - "{{ ansible_env.HOME }}/.cache/openbot-updater"
   - "{{ ansible_env.HOME }}/.copilot"
