@@ -1,73 +1,53 @@
 ---
 name: solomon-grocery
-description: Records Brazilian supermarket receipts from a photo and keeps the price history of each product in a SQLite database. Use when the user sends a photo of a receipt (cupom, NFC-e), asks whether a shelf price is good compared with what they paid before, or asks about past groceries, stores or spending at the supermarket.
-compatibility: Requires Python 3.11+ and, to read photos, an agent that can open images.
+description: Records Brazilian supermarket receipts from a photo and keeps the price history of each product. Use when the user sends a photo of a receipt (cupom, NFC-e), asks whether a shelf price is good compared with what they paid before, or asks about past groceries, stores or spending at the supermarket.
+compatibility: Requires the sqlite3 command, SOLOMON_DB pointing to the shared database and, to read photos, an agent that can open images.
 ---
 
 # Grocery
 
-You read the photo; the script checks the numbers, saves and searches. Run from the folder of this
-skill.
-
-| Variable | For |
-| --- | --- |
-| `SOLOMON_DB` | The shared SQLite database, also read by other skills; photos go to `media/grocery/receipts/` next to it |
-
-The history lives in one shared database. If `SOLOMON_DB` is missing, this is not the machine that
-keeps it: **do not create another one**, tell the user.
+The rules of the database are in the `solomon-database` skill. Here, `DB` is
+`sqlite3 -bail -cmd '.timeout 30000' "file:${SOLOMON_DB:?}?mode=rw"`. Scripts read their JSON from the current
+folder: work in a temporary one.
 
 ## Record a receipt
 
-1. List the stores already saved and reuse the same spelling for the same store:
-   `python3 scripts/grocery.py query "SELECT DISTINCT store FROM grocery_receipts"`
-2. Read the photo. Copy what is printed and never guess a number: if a part is unreadable, ask for
-   another photo.
-   - The date is day first: `20/11/26` is `2026-11-20`.
-   - Weighed items keep the 3 decimals (`0.216`), and `unit_price` is the price per kg.
-   - `total` is what was paid. Discounts, summed and positive, go in `discount`.
-   - `ean` is the code printed next to the product, or `null`.
-3. Save:
+1. List the stores and reuse the same spelling: `SELECT DISTINCT store FROM grocery_receipts`.
+2. Read the photo. Copy what is printed and never guess a number: if a part is unreadable, ask for another
+   photo. The date is day first: `20/11/26` is `2026-11-20`.
+3. Copy the photo to `media/grocery/receipts/<date>-<store>.jpg`, next to the database (never over another file), and
+   write `receipt.json`:
 
-```bash
-python3 scripts/grocery.py add <photo> <<'JSON'
+```json
 {"store": "Mercado Exemplo", "date": "2026-11-20", "total": 12.04, "discount": 1.00,
+ "photo": "grocery/receipts/2026-11-20-mercado-exemplo.jpg",
  "items": [
-  {"name": "PAO FRANCES KG", "quantity": 0.216, "unit_price": 28.00, "total": 6.05, "ean": "314000"},
-  {"name": "LEITE INTEGRAL 1L", "quantity": 1, "unit_price": 6.99, "total": 6.99, "ean": null}
+  {"name": "PÃO FRANCÊS KG", "search": "pao frances kg", "quantity": 0.216, "unit_price": 28.00, "total": 6.05, "ean": "314000"},
+  {"name": "LEITE INT. 1L", "search": "leite int 1l", "quantity": 1, "unit_price": 6.99, "total": 6.99, "ean": null}
  ]}
-JSON
 ```
 
-Exit 2: nothing was saved and stderr says why. If the numbers do not add up, read those lines of the
-photo again and fix them. Never change a number only to make the sum match. Use `--accept` only if
-the photo really says so, and tell the user what does not match. Use `--again` only if the user
-confirms two equal purchases on the same day.
-
-Answer with store, date, total and number of items.
+   - `total` of the receipt is what was paid. `discount` is the sum of the discounts, positive.
+   - `search` is the name in lowercase, without accents or punctuation.
+   - Weighed items keep the 3 decimals, and `unit_price` is the price per kg. `ean` is the printed code.
+4. Run `DB < <this skill>/scripts/save.sql`. If the numbers do not add up, it saves nothing and says why: read
+   those lines of the photo again. Never change a number only to make the sum match. Add `"accept": true` only
+   if the photo really says so, and tell the user what does not match; `"again": true` only if the user confirms
+   two equal purchases on the same day.
+5. Answer with store, date, total and number of items.
 
 ## Compare a price
 
-Take the product and, if given, the price (from the text or the photo of the shelf label). Search
-words in lowercase, without accents. Receipts abbreviate (`BISC.`, `DET.LIQ.`, `QJO`): try short parts of the words.
+Receipts abbreviate (`BISC.`, `QJO`): try short parts of the words, in lowercase and without accents.
 
-```bash
-python3 scripts/grocery.py query "SELECT r.date, r.store, i.product_name, i.quantity,
-  i.unit_price_cents / 100.0 AS unit_price
-  FROM grocery_receipt_items i JOIN grocery_receipts r ON r.id = i.receipt_id
-  WHERE i.normalized_name LIKE '%cafe%' ORDER BY r.date DESC LIMIT 20"
+```sql
+SELECT r.date, r.store, i.product_name, i.quantity, i.unit_price_cents / 100.0 AS unit_price
+FROM grocery_receipt_items i JOIN grocery_receipts r ON r.id = i.receipt_id
+WHERE i.normalized_name LIKE '%cafe%' ORDER BY r.date DESC LIMIT 20;
 ```
 
-Choose the same product and size. If the size differs, compare per kg or liter and say so; if
-nothing matches, say there is no history. Answer with the last price, where and when, and the
-difference in percent.
+Choose the same product and size. If the size differs, compare per kg or liter and say so. Nothing matches: say
+there is no history. Answer with the last price, where and when, and the difference in percent.
 
-## Other questions
-
-`query` is read-only, so any question about the two tables is safe:
-
-- `grocery_receipts`: `id`, `store`, `date` (YYYY-MM-DD), `total_cents`, `raw_json`, `image_path`.
-- `grocery_receipt_items`: `receipt_id`, `product_name`, `normalized_name`, `quantity`,
-  `unit_price_cents`, `total_cents`, `ean_code`.
-
-Money is in cents. For spending, sum `grocery_receipts.total_cents`, not the items. Older receipts
-may have the same store with different spellings: group them yourself.
+For spending, sum `grocery_receipts.total_cents`, not the items. Older receipts may have the same store with
+different spellings.
