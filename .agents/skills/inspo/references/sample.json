@@ -1,0 +1,11 @@
+[
+  {"id": "1", "shortCode": "SAMPLE1", "type": "Image", "timestamp": "2099-01-01T12:00:00.000Z",
+   "inputUrl": "https://www.instagram.com/example.one/", "ownerUsername": "example.one",
+   "ownerFullName": "Example One", "url": "https://www.instagram.com/p/SAMPLE1/",
+   "caption": "Caption with <b>html</b> & accents: ação", "likesCount": 1234, "images": []},
+  {"id": "2", "shortCode": "SAMPLE2", "type": "Video", "timestamp": "2099-01-01T12:00:00.000Z",
+   "inputUrl": "https://www.instagram.com/example.two/", "ownerUsername": "someone.else",
+   "ownerFullName": "Someone", "url": "https://www.instagram.com/p/SAMPLE2/",
+   "caption": "", "likesCount": 5, "images": []},
+  {"inputUrl": "https://www.instagram.com/example.three/", "error": "no_items"}
+]

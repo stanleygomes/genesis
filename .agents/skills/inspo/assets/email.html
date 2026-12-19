@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Inspiração da semana</title>
+</head>
+<body style="margin:0;padding:0;">
+{#- Rules and variables: ../references/email.md -#}
+{%- set mono = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace" -%}
+{%- set body = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" -%}
+{%- set display = "Georgia, 'Times New Roman', serif" -%}
+{%- set line = "rgba(120,120,120,0.32)" -%}
+{%- set soft = "rgba(120,120,120,0.78)" -%}
+{%- set accent = "#7a3e65" -%}
+<div style="max-width:580px;margin:0 auto;padding:0 18px;font-family:{{ body }};font-size:16px;line-height:1.65;">
+
+  <!-- masthead editorial -->
+  <div style="padding:26px 0 12px 0;">
+    <div style="border:1px solid {{ line }};border-top:3px solid {{ accent }};border-radius:14px;padding:18px 20px 16px 20px;">
+      <div style="font-family:{{ mono }};font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:{{ accent }};margin:0 0 6px 0;">A galeria da semana</div>
+      <div style="font-family:{{ display }};font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-0.3px;margin:0;">Inspiração</div>
+      <div style="border-top:1px solid {{ line }};margin:14px 0 0 0;padding:10px 0 0 0;font-family:{{ mono }};font-size:12px;letter-spacing:0.6px;color:{{ soft }};">{{ meta }}</div>
+    </div>
+  </div>
+
+  {%- for p in posts %}
+  <!-- post card -->
+  <div style="margin:16px 0 22px 0;border:1px solid {{ line }};border-radius:14px;overflow:hidden;">
+    <div style="padding:14px 16px 10px 16px;font-family:{{ mono }};font-size:13px;">
+      <a href="{{ p.url }}" style="color:{{ accent }};text-decoration:none;font-weight:600;">@{{ p.username }}</a>
+      {%- if p.full_name %}<span style="color:{{ soft }};"> · {{ p.full_name }}</span>{% endif %}
+    </div>
+    {%- if p.img %}
+    <a href="{{ p.url }}" style="text-decoration:none;display:block;">
+      <img src="{{ p.img }}" alt="Foto de @{{ p.username }}{% if p.text %}: {{ p.text[:120] }}{% endif %}" width="542" style="display:block;width:100%;max-width:542px;height:auto;border:0;">
+    </a>
+    {%- else %}
+    <div style="padding:0 16px 12px 16px;">
+      <a href="{{ p.url }}" style="display:block;border:1px dashed {{ line }};border-radius:10px;padding:24px 16px;text-align:center;font-family:{{ mono }};font-size:13px;color:{{ accent }};text-decoration:none;">Ver foto no post original →</a>
+    </div>
+    {%- endif %}
+    <div style="padding:12px 16px 16px 16px;">
+      <div style="font-family:{{ mono }};font-size:12px;color:{{ soft }};margin:0 0 8px 0;">
+        ♥ {{ "{:,}".format(p.likes).replace(",", ".") }} · {{ p.ago }}
+        {%- if p.type == "Video" %} · vídeo{% elif p.more %} · +{{ p.more }} foto{{ "s" if p.more > 1 }}{% endif %}
+      </div>
+      {%- if p.text %}
+      <p style="margin:0 0 10px 0;">{{ p.text }}</p>
+      {%- endif %}
+      <a href="{{ p.url }}" style="font-family:{{ mono }};font-size:13px;color:{{ accent }};text-decoration:underline;font-weight:600;">ver o post original →</a>
+    </div>
+  </div>
+  {%- endfor %}
+
+  <!-- rodapé -->
+  <div style="text-align:center;padding:18px 0 28px 0;border-top:1px solid {{ line }};">
+    <div style="font-family:{{ mono }};font-size:12px;letter-spacing:0.6px;color:{{ soft }};">Só as novidades · 1 post por perfil</div>
+  </div>
+
+</div>
+</body>
+</html>
