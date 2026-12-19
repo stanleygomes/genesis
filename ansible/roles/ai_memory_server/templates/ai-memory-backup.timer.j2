@@ -1,0 +1,11 @@
+# Managed by genesis (role ai_memory_server).
+[Unit]
+Description=ai-memory daily backup
+
+[Timer]
+OnCalendar=*-*-* {{ ai_memory_server_backup_time }}
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

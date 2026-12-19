@@ -1,0 +1,8 @@
+---
+- name: Restart ai-memory
+  systemd_service:
+    name: ai-memory.service
+    state: restarted
+    daemon_reload: true
+  become: true
+  when: not ansible_check_mode

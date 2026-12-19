@@ -1,0 +1,50 @@
+# Managed by genesis (role ai_memory_server).
+# Loopback only, own user without a shell, no access to anyone's home.
+[Unit]
+Description=ai-memory MCP server
+Documentation=https://github.com/akitaonrails/ai-memory
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ ai_memory_server_user }}
+Group={{ ai_memory_server_user }}
+EnvironmentFile=-{{ ai_memory_server_env_dir }}/env
+# The environment wins over config.toml: editing the config cannot open the port
+Environment=AI_MEMORY_BIND={{ ai_memory_server_bind }}
+# Keep an excerpt of the agent's final answer (the client hook needs it too)
+Environment=AI_MEMORY_CAPTURE_ASSISTANT=true
+Environment=HOME={{ ai_memory_server_data }}
+ExecStart={{ ai_memory_server_bin }} --data-dir {{ ai_memory_server_data }} serve --transport http
+Restart=on-failure
+RestartSec=10
+UMask=0027
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths={{ ai_memory_server_data }}
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Local network only: without an LLM it has nobody to talk to outside.
+# Enabled an LLM provider in the environment file? Use an empty IPAddressDeny=.
+IPAddressAllow=localhost
+IPAddressDeny=any
+
+[Install]
+WantedBy=multi-user.target

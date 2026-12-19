@@ -1,0 +1,25 @@
+# Managed by genesis (role ai_memory_server).
+# Online SQLite snapshot + wiki. The tokens are not in the backup.
+[Unit]
+Description=ai-memory backup
+After=ai-memory.service
+Requires=ai-memory.service
+
+[Service]
+Type=oneshot
+User={{ ai_memory_server_user }}
+Group={{ ai_memory_server_user }}
+Environment=HOME={{ ai_memory_server_data }}
+UMask=0077
+ExecStart={{ ai_memory_server_bin }} --data-dir {{ ai_memory_server_data }} backup --to {{ ai_memory_server_backups }}/ai-memory-latest.tar.gz
+ExecStartPost=/bin/sh -c 'cp {{ ai_memory_server_backups }}/ai-memory-latest.tar.gz {{ ai_memory_server_backups }}/ai-memory-$(date +%%F).tar.gz && find {{ ai_memory_server_backups }} -name "ai-memory-20*.tar.gz" -mtime +{{ ai_memory_server_backup_days }} -delete'
+Nice=10
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths={{ ai_memory_server_backups }} {{ ai_memory_server_data }}
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+IPAddressAllow=localhost
+IPAddressDeny=any

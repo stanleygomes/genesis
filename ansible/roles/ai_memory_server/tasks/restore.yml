@@ -1,0 +1,56 @@
+---
+- name: Check that the backup exists
+  stat:
+    path: "{{ ai_memory_server_restore }}"
+  register: ai_memory_server_restore_file
+  become: true
+
+- name: Stop if the backup is missing
+  assert:
+    that: ai_memory_server_restore_file.stat.exists
+    fail_msg: "Backup not found: {{ ai_memory_server_restore }}"
+
+- name: Replace the data with the backup
+  when: not ansible_check_mode
+  become: true
+  block:
+    - name: Stop the server
+      systemd_service:
+        name: ai-memory.service
+        state: stopped
+        daemon_reload: true
+
+    - name: Copy the backup where the service user can read it
+      copy:
+        src: "{{ ai_memory_server_restore }}"
+        dest: "{{ ai_memory_server_backups }}/restore.tar.gz"
+        remote_src: true
+        owner: "{{ ai_memory_server_user }}"
+        group: "{{ ai_memory_server_user }}"
+        mode: "0600"
+
+    # Without --with-config: a config from a backup could run commands or send
+    # data out. It is kept as config.toml.from-backup for review.
+    - name: Restore the backup, keeping the current configuration
+      command:
+        argv:
+          - runuser
+          - -u
+          - "{{ ai_memory_server_user }}"
+          - --
+          - env
+          - "HOME={{ ai_memory_server_data }}"
+          - "{{ ai_memory_server_bin }}"
+          - restore
+          - --from
+          - "{{ ai_memory_server_backups }}/restore.tar.gz"
+          - --data-dir
+          - "{{ ai_memory_server_data }}"
+          - --force
+        chdir: /
+      changed_when: true
+  always:
+    - name: Remove the temporary copy
+      file:
+        path: "{{ ai_memory_server_backups }}/restore.tar.gz"
+        state: absent

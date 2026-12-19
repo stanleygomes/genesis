@@ -1,0 +1,8 @@
+---
+- name: Restart the ai-memory tunnel
+  systemd_service:
+    name: "{{ ai_memory_tunnel_unit }}"
+    scope: user
+    state: restarted
+    daemon_reload: true
+  when: not ansible_check_mode

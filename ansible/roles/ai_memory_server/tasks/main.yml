@@ -1,0 +1,228 @@
+---
+# One ai-memory for every machine: loopback only, own user without a shell, no
+# outbound network. Workstations reach it with the ai_memory_tunnel role.
+
+- name: Refuse architectures without a pinned hash
+  assert:
+    that: ansible_facts.architecture in ai_memory_server_sha256
+    fail_msg: "No ai-memory hash for {{ ansible_facts.architecture }}"
+
+- name: Check the installed ai-memory version
+  command: "{{ ai_memory_server_bin }} --version"
+  register: ai_memory_server_current
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Install the pinned ai-memory binary
+  when: ai_memory_server_current.stdout | default('') != 'ai-memory ' ~ ai_memory_server_version
+  become: true
+  block:
+    - name: Create a root-only folder for the download
+      file:
+        path: /var/cache/ai-memory-install
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Download ai-memory and check its sha256
+      get_url:
+        url: "{{ ai_memory_server_url }}"
+        dest: /var/cache/ai-memory-install/ai-memory.tar.gz
+        checksum: "sha256:{{ ai_memory_server_sha256[ansible_facts.architecture] }}"
+        mode: "0600"
+
+    - name: Extract the binary
+      unarchive:
+        src: /var/cache/ai-memory-install/ai-memory.tar.gz
+        dest: /var/cache/ai-memory-install
+        remote_src: true
+        include:
+          - ./ai-memory
+      when: not ansible_check_mode
+
+    - name: Install the binary as root, so the service cannot replace it
+      copy:
+        src: /var/cache/ai-memory-install/ai-memory
+        dest: "{{ ai_memory_server_bin }}"
+        remote_src: true
+        owner: root
+        group: root
+        mode: "0755"
+      when: not ansible_check_mode
+      notify: Restart ai-memory
+
+- name: Create the service user without a shell
+  user:
+    name: "{{ ai_memory_server_user }}"
+    system: true
+    home: "{{ ai_memory_server_data }}"
+    create_home: false
+    shell: /usr/sbin/nologin
+  become: true
+
+- name: Create the data and backup folders, closed to other users
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ ai_memory_server_user }}"
+    group: "{{ ai_memory_server_user }}"
+    mode: "0750"
+  become: true
+  loop:
+    - "{{ ai_memory_server_data }}"
+    - "{{ ai_memory_server_backups }}"
+    - "{{ ai_memory_server_data }}/models"
+    - "{{ ai_memory_server_data }}/models/{{ ai_memory_server_model }}"
+
+- name: Create the configuration folder (root writes, the service only reads)
+  file:
+    path: "{{ ai_memory_server_env_dir }}"
+    state: directory
+    owner: root
+    group: "{{ ai_memory_server_user }}"
+    mode: "0750"
+  become: true
+
+- name: Create the optional environment file, keeping an existing one
+  copy:
+    content: ""
+    dest: "{{ ai_memory_server_env_dir }}/env"
+    force: false
+    owner: root
+    group: "{{ ai_memory_server_user }}"
+    mode: "0640"
+  become: true
+
+- name: Initialize the data and create the access token
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ ai_memory_server_user }}"
+      - --
+      - env
+      - "HOME={{ ai_memory_server_data }}"
+      - "{{ ai_memory_server_bin }}"
+      - --data-dir
+      - "{{ ai_memory_server_data }}"
+      - init
+    chdir: /
+    creates: "{{ ai_memory_server_data }}/auth-tokens/default"
+  become: true
+  no_log: true
+
+- name: Keep the bind address on loopback in config.toml
+  replace:
+    path: "{{ ai_memory_server_data }}/config.toml"
+    regexp: '^bind *=.*$'
+    replace: 'bind = "{{ ai_memory_server_bind }}"'
+  become: true
+  when: not ansible_check_mode
+  notify: Restart ai-memory
+
+- name: Download the local embeddings model
+  get_url:
+    url: "{{ ai_memory_server_model_url }}/{{ item }}"
+    dest: "{{ ai_memory_server_data }}/models/{{ ai_memory_server_model }}/{{ item }}"
+    force: false
+    owner: "{{ ai_memory_server_user }}"
+    group: "{{ ai_memory_server_user }}"
+    mode: "0640"
+  become: true
+  loop: "{{ ai_memory_server_model_files }}"
+  notify: Restart ai-memory
+
+- name: Install the systemd units (server and daily backup)
+  template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  loop:
+    - ai-memory.service
+    - ai-memory-backup.service
+    - ai-memory-backup.timer
+  notify: Restart ai-memory
+
+- name: Restore a backup
+  when: ai_memory_server_restore | length > 0
+  include_tasks: restore.yml
+
+- name: Start the server and the daily backup
+  systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  loop:
+    - ai-memory.service
+    - ai-memory-backup.timer
+  when: not ansible_check_mode
+
+- name: Restart now if something changed, so the checks below see the new state
+  meta: flush_handlers
+
+- name: Verify the server
+  when: not ansible_check_mode
+  block:
+    - name: Wait for the health check
+      uri:
+        url: "http://{{ ai_memory_server_bind }}/healthz"
+      register: ai_memory_server_health
+      until: ai_memory_server_health is succeeded
+      retries: 20
+      delay: 1
+
+    - name: Verify that a request without the token is refused
+      uri:
+        url: "http://{{ ai_memory_server_bind }}/mcp"
+        method: HEAD
+        status_code: 401
+
+    - name: List the listening sockets
+      command: ss -Hltn
+      register: ai_memory_server_sockets
+      changed_when: false
+
+    - name: Verify that the port is open on loopback only
+      assert:
+        that: >-
+          ai_memory_server_sockets.stdout_lines
+          | map('split') | map(attribute=3)
+          | select('search', ':' ~ ai_memory_server_port ~ '$')
+          | reject('match', '^(127\.0\.0\.1|\[::1\]):')
+          | list | length == 0
+        fail_msg: "Port {{ ai_memory_server_port }} is open outside loopback"
+
+- name: Look up the users that get the token
+  getent:
+    database: passwd
+  become: false
+
+- name: Create the token folder of each user
+  file:
+    path: "{{ ansible_facts.getent_passwd[item][4] }}/.local/share/ai-memory/auth-tokens"
+    state: directory
+    owner: "{{ item }}"
+    group: "{{ ansible_facts.getent_passwd[item][2] }}"
+    mode: "0700"
+  become: true
+  loop: "{{ ai_memory_server_token_users | unique | select('in', ansible_facts.getent_passwd) | list }}"
+
+- name: Give the token to each user
+  copy:
+    src: "{{ ai_memory_server_data }}/auth-tokens/default"
+    dest: "{{ ansible_facts.getent_passwd[item][4] }}/.local/share/ai-memory/auth-tokens/default"
+    remote_src: true
+    owner: "{{ item }}"
+    group: "{{ ansible_facts.getent_passwd[item][2] }}"
+    mode: "0600"
+  become: true
+  no_log: true
+  loop: "{{ ai_memory_server_token_users | unique | select('in', ansible_facts.getent_passwd) | list }}"
+  when: not ansible_check_mode

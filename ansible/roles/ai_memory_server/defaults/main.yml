@@ -1,0 +1,35 @@
+---
+# Pinned on purpose: to update, read the changelog and change version + hashes.
+# The hashes live here (not fetched from the release), so a tampered release fails.
+ai_memory_server_version: "3.2.2"
+ai_memory_server_sha256:
+  x86_64: "1e9a07973fe2e4095658b2da97d890fafce96d7169b290b6cb3b2a03c49df040"
+  aarch64: "cc61d93735c999f7ceee4637bceab46f1f8092f92d7a4fabbf02a477f6444158"
+ai_memory_server_url: "https://github.com/akitaonrails/ai-memory/releases/download/v{{ ai_memory_server_version }}/ai-memory-linux-{{ ansible_facts.architecture }}.tar.gz"
+
+ai_memory_server_user: ai-memory
+ai_memory_server_bin: /usr/local/bin/ai-memory
+ai_memory_server_data: /var/lib/ai-memory
+ai_memory_server_env_dir: /etc/ai-memory
+ai_memory_server_port: 49374
+ai_memory_server_bind: "127.0.0.1:{{ ai_memory_server_port }}"
+
+ai_memory_server_backups: /var/backups/ai-memory
+ai_memory_server_backup_time: "04:30:00"
+ai_memory_server_backup_days: 7
+# Path (on this machine) of a backup .tar.gz to restore; replaces the current data.
+ai_memory_server_restore: ""
+
+# Local users that get a copy of the token (clients reach the server through it).
+# Users that do not exist here are skipped.
+ai_memory_server_token_users:
+  - "{{ ansible_facts.user_id }}"
+
+# Embeddings model for offline semantic search. The service has no outbound
+# network, so it is downloaded here; ai-memory checks its hashes when loading.
+ai_memory_server_model: all-MiniLM-L6-v2
+ai_memory_server_model_url: "https://huggingface.co/sentence-transformers/{{ ai_memory_server_model }}/resolve/main"
+ai_memory_server_model_files:
+  - model.safetensors
+  - tokenizer.json
+  - config.json

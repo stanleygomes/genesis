@@ -1,0 +1,16 @@
+# Managed by genesis (role ai_memory_tunnel). The server stays on loopback only.
+[Unit]
+Description=SSH tunnel to the shared ai-memory
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+  -L 127.0.0.1:{{ ai_memory_tunnel_port }}:127.0.0.1:{{ ai_memory_tunnel_port }} {{ ai_memory_tunnel_host }}
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+---
+# SSH host (from ~/.ssh/config) of the machine with the ai_memory_server role.
+ai_memory_tunnel_host: ""
+ai_memory_tunnel_port: 49374
+ai_memory_tunnel_data: "{{ ansible_facts.env.HOME }}/.local/share/ai-memory"
+ai_memory_tunnel_bin: "{{ ansible_facts.env.HOME }}/.local/bin/ai-memory"
+ai_memory_tunnel_unit: ai-memory-tunnel.service
