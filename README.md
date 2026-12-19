@@ -120,7 +120,7 @@ Log out and back in when the run reports newly installed GNOME extensions. Snipp
 ⚙️ ansible/            # Ansible configuration and deployment files
   ├── configs/         # Specific tool configurations (VS Code, agy, etc.)
   ├── group_vars/      # Global configuration variables (all.yml)
-  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml, arkflix.yml)
+  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml, arkflix.yml, solomon.yml)
   ├── roles/           # Modular Ansible roles (zsh, docker, etc.)
   ├── ansible.cfg      # Ansible configuration settings
   └── inventory        # Ansible host definition (localhost)
@@ -139,8 +139,13 @@ Here is a list of all roles available in this repository:
 | `agents`          | Syncs this repo's `.agents` (Skills, rules) into `~/.agents` and `~/.claude`. |
 | `ai-jail`         | Installs `ai-jail` (`.deb` + `bubblewrap` + `/etc/apparmor.d/bwrap`) to run AI coding agents in a filesystem sandbox. |
 | `ai-memory`       | Installs `ai-memory` (akitaonrails/ai-memory) persistent cross-agent memory engine, systemd user service, and wires agent hooks/MCP. |
+| `ai_memory_server` | Shared ai-memory for every machine, on a VPS: pinned binary, own user, loopback only, hardened systemd unit, daily backup and optional restore. |
+| `ai_memory_tunnel` | Connects a workstation to the shared ai-memory through a permanent SSH tunnel and turns the local server off. |
+| `ai_user` | User `ia` for the AI agents on the VPS: no sudo, cannot read the secrets, GitHub tokens for one repository at a time. |
 | `antigravity-cli` | Installs the Antigravity CLI client tool (`agy`) and configures custom statusLine settings. |
 | `anydesk`         | Installs AnyDesk (remote desktop) from the official APT repo, with the signing key pinned by fingerprint.                                                     |
+| `app_deploy` | Deploy of an app that runs from its git checkout: updates the code, installs its services and timers, and goes back if they do not stay up. |
+| `app_user` | User that runs the services of an app: no password, no docker, no sudo beyond its own services. Optional Todoist CLI and Chromium libraries. |
 | `arkflix_cli`    | Runs the arkflix one-line installer with `--cli` (send media to an arkflix server); the install logic lives in the arkflix repo. |
 | `arkflix_server` | Runs the arkflix installer with `--server`: arkflix-server (Docker) and the CLI on this machine; extra options in `arkflix_server_args`. |
 | `artcraft`       | Installs ArtCraft (AI crafting engine for artists) from the latest GitHub release `.deb`. |
@@ -166,6 +171,9 @@ Here is a list of all roles available in this repository:
 | `go`              | Installs Go language runtime and `golangci-lint` to `~/.local/go`.                                                                                            |
 | `google-chrome`   | Installs Google Chrome web browser.                                                                                                                           |
 | `java`            | Installs SDKMAN and configures Java development dependencies.                                                                                                 |
+| `backrest` | Encrypted daily backups of a VPS to a Google Drive folder, with a dashboard to follow and restore (Backrest + restic + rclone). |
+| `beszel` | Beszel dashboard and agent on a VPS: CPU, memory, disk, containers and services over time. Pinned, loopback only. |
+| `github_app` | Uses GitHub as a GitHub App (`name[bot]`) in `gh` and `git`, with 1-hour tokens, through a single script in `~/.local/bin`. |
 | `mongodb-compass` | Installs MongoDB Compass GUI client.                                                                                                                          |
 | `mongosh`         | Installs MongoDB Shell (`mongosh`) and configures `mongo-connect` credential management script.                                                               |
 | `neovim`          | Installs latest Neovim editor via its official AppImage (including `libfuse2`), configuring it with `lazy.nvim` and plugins (Gruvbox, Telescope, Treesitter). |
@@ -186,6 +194,8 @@ Here is a list of all roles available in this repository:
 | `todoist-cli`     | Installs the official Todoist CLI (`td`, `@doist/todoist-cli`) globally via NPM (depends on `node`).                                                           |
 | `tuicr`           | Installs tuicr (Terminal UI for Code Reviews).                                                                                                               |
 | `vlc`             | Installs VLC media player (local media and network streams such as RTSP cameras).                                                                             |
+| `vps_audit` | Weekly report of a VPS: Lynis security audit, pending updates, reboot, disk, memory, failed services and containers. |
+| `vps_base` | Timezone, IPv4 first, swap and fail2ban for SSH on a VPS. |
 | `vscode`          | Installs VS Code, syncs user settings/keybindings, and installs extensions.                                                                                   |
 | `zellij`          | Installs Zellij terminal multiplexer binary and configures shell integration.                                                                                 |
 | `zig`             | Installs the Zig compiler to `~/.local/zig` (pinned to the version Ghostty/libghostty requires). |
@@ -212,6 +222,24 @@ This project organises roles into the following playbooks:
 ### 4. Arkflix Server (`arkflix.yml`)
 
 > Target: a VPS running arkflix-server (Docker) and the arkflix CLI, both installed by the arkflix one-liner. Needs passwordless sudo. Add HTTPS later with `arkflix server up --domain media.example.com`.
+
+### 5. Solomon (`solomon.yml`)
+
+> Target: the VPS and the workstations that share one AI memory. Needs passwordless sudo on the VPS.
+
+The first run says what the machine is; later, `genesis update solomon` finds out by itself.
+
+```bash
+SOLOMON_SERVER=1 genesis update solomon          # VPS: vps_base, vps_audit, beszel, ai_memory_server, cli-tools, app_user, github_app, app_deploy, ai_user, backrest
+SOLOMON_HOST=my-vps genesis update solomon       # workstation: ai_memory_tunnel (SSH host of the VPS)
+```
+
+- **Solomon server:** users, folders and services stay out of this public repository, in `/etc/genesis/solomon.yml` on the VPS (owner `root`, mode `0640`, in the backup). It sets the variables of the roles above; each `defaults/main.yml` explains its own. Without the file the playbook stops.
+- **Deploy:** `genesis update solomon` on the VPS. A version that does not stay up is undone.
+- **Restore a backup** (replaces the data), from `ansible/`: `ansible-playbook playbooks/solomon.yml --tags ai-memory -e ai_memory_server_restore=/path/backup.tar.gz`.
+- **Dashboard:** `ssh -N -L 8090:127.0.0.1:8090 my-vps`, then open `http://127.0.0.1:8090`. First login: `sudo cat /etc/beszel/hub.env` on the VPS.
+- **Backup:** authorize Google Drive once, from a workstation: `ssh -t -L 53682:127.0.0.1:53682 my-vps sudo -u backrest rclone --config /var/lib/backrest/rclone.conf config reconnect gdrive:`. Answer `n` to Shared Drive, then `sudo systemctl restart backrest`. Dashboard: `ssh -N -L 9898:127.0.0.1:9898 my-vps`, user `admin`, password in `/etc/backrest/admin-password`. **Keep a copy of `/etc/backrest/repo-password` outside the VPS:** without it there is no restore.
+- **Audit report:** weekly, through `vps_audit_notify_script`, only when something is pending. Right now: `sudo vps-audit`; Lynis details in `/var/log/lynis.log`.
 
 ### Security & Validation
 
