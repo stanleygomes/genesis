@@ -14,7 +14,8 @@
   vars:
     # Node.js is only for the Todoist CLI: it does not change the shell
     node_install_zsh: false
-    todoist_cli_skill_agents: [claude-code]
+    # universal is ~/.agents/skills, which Codex reads; gemini is the Antigravity CLI
+    todoist_cli_skill_agents: "{{ ['claude-code', 'universal'] + (['gemini'] if install_antigravity_cli | default(true) | bool else []) }}"
 
   pre_tasks:
     - name: Gather facts as normal user to set ansible_env correctly
