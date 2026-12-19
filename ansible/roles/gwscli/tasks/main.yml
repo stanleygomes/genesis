@@ -1,0 +1,55 @@
+---
+# Google Workspace CLI, the official one: Gmail, Calendar and Tasks for any agent.
+# The login is done by hand, once per machine (POST_INSTALL.md).
+- name: Ensure ~/.local/bin directory exists
+  file:
+    path: "{{ gwscli_bin | dirname }}"
+    state: directory
+    mode: "0755"
+  become: false
+
+# Google publishes no checksum: the download is only from its own domain, by HTTPS
+- name: Install or update gwscli
+  get_url:
+    url: "{{ gwscli_url }}"
+    dest: "{{ gwscli_bin }}"
+    mode: "0755"
+    force: true
+  become: false
+
+- name: Check that gwscli runs
+  command: "{{ gwscli_bin }} version"
+  changed_when: false
+  become: false
+  when: not ansible_check_mode
+
+- name: Look for the skills folders
+  stat:
+    path: "{{ item }}"
+  loop: "{{ gwscli_skill_dirs }}"
+  register: gwscli_dirs
+  become: false
+
+- name: Install the gwscli skill for the agents
+  command: "{{ gwscli_bin }} skills install --dir {{ item.item | quote }} --overwrite"
+  loop: "{{ gwscli_dirs.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  changed_when: false
+  become: false
+  when:
+    - not ansible_check_mode
+    - item.stat.exists
+
+- name: Check the Google login
+  command: "{{ gwscli_bin }} auth status"
+  register: gwscli_auth
+  changed_when: false
+  failed_when: false
+  become: false
+  when: not ansible_check_mode
+
+- name: Say how to log in
+  debug:
+    msg: "gwscli has no Google login yet: see POST_INSTALL.md."
+  when: "'No logged in user' in gwscli_auth.stdout | default('') ~ gwscli_auth.stderr | default('')"

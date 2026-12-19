@@ -1,0 +1,7 @@
+---
+gwscli_bin: "{{ ansible_env.HOME }}/.local/bin/gwscli"
+gwscli_url: "https://dl.google.com/workspace-cli/{{ 'linux_arm64' if ansible_facts.architecture == 'aarch64' else 'linux' }}/gwscli"
+# Folders of skills that get the one of gwscli, only if they exist.
+gwscli_skill_dirs:
+  - "{{ ansible_env.HOME }}/.agents/skills"        # Codex, and Claude by symlink
+  - "{{ ansible_env.HOME }}/.gemini/config/skills"  # Antigravity CLI

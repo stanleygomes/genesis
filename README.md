@@ -170,6 +170,7 @@ Here is a list of all roles available in this repository:
 | `gnome_desktop`   | Consolidates GNOME desktop visual/UX setup: Isle Dynamic Island (`.deb` + `isled`; replaces a leftover Patmos fork copy in `~/.local` with the official release), Vicinae launcher in `~/.local` on the Super key (`vicinae.service`, `super-key@tommimon.github.com` and `vicinae@dagimg-dot` GNOME extensions), Inter font (`fonts-inter`), WhiteSur icon theme, macOS cursor theme (`ful1e5/apple_cursor` + `~/.icons/default/index.theme` fallback), native `org.gnome.desktop.interface` settings (`accent-color`, fonts, icons, cursor, `enable-hot-corners`), and optional `Just Perfection` preferences (`startup-status`, `animation` when installed). |
 | `go`              | Installs Go language runtime and `golangci-lint` to `~/.local/go`.                                                                                            |
 | `google-chrome`   | Installs Google Chrome web browser.                                                                                                                           |
+| `gwscli` | Official Google Workspace CLI (Gmail, Calendar, Tasks) with its skill, for any AI agent. Login by hand. |
 | `java`            | Installs SDKMAN and configures Java development dependencies.                                                                                                 |
 | `backrest` | Encrypted daily backups of a VPS to a Google Drive folder, with a dashboard to follow and restore (Backrest + restic + rclone). |
 | `beszel` | Beszel dashboard and agent on a VPS: CPU, memory, disk, containers and services over time. Pinned, loopback only. |
@@ -235,7 +236,7 @@ MEMORY_HOST=my-vps genesis update agents       # once, with it (SSH host of the 
 
 `my-vps` must enter as the user of the AI (role `ai_user`), which reads the memory and none of the secrets. For a new computer, add its public key only to that user: `~/.ssh/authorized_keys` on the server.
 
-Then log in once: `claude`, `td auth login`, `gh auth login`.
+Then log in once: [POST_INSTALL.md](POST_INSTALL.md), shown at the end of every run, has the steps for Claude, Todoist, GitHub, and Gmail and Calendar (`gwscli`).
 
 ### 6. Solomon server (`solomon.yml`)
 
