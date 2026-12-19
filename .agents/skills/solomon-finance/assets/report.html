@@ -1,0 +1,275 @@
+<!doctype html>
+{#- The monthly report, for email and PDF. Data: report.json, made by `finance.sh report` (cents; names already readable).
+    Email rules: CSS only inline, no <style>, no background, no <img>. Bars are borders, which every app and the PDF show. -#}
+{%- autoescape true -%}
+{%- set MONO = "'Courier New',Courier,'Liberation Mono',monospace" -%}
+{%- set DISPLAY = "'Arial Black','Helvetica Neue',Arial,'Liberation Sans',sans-serif" -%}
+{%- set LINE = "rgba(120,120,120,0.85)" -%}
+{%- set GOLD, GREEN, AMBER, RED, GRAY = "#a67c00", "#2e7d4f", "#b06a00", "#b3261e", "#7a7a7a" -%}
+{%- set MONTHS = "jan fev mar abr mai jun jul ago set out nov dez".split() -%}
+{%- set MONTH_NAMES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split() -%}
+{%- set TYPES = {"EQUITY": "Renda variável", "FIXED_INCOME": "Renda fixa", "MUTUAL_FUND": "Fundos", "ETF": "ETFs", "SECURITY": "Previdência"} -%}
+
+{#- ---------- text ---------- -#}
+{%- macro num(cents, places=2) -%}{{ ("{:,." ~ places ~ "f}").format((cents or 0)|abs / 100).replace(",", "X").replace(".", ",").replace("X", ".") }}{%- endmacro -%}
+{%- macro money(cents) -%}R$&nbsp;{{ num(cents) }}{%- endmacro -%}
+{%- macro signed(cents) -%}{{ "−&nbsp;"|safe if cents < 0 }}{{ money(cents) }}{%- endmacro -%}
+{%- macro mon(m) -%}{{ MONTHS[m[5:7]|int - 1] }}/{{ m[2:4] }}{%- endmacro -%}
+{%- macro name_of(m) -%}{{ MONTH_NAMES[m[5:7]|int - 1] }}{%- endmacro -%}
+{%- macro day(d) -%}{{ d[8:10] ~ "/" ~ d[5:7] if d else "—" }}{%- endmacro -%}
+{%- macro pct(part, whole) -%}{{ "%.0f"|format(100 * part / whole) if whole else "—" }}%{%- endmacro -%}
+{%- macro fit(text, size) -%}{{ text if text|length <= size else text[:size].rstrip(" -") ~ "…" }}{%- endmacro -%}
+{%- macro change(now, before) -%}
+  {%- if not before %}{{ "novo" if now else "=" }}{% elif not now %}zerou
+  {%- else %}{% set d = 100 * (now - before) / before %}{{ "=" if d|abs < 0.5 else ("▲ " if d > 0 else "▼ ") ~ "%.0f"|format(d|abs) ~ "%" }}{% endif -%}
+{%- endmacro -%}
+{%- macro versus(now, before) -%}{% set d = now - before %}{{ "+" if d > 0 }}{{ signed(d) }} ({{ ("%+.1f"|format(100 * d / before)).replace(".", ",") if before else "—" }}%){%- endmacro -%}
+
+{#- ---------- pieces ---------- -#}
+{%- macro card(color=LINE) -%}<div style="border:3px solid {{ color }};border-right-width:7px;border-bottom-width:7px;border-radius:10px;padding:14px 16px;margin:0 0 22px 0;">{{ caller() }}</div>{%- endmacro -%}
+{%- macro section(n, title) -%}<div style="font-family:{{ DISPLAY }};font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:30px 0 10px 0;border-bottom:3px solid {{ LINE }};padding-bottom:6px;break-after:avoid;"><span style="font-family:{{ MONO }};color:{{ GOLD }};font-size:14px;">{{ "%02d"|format(n) }} </span>{{ title }}</div>{%- endmacro -%}
+{%- macro label(text, color="", margin="16px 0 6px") -%}<div style="font-family:{{ MONO }};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;margin:{{ margin }};break-after:avoid;{{ "color:" ~ color ~ ";" if color }}">{{ text }}</div>{%- endmacro -%}
+{%- macro note(size=12) -%}<div style="font-size:{{ size }}px;margin:8px 0 6px;line-height:1.45;{{ "opacity:.8;" if size < 13 }}">{{ caller() }}</div>{%- endmacro -%}
+{%- macro sub(text) -%}<div style="font-size:12px;opacity:.65;line-height:1.35;">{{ text }}</div>{%- endmacro -%}
+{%- macro soft(text) -%}<span style="opacity:.6;">{{ text }}</span>{%- endmacro -%}
+{%- macro pill(status) -%}{% set c = {"pago": GREEN, "pendente": AMBER, "atrasado": RED}[status] %}<span style="font-family:{{ MONO }};font-size:12px;font-weight:bold;letter-spacing:1px;color:{{ c }};border:2px solid {{ c }};border-radius:999px;padding:1px 7px;white-space:nowrap;">{{ status|upper }}</span>{%- endmacro -%}
+{#- One letter per column in `align`: l or r -#}
+{%- macro table(head, rows, align) -%}
+<table style="width:100%;border-collapse:collapse;"><tr>
+{%- for h in head %}<td style="font-family:{{ MONO }};font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;opacity:.75;padding:6px;border-bottom:3px solid {{ LINE }};text-align:{{ "right" if align[loop.index0] == "r" else "left" }};">{{ h }}</td>{% endfor %}</tr>
+{%- for row in rows %}<tr>{% for v in row %}<td style="font-family:{{ MONO }};font-size:13px;padding:6px;border-bottom:1px solid {{ LINE }};{{ "text-align:right;white-space:nowrap;" if align[loop.index0] == "r" else "text-align:left;" }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
+{%- endmacro -%}
+{%- macro pairs(rows, size=14, rule=false) -%}
+<table style="width:100%;border-collapse:collapse;font-family:{{ MONO }};font-size:{{ size }}px;">
+{%- for left, right in rows %}{% set line = "border-bottom:3px solid " ~ LINE ~ ";" if rule and loop.last else "" %}<tr><td style="padding:3px 0;vertical-align:top;{{ line }}">{{ left }}</td><td style="text-align:right;white-space:nowrap;vertical-align:top;padding:3px 0;{{ line }}">{{ right }}</td></tr>{% endfor %}</table>
+{%- endmacro -%}
+{%- macro bar(parts, height) -%}
+<table style="width:100%;border-collapse:collapse;"><tr>
+{%- for share, color in parts if share > 0.4 %}<td style="width:{{ "%.1f"|format(share) }}%;padding:0;height:0;{{ "border-top:" ~ height ~ "px solid " ~ color ~ ";" if color }}"></td>{% endfor %}</tr></table>
+{%- endmacro -%}
+{%- macro meter(part, whole, width=180) -%}{% set s = [0, [100, 100 * part / whole if whole else 0]|min]|max %}<div style="width:{{ width }}px;border:2px solid {{ LINE }};border-radius:3px;">{{ bar([(s, GOLD), (100 - s, "")], 12) }}</div>{%- endmacro -%}
+{%- macro big(title, cents, color, size=36, sign="") -%}{{ label(title, color, "0 0 6px") }}<div style="font-family:{{ DISPLAY }};font-size:{{ size }}px;font-weight:900;line-height:1.1;{{ "color:" ~ color ~ ";" if color }}">{{ sign }}{{ money(cents) }}</div>{%- endmacro -%}
+{%- macro under(text, color="") -%}<div style="font-family:{{ MONO }};font-size:13px;font-weight:bold;margin:4px 0 14px;{{ "color:" ~ color ~ ";" if color else "opacity:.75;" }}">{{ text }}</div>{%- endmacro -%}
+
+{%- set r = result -%}
+{%- set tone = GREEN if r.result >= 0 else RED -%}
+{%- set open = fixed_bills|selectattr("status", "ne", "pago")|list -%}
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Relatório de {{ name_of(month) }}</title></head>
+<body style="margin:0;padding:0;">
+<div style="max-width:580px;margin:0 auto;padding:0 18px;font-family:Verdana,Geneva,'DejaVu Sans',sans-serif;font-size:16px;line-height:1.6;">
+
+<div style="border:1px solid rgba(120,120,120,0.32);border-top:3px solid {{ GOLD }};border-radius:14px;padding:18px 20px 16px;margin:18px 0 8px;">
+  <div style="font-family:{{ MONO }};font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:{{ GOLD }};">Finanças</div>
+  <div style="font-family:Georgia,'Times New Roman','Liberation Serif',serif;font-size:30px;line-height:1.2;font-weight:600;">Relatório de {{ name_of(month) }}</div>
+  <div style="border-top:1px solid rgba(120,120,120,0.32);margin-top:14px;padding-top:10px;font-family:{{ MONO }};font-size:12px;">Mês {{ mon(month) }}
+    {%- if card_data and card_data.period %} ◇ fatura Nubank ◇ {{ day(card_data.period[0]) }} a {{ day(card_data.period[1]) }}{% endif %}</div>
+</div>
+
+{#- ---------- 01 ---------- #}
+{{ section(1, "Diagnóstico do mês") }}
+{%- call card(tone) %}
+  <div style="text-align:center;">{{ big("Resultado de " ~ name_of(month), r.result, tone, 44, "+ " if r.result >= 0 else "− ") }}
+  {{ under(("SOBROU" if r.result >= 0 else "FALTOU") ~ " · " ~ (("%.1f"|format(100 * r.result|abs / r.income)).replace(".", ",") if r.income else "—") ~ "% " ~ ("da receita" if r.result >= 0 else "acima da receita")) }}</div>
+  {{- label("Entradas", GREEN, "4px 0") }}
+  {%- set rows = [] %}
+  {%- for i in incomes %}{% set _ = rows.append(("+ " ~ i.name ~ (" (esperado)" if i.expected else ""), money(i.amount))) %}{% endfor %}
+  {{- pairs(rows or [("+ Receita cadastrada", "—")]) }}
+  {{- label("Saídas", RED, "10px 0 4px") }}
+  {%- set rows = [("− Fatura do cartão", money(r.card)), ("− Conta corrente (pago)", money(r.account))] %}
+  {%- if r.to_pay %}{% set _ = rows.append(("− Em aberto (" ~ open|length ~ (" conta)" if open|length == 1 else " contas)"), "~" ~ money(r.to_pay))) %}{% endif %}
+  {{- pairs(rows, 14, true) }}
+  <div style="font-weight:bold;color:{{ tone }};">{{ pairs([("Resultado do mês", signed(r.result))]) }}</div>
+  {%- if payslip %}{% set s = payslip %}
+  <div style="border-top:1px dashed {{ LINE }};margin-top:10px;padding-top:8px;">
+    <div style="font-family:{{ MONO }};font-size:12px;opacity:.75;">Holerite{{ " (" ~ mon(s.competence) ~ ")" if s.competence != month }}:</div>
+    {%- set taxes = (["IRRF " ~ num(s.irrf)] if s.irrf else []) + (["INSS " ~ num(s.inss)] if s.inss else []) %}
+    {%- set rows = [("Salário bruto", money(s.gross))] %}
+    {%- if taxes %}{% set _ = rows.append(("− Imposto (" ~ taxes|join(" + ") ~ ")", money(s.irrf + s.inss))) %}{% endif %}
+    {%- if s.health_fee %}{% set _ = rows.append(("− Convênio · mensalidade", money(s.health_fee))) %}{% endif %}
+    {%- if s.health_copay %}{% set _ = rows.append(("− Convênio · coparticipação", money(s.health_copay))) %}{% endif %}
+    {%- set _ = rows.append(("= Salário líquido" ~ ("*" if s.daycare else ""), money(s.net))) %}
+    {%- if s.bank %}{% set _ = rows.append(("Recebido no banco" ~ (" (esperado)" if s.bank.expected else ""), money(s.bank.amount))) %}{% endif %}
+    {%- if s.thirteenth %}{% set _ = rows.append(("13º salário (1×/ano)", money(s.thirteenth))) %}{% endif %}
+    {%- if s.fgts %}{% set _ = rows.append(("FGTS (depósito)", money(s.fgts))) %}{% endif %}
+    {{- pairs(rows, 13) }}
+    {%- if s.daycare %}{% call note(12) %}* Inclui auxílio creche de {{ money(s.daycare) }} (pago junto no salário).{% endcall %}{% endif %}
+  </div>{% endif %}
+  {%- if extra_incomes %}{% call note(12) %}Extras (não contam): {{ num(extra_incomes|sum("amount"), 0) }} ·
+    {% for x in extra_incomes[:3] %}{{ fit(x.name, 22) }} {{ num(x.amount, 0) }}{{ ", " if not loop.last }}{% endfor %}{{ " +" ~ (extra_incomes|length - 3) if extra_incomes|length > 3 }}{% endcall %}{% endif %}
+  {%- set paid = r.account + r.to_pay %}{% set base = [r.out, r.income, 1]|max %}{% set over = [0, r.out - r.income]|max %}
+  {{- label("Pra onde foi a receita", "", "12px 0 4px") }}
+  {{- bar([(100 * r.card / base, GOLD), (100 * [paid - over, 0]|max / base, GRAY), (100 * over / base, RED), (100 * [r.income - r.out, 0]|max / base, "rgba(120,120,120,0.2)")], 16) }}
+  <div style="font-family:{{ MONO }};font-size:12px;margin-top:4px;"><span style="color:{{ GOLD }};">■</span> cartão {{ pct(r.card, r.income) }} &nbsp; <span style="color:{{ GRAY }};">■</span> conta {{ pct(paid, r.income) }}
+    {%- if over %} &nbsp; <b style="color:{{ RED }};">■ passou {{ pct(over, r.income) }}</b>{% endif %}</div>
+  {%- if reading.why %}<div style="border-top:1px dashed {{ LINE }};margin-top:12px;padding-top:8px;font-size:13px;"><b>Por quê:</b> {{ reading.why }}</div>{% endif %}
+{%- endcall %}
+
+{#- ---------- 02 ---------- #}
+{{ section(2, "Conta corrente") }}
+{%- call card() %}
+  {%- set rows = [] %}
+  {%- for b in fixed_bills %}
+    {%- set _ = rows.append([b.name ~ (" " ~ b.parcel if b.parcel) ~ (" (cartão)" if b.on_card else ""), day(b.paid_on or b.due), num(b.paid) if b.paid else ("~" ~ num(b.expected) if b.expected else "—"), pill(b.status)]) %}
+    {%- for e in b.extras %}{% set _ = rows.append(["↳ extra " ~ b.name, day(e.date), num(e.amount), pill("pago")]) %}{% endfor %}
+  {%- endfor %}
+  {%- set _ = rows.append(["Total fixas", "", num(r.fixed_paid + r.to_pay), ""]) %}
+  {{- table(["Conta fixa", "Data", "Valor", "Situação"], rows, "llrr") }}
+  {%- if r.to_pay %}{% call note() %}~ = esperado (fixo ou o último pago); {{ num(r.to_pay) }} ainda não saiu. Data = pagamento ou vencimento.{% endcall %}{% endif %}
+  <div style="height:14px;"></div>
+  {%- if other_payments %}
+  {%- set rows = [] %}
+  {%- for g in other_payments %}
+    {%- set who = [] %}{% for p in g.payees[:4] %}{% set _ = who.append(p.name ~ " " ~ num(p.total, 0)) %}{% endfor %}
+    {%- set _ = rows.append([g.name ~ sub(who|join(" · ") ~ (" +" ~ (g.payees|length - 4) if g.payees|length > 4 else "")), g.count, num(g.total)]) %}
+  {%- endfor %}
+  {%- set _ = rows.append(["Total outros", other_payments|sum("count"), num(r.others)]) %}
+  {{- table(["Outros Pix e débitos", "Qtd", "Valor"], rows, "lrr") }}
+  {%- else %}{% call note(13) %}Nenhum outro Pix, débito ou boleto na conta neste mês.{% endcall %}{% endif %}
+{%- endcall %}
+
+{#- ---------- 03 ---------- #}
+{{ section(3, "Próximos meses") }}
+{%- set o = outlook %}
+{%- call card() %}
+  {%- call note(13) %}
+    {%- if o.relief %}<b style="color:{{ GREEN }};">A folga aparece em {{ name_of(o.relief.month) }}</b>: a sobra vai de {{ signed(o.relief.before) }} pra {{ signed(o.relief.left) }}
+      {%- set f = o.relief.freed_by %}{% if f %} quando {{ f[:2]|join(" e ") }}{{ " (+" ~ (f|length - 2) ~ ")" if f|length > 2 }} {{ "termina" if f|length == 1 else "terminam" }}{% endif %}
+      {%- if o.relief.before_overdue %} (o mês antes carrega {{ money(o.relief.before_overdue) }} em aberto){% endif %}.
+    {%- else %}{% set low = o.months|sort(attribute="left")|first %}<b>Sem folga nova nos próximos meses</b>: no pior mês ({{ mon(low.month) }}) a sobra é {{ signed(low.left) }}.{% endif %}
+  {%- endcall %}
+  {%- set rows = [] %}{% set ns = namespace(star=false, cross=false, double=[]) %}
+  {%- for m in o.months %}
+    {%- if m.estimated %}{% set ns.star = true %}{% endif %}{% if m.eventual %}{% set ns.double = ns.double + [m.eventual|join(", ") ~ " em " ~ mon(m.month)] %}{% endif %}
+    {%- set mark %}<b>{{ mon(m.month) }}</b>{% if m.ending %} <span style="color:{{ GOLD }};">◆</span>{% endif %}{% endset %}
+    {%- set left %}<b style="color:{{ {"neg": RED, "tight": AMBER, "ok": GREEN}[m.level] }};">{{ "−" if m.left < 0 else "+" }} {{ num(m.left, 0) }}</b>{% endset %}
+    {%- set _ = rows.append([mark, num(m.income, 0), num(m.fixed, 0) ~ ("*" if m.estimated else "") ~ ("†" if m.overdue else ""), num(m.recurring, 0) ~ ("‡" if m.eventual else ""), num(m.parcels, 0), left]) %}
+  {%- endfor %}
+  {%- for s in o.sums %}
+    {%- set left %}<b style="color:{{ RED if s.left < 0 else GREEN }};">{{ "−" if s.left < 0 else "+" }} {{ num(s.left, 0) }}</b>{% endset %}
+    {%- set _ = rows.append([s.months ~ " meses", num(s.income, 0), num(s.fixed, 0), num(s.recurring, 0), num(s.parcels, 0), left]) %}
+  {%- endfor %}
+  {{- table(["Mês", "Receita", "Fixas", "Recorr.", "Parcelas", "Sobra"], rows, "lrrrrr") }}
+  {%- call note() %}Só o já assumido: receita − (fixas + recorrentes + parcelas contratadas) = sobra. Receita:
+    {% for i in o.income %}{{ i.name }} {{ money(i.amount) }}{{ " (o último recebido)" if i.last_received }}{{ ", " if not loop.last }}{% else %}nenhuma{% endfor %}.
+    {%- if ns.star and o.estimated %}<br>* estimado (média de 3 meses): {% for e in o.estimated %}{{ e.name }} ~{{ money(e.amount) }}{{ ", " if not loop.last }}{% endfor %}.{% endif %}
+    {%- if o.months[0].overdue %}<br>† inclui {{ money(o.months[0].overdue) }} em aberto de {{ mon(month) }}.{% endif %}
+    {%- if ns.double %}<br>‡ inclui eventual marcado: {{ ns.double|join(", ") }}.{% endif %}
+    {%- if incomes_without_value %}<br>Sem valor conhecido: {{ incomes_without_value|join(", ") }}.{% endif %}{% endcall %}
+  {%- set ending = o.installments|selectattr("inside")|list %}
+  {%- if ending %}{{ label("Parcelas que acabam") }}
+    {%- set rows = [] %}
+    {%- for last, items in ending|groupby("last") %}
+      {%- set what %}<span style="color:{{ GOLD }};">◆</span> <b>{{ mon(last) }}</b> · última de {{ items|length }} parcela{{ "s" if items|length > 1 }}{{ sub(items[:3]|map(attribute="name")|join(", ") ~ (" +" ~ (items|length - 3) if items|length > 3 else "")) }}{% endset %}
+      {%- set _ = rows.append((what, "− " ~ money(items|sum("amount")) ~ "/mês")) %}
+    {%- endfor %}{{ pairs(rows, 12) }}{% endif %}
+  {%- set later = o.installments|rejectattr("inside")|list %}
+  {%- if later %}{% call note() %}Depois disso ainda {{ "segue 1 parcelamento" if later|length == 1 else "seguem " ~ later|length ~ " parcelamentos" }} ({{ money(later|sum("amount")) }}/mês).{% endcall %}{% endif %}
+  {%- if o.recurring %}{{ label("Recorrentes do cartão", "", "18px 0 6px") }}
+    {%- set rows = [] %}{% for x in o.recurring %}{% set _ = rows.append([x.name, x.due_day or "—", num(x.value) if x.value else "—", day(x.seen)]) %}{% endfor %}
+    {{- table(["Item", "Dia", "Valor", "Última"], rows, "lrrr") }}{% endif %}
+  {%- if o.eventual %}{% call note() %}Eventuais (fora da soma, a não ser no mês marcado):
+    {% for e in o.eventual %}{{ e.name }} {{ money(e.value) if e.value is not none else money(e.min) ~ " a " ~ money(e.max) }}
+    {%- if e.marked %} (marcado: {% for m in e.marked %}{{ mon(m) }}{{ ", " if not loop.last }}{% endfor %}){% endif %}{{ "; " if not loop.last }}{% endfor %}.{% endcall %}{% endif %}
+{%- endcall %}
+
+{#- ---------- 04 ---------- #}
+{%- set c = card_data %}{% set n = namespace(section=4) %}
+{%- if c %}
+{{ section(4, "Fatura em detalhe") }}{% set n.section = 5 %}{% set b = c.before %}{% set now = mon(month) %}
+{%- call card() %}
+  {%- if b %}
+    {%- set rows = [["Total", num(b.total), num(c.total), change(c.total, b.total)]] %}
+    {%- if c.known_bills > 2 %}{% set _ = rows.append(["vs média de " ~ (c.known_bills - 1) ~ " faturas (" ~ num(c.avg_prev) ~ ")", "", "", change(c.total, c.avg_prev)]) %}{% endif %}
+    {%- set _ = rows.append(["Compras", b.count, c.count, "%+d"|format(c.count - b.count)]) %}
+    {%- set _ = rows.append(["Ticket médio", num(b.ticket), num(c.ticket), change(c.ticket, b.ticket)]) %}
+    {%- set _ = rows.append(["Parcelas", num(b.installments), num(c.installments), change(c.installments, b.installments)]) %}
+  {%- else %}{% set rows = [["Total", "", num(c.total), ""], ["Compras", "", c.count, ""], ["Parcelas", "", num(c.installments), ""]] %}{% endif %}
+  {%- if c.credits %}{% set _ = rows.append(["Estornos", "", "-" ~ num(c.credits), ""]) %}{% endif %}
+  {%- if c.fees %}{% set _ = rows.append(["Taxas e juros", "", num(c.fees), ""]) %}{% endif %}
+  {{- table(["Resumo da fatura", mon(b.bill) if b else "", now, "±" if b else ""], rows, "lrrr") }}
+  {%- call note() %}Parcelas {{ num(c.parcels) }} · recorrentes {{ num(c.recurring) }} · variável {{ num(c.variable) }}
+    {%- if not b %}<br>Primeira fatura importada: a comparação começa na próxima.{% endif %}{% endcall %}
+{%- endcall %}
+{%- call card() %}
+  {%- set rows = [] %}
+  {%- for x in c.categories[:8] %}{% set _ = rows.append([x.name, meter(x.total, c.total), num(x.total, 0) ~ " " ~ soft(pct(x.total, c.total))]) %}{% endfor %}
+  {%- set rest = c.categories[8:] %}{% if rest %}{% set _ = rows.append(["Outras (" ~ rest|length ~ ")", "", num(rest|sum("total"), 0) ~ " " ~ soft(pct(rest|sum("total"), c.total))]) %}{% endif %}
+  {{- table(["Categoria", "", "R$"], rows, "llr") }}
+{%- endcall %}
+{%- if b %}{% call card() %}
+  {%- set rows = [] %}
+  {%- for x in b.categories if [x.before, x.now]|max >= 30000 and rows|length < 5 %}{% set _ = rows.append([x.name, num(x.before, 0), num(x.now, 0), change(x.now, x.before)]) %}{% endfor %}
+  {%- if rows %}{{ table(["O que mudou", mon(b.bill), now, "±"], rows[:5], "lrrr") }}{% endif %}
+  {%- call note(13) %}✦ {% if c.total == b.total %}Exatamente o mesmo valor do mês anterior.{% else %}{{ money(c.total - b.total) }} a {{ "menos" if c.total < b.total else "mais" }} que no mês anterior.{% endif %}
+  {%- if b.new %}<br>◆ <b>Novos:</b> {% for x in b.new %}{{ x.name }} ({{ num(x.now) }}){{ ", " if not loop.last }}{% endfor %}{% endif %}{% endcall %}
+{%- endcall %}{% endif %}
+{%- if c.top %}{% call card() %}
+  {%- set rows = [] %}{% for x in c.top[:6] %}{% set _ = rows.append([x.name, x.count ~ "×", num(x.total)]) %}{% endfor %}
+  {{- table(["Onde mais gastou", "Vezes", "R$"], rows, "lrr") }}
+  {%- if c.heavy_day %}{% call note() %}Dia da semana que mais pesa: <b>{{ c.heavy_day.day }}</b> ({{ money(c.heavy_day.total) }}).{% endcall %}{% endif %}
+{%- endcall %}{% endif %}
+{%- set active = c.plans|selectattr("left", "gt", 0)|sort(attribute="value", reverse=true) %}
+{%- if active %}{% call card() %}
+  {%- set rows = [] %}{% for p in active[:5] %}{% set _ = rows.append([p.name, p.n ~ "/" ~ p.of, num(p.value), num(p.remaining)]) %}{% endfor %}
+  {%- set rest = active[5:] %}{% if rest %}{% set _ = rows.append(["+" ~ rest|length ~ " menores", "", num(rest|sum("value")), num(rest|sum("remaining"))]) %}{% endif %}
+  {%- set _ = rows.append(["Faltam pra quitar", "", "", num(active|sum("remaining"))]) %}
+  {{- table(["Parcela", "Nº", "R$", "Falta"], rows, "lrrr") }}
+{%- endcall %}{% endif %}
+{%- if c.habits %}{% call card() %}{{ label("Hábitos", GOLD, "0 0 8px") }}{% call note(13) %}
+  {%- for h in c.habits[:3] %}◆ <b>{{ h.name }}</b> {{ h.count }}× de {{ num(h.avg) }} = {{ num(h.total) }} no mês, ~{{ num(h.total * 12, 0) }} no ano
+  {%- if b %} (em {{ mon(b.bill) }}: {{ h.count_before or 0 }}×){% endif %}.{{ "<br>"|safe if not loop.last }}{% endfor %}{% endcall %}{% endcall %}{% endif %}
+{%- if reading.headline or reading.cut %}{% call card() %}{{ label("Leitura", "", "0 0 6px") }}{% call note(13) %}
+  {%- if reading.headline %}<b>{{ reading.headline }}</b><br>{% endif %}
+  {%- if reading.cut %}Corte que mais rende: {{ reading.cut.title }} (~{{ money(reading.cut.monthly_saving * 100) }}/mês).{% endif %}{% endcall %}{% endcall %}{% endif %}
+
+{#- ---------- 05 ---------- #}
+{%- if c.history|length > 1 %}
+{{ section(n.section, "Últimas faturas") }}{% set n.section = n.section + 1 %}
+{%- call card() %}
+  {%- set peak = c.history|map(attribute="total")|max %}{% set rows = [] %}
+  {%- for h in c.history %}{% set _ = rows.append([mon(h.bill) ~ (" ◆" if h.bill == month else ""), meter(h.total, peak, 260), num(h.total, 0)]) %}{% endfor %}
+  {{- table(["Mês", "", "R$"], rows, "llr") }}
+  {%- set low = c.history|sort(attribute="total")|first %}{% set high = c.history|sort(attribute="total")|last %}
+  {%- call note() %}Média anterior: {{ money(c.avg_prev) }} · Menor: {{ mon(low.bill) }} ({{ money(low.total) }}) · Maior: {{ mon(high.bill) }} ({{ money(high.total) }}){% endcall %}
+{%- endcall %}{% endif %}
+{%- endif %}
+
+{%- if investments %}{% set v = investments %}
+{{ section(n.section, "Investimentos") }}{% set n.section = n.section + 1 %}
+{%- call card() %}
+  <div style="text-align:center;">{{ big("Posição em " ~ mon(v.month), v.total, "") }}
+  {%- if v.prev_total %}{{ under(versus(v.total, v.prev_total) ~ " vs " ~ mon(v.prev_month), GREEN if v.total > v.prev_total else (RED if v.total < v.prev_total else GRAY)) }}
+  {%- else %}{{ under("Primeiro mês registrado: a evolução aparece no próximo.") }}{% endif %}</div>
+  {%- set rows = [] %}
+  {%- for i in v["items"] %}{% set _ = rows.append([(i.code or fit(i.name, 34)) ~ (sub(fit(i.name, 34)) if i.code and i.code|upper != i.name|upper else ""), TYPES.get(i.type, i.type), ("%.4f"|format(i.quantity)).rstrip("0").rstrip(".").replace(".", ",") if i.quantity else "—", num(i.balance)]) %}{% endfor %}
+  {{- table(["Ativo", "Tipo", "Qtd", "Saldo"], rows, "llrr") }}
+{%- endcall %}{% endif %}
+
+{%- if grocery %}{% set g = grocery %}
+{{ section(n.section, "Supermercado") }}
+{%- call card() %}
+  <div style="text-align:center;">{{ big("Mercado & feira · " ~ mon(month), g.total, "") }}{{ under(g.count ~ " compras · ticket médio " ~ money(g.ticket)) }}
+  {%- if g.prev_total %}{{ under(versus(g.total, g.prev_total) ~ " vs " ~ mon(g.prev_bill) ~ (" · média " ~ money(g.avg_prev) if g.avg_prev else ""), RED if g.total > g.prev_total else GREEN) }}{% endif %}</div>
+  {%- set rows = [] %}{% for s in g.stores[:8] %}{% set _ = rows.append([fit(s.name, 24), s.count ~ "×", meter(s.total, g.total, 120), num(s.total)]) %}{% endfor %}
+  {%- set rest = g.stores[8:] %}{% if rest %}{% set _ = rows.append(["Outros (" ~ rest|length ~ ")", rest|sum("count") ~ "×", "", num(rest|sum("total"))]) %}{% endif %}
+  {{- table(["Mercado", "Idas", "", "Valor"], rows, "lrlr") }}
+  {%- if g.receipts %}{% set q = g.receipts %}
+    {{- label(("No cupom fiscal" if q.count == 1 else "Nos " ~ q.count ~ " cupons fiscais") ~ " (" ~ money(q.total) ~ ")") }}
+    {%- set rows = [] %}{% for x in q.categories %}{% set _ = rows.append([x.name, meter(x.total, q.total, 140), num(x.total) ~ " " ~ soft(pct(x.total, q.total))]) %}{% endfor %}
+    {%- if q.unread %}{% set _ = rows.append(["Não lido no cupom", meter(q.unread, q.total, 140), num(q.unread) ~ " " ~ soft(pct(q.unread, q.total))]) %}{% endif %}
+    {{- table(["Categoria", "", "Valor"], rows, "llr") }}
+    {%- for title, list in [("Itens que mais pesaram", q.priciest), ("Comprados mais vezes", q.frequent)] if list %}{{ label(title) }}
+      {%- set rows = [] %}{% for x in list %}{% set _ = rows.append([fit(x.name, 32), x.times ~ "×", num(x.total)]) %}{% endfor %}{{ table(["Item", "Vezes", "Total"], rows, "lrr") }}{% endfor %}
+    {%- if q.moves %}{{ label("Preços que mudaram") }}
+      {%- set rows = [] %}{% for x in q.moves %}{% set arrow %}<b style="color:{{ RED if x.change_pct > 0 else GREEN }};">{{ "▲" if x.change_pct > 0 else "▼" }} {{ "%+d"|format(x.change_pct) }}%</b>{% endset %}
+      {%- set _ = rows.append([fit(x.name, 26), num(x["from"]), num(x.to), arrow]) %}{% endfor %}{{ table(["Item", "Antes", "Depois", "±"], rows, "lrrr") }}{% endif %}
+  {%- endif %}
+{%- endcall %}{% endif %}
+
+{% call note() %}Categorias por IA, guardadas por estabelecimento. Errou alguma? Diga: "Umbler é Trabalho".{% endcall %}
+</div>
+</body>
+</html>
+{%- endautoescape %}
