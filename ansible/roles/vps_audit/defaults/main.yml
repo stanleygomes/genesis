@@ -1,0 +1,6 @@
+---
+vps_audit_schedule: "Mon *-*-* 07:00:00"
+# Executable that gets the report on stdin when something is pending.
+vps_audit_notify: /etc/vps-audit/notify
+# Its content. Empty: the file is yours, this role does not touch it.
+vps_audit_notify_script: ""

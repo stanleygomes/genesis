@@ -1,0 +1,38 @@
+# Managed by genesis (role beszel). Dashboard, loopback only.
+[Unit]
+Description=Beszel dashboard
+After=network.target
+
+[Service]
+User=beszel
+Group=beszel
+EnvironmentFile={{ beszel_config_dir }}/hub.env
+Environment=GOMEMLIMIT=100MiB
+ExecStart=/usr/local/bin/beszel serve --http 127.0.0.1:{{ beszel_port }} --dir {{ beszel_data }}
+Restart=on-failure
+RestartSec=5
+ReadWritePaths={{ beszel_data }}
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# Local network only: nothing here talks to the outside.
+IPAddressAllow=localhost
+IPAddressDeny=any
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,46 @@
+{% set mounts = beszel_mounts.results | default([]) | selectattr('stat.exists') | map(attribute='item') | list %}
+# Managed by genesis (role beszel). Collects the metrics; only the hub's key gets in.
+[Unit]
+Description=Beszel agent
+After=network.target beszel-hub.service
+
+[Service]
+User=beszel-agent
+Group=beszel-agent
+{% if ansible_facts.getent_group.docker | default(false) %}
+# Reads the containers. This group is as strong as root: hence no other way in.
+SupplementaryGroups=docker
+{% endif %}
+Environment=LISTEN=127.0.0.1:{{ beszel_agent_port }}
+Environment=KEY_FILE={{ beszel_config_dir }}/agent.pub
+{% if mounts %}
+Environment=EXTRA_FILESYSTEMS={{ mounts | join(',') }}
+{% endif %}
+ExecStart=/usr/local/bin/beszel-agent
+Restart=on-failure
+RestartSec=5
+StateDirectory=beszel-agent
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# Local network only: nothing here talks to the outside.
+IPAddressAllow=localhost
+IPAddressDeny=any
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

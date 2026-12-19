@@ -1,0 +1,57 @@
+---
+# The audit runs as root, so nothing it executes may be writable by other users.
+- name: Install Lynis
+  apt:
+    name: lynis
+    state: present
+    install_recommends: false
+  become: true
+
+- name: Install the audit program
+  copy:
+    src: vps-audit
+    dest: /usr/local/sbin/vps-audit
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Create the folder of the optional notify program
+  file:
+    path: "{{ vps_audit_notify | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Install the notify program
+  copy:
+    content: "{{ vps_audit_notify_script }}"
+    dest: "{{ vps_audit_notify }}"
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+  when: vps_audit_notify_script | length > 0
+
+- name: Install the weekly audit units
+  template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  loop:
+    - vps-audit.service
+    - vps-audit.timer
+
+- name: Turn on the weekly audit
+  systemd_service:
+    name: vps-audit.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  when: not ansible_check_mode

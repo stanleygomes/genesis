@@ -1,0 +1,101 @@
+---
+- name: Read the current timezone
+  command: timedatectl show -p Timezone --value
+  register: vps_base_current_timezone
+  changed_when: false
+  check_mode: false
+
+- name: Set the timezone (databases and cron use the one of the system)
+  command: timedatectl set-timezone {{ vps_base_timezone | quote }}
+  become: true
+  when: vps_base_current_timezone.stdout != vps_base_timezone
+
+- name: Prefer IPv4 for outgoing connections
+  lineinfile:
+    path: /etc/gai.conf
+    line: "precedence ::ffff:0:0/96  100"
+    create: true
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  when: vps_base_prefer_ipv4 | bool
+
+- name: Look for swap
+  command: swapon --noheadings --show=NAME
+  register: vps_base_swap
+  changed_when: false
+  check_mode: false
+
+- name: Create a swap file on machines without swap
+  when: vps_base_swap_size_mb | int > 0 and vps_base_swap.stdout | trim | length == 0
+  become: true
+  block:
+    - name: Allocate and format the swap file
+      shell: |
+        set -e
+        fallocate -l {{ vps_base_swap_size_mb | int }}M {{ vps_base_swap_file | quote }}
+        chmod 600 {{ vps_base_swap_file | quote }}
+        mkswap {{ vps_base_swap_file | quote }}
+      args:
+        creates: "{{ vps_base_swap_file }}"
+
+    - name: Turn on the swap file
+      command: swapon {{ vps_base_swap_file | quote }}
+
+    - name: Turn on the swap file at boot
+      lineinfile:
+        path: /etc/fstab
+        regexp: '^{{ vps_base_swap_file | regex_escape }}\s'
+        line: "{{ vps_base_swap_file }} none swap sw 0 0"
+
+    - name: Use swap only under memory pressure
+      copy:
+        content: "vm.swappiness={{ vps_base_swappiness }}\n"
+        dest: /etc/sysctl.d/99-vps-swap.conf
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Apply the swappiness now
+      command: sysctl -q -p /etc/sysctl.d/99-vps-swap.conf
+
+- name: Install fail2ban and ufw
+  apt:
+    name:
+      - fail2ban
+      - ufw
+    state: present
+    install_recommends: false
+  become: true
+
+- name: Ban repeated SSH login failures
+  template:
+    src: sshd.local.j2
+    dest: /etc/fail2ban/jail.d/vps-sshd.local
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Restart fail2ban
+
+- name: Start fail2ban
+  systemd_service:
+    name: fail2ban
+    enabled: true
+    state: started
+  become: true
+  when: not ansible_check_mode
+
+- name: Restart fail2ban now if the jail changed
+  meta: flush_handlers
+
+- name: Verify that the SSH jail is on
+  command: fail2ban-client status sshd
+  become: true
+  register: vps_base_jail
+  until: vps_base_jail.rc == 0
+  retries: 10
+  delay: 1
+  changed_when: false
+  when: not ansible_check_mode

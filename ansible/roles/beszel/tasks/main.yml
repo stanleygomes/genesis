@@ -1,0 +1,219 @@
+---
+# Dashboard (hub) and collector (agent) on the same machine, each with its own user.
+
+- name: Refuse architectures without a pinned hash
+  assert:
+    that: beszel_arch | length > 0
+    fail_msg: "No Beszel hash for {{ ansible_facts.architecture }}"
+
+- name: Check the installed versions
+  command: "/usr/local/bin/{{ item }} --version"
+  loop: "{{ beszel_sha256.keys() | list }}"
+  register: beszel_current
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Find which programs to install
+  set_fact:
+    beszel_outdated: "{{ beszel_current.results | rejectattr('stdout', 'defined') | map(attribute='item') | list
+      + beszel_current.results | selectattr('stdout', 'defined')
+        | rejectattr('stdout', 'search', ' ' ~ (beszel_version | regex_escape) ~ '$') | map(attribute='item') | list }}"
+
+- name: Create a root-only folder for the downloads
+  file:
+    path: /var/cache/beszel-install
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  become: true
+  when: beszel_outdated | length > 0
+
+- name: Download Beszel and check its sha256
+  get_url:
+    url: "{{ beszel_url }}/{{ item }}_linux_{{ beszel_arch }}.tar.gz"
+    dest: "/var/cache/beszel-install/{{ item }}.tar.gz"
+    checksum: "sha256:{{ beszel_sha256[item][beszel_arch] }}"
+    mode: "0600"
+  become: true
+  loop: "{{ beszel_outdated }}"
+
+- name: Install the programs as root, so the services cannot replace them
+  unarchive:
+    src: "/var/cache/beszel-install/{{ item }}.tar.gz"
+    dest: /usr/local/bin
+    remote_src: true
+    include:
+      - "{{ item }}"
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+  loop: "{{ beszel_outdated }}"
+  when: not ansible_check_mode
+  notify: Restart Beszel
+
+- name: Remove the downloads
+  file:
+    path: /var/cache/beszel-install
+    state: absent
+  become: true
+  changed_when: false
+
+- name: Create the service users without a shell
+  user:
+    name: "{{ item }}"
+    system: true
+    home: "{{ beszel_data }}"
+    create_home: false
+    shell: /usr/sbin/nologin
+  become: true
+  loop:
+    - beszel
+    - beszel-agent
+
+- name: Create the data folder, closed to other users
+  file:
+    path: "{{ beszel_data }}"
+    state: directory
+    owner: beszel
+    group: beszel
+    mode: "0750"
+  become: true
+
+- name: Create the configuration folder
+  file:
+    path: "{{ beszel_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Create the first login with a random password
+  shell: |
+    set -e
+    umask 077
+    printf 'USER_EMAIL=%s\nUSER_PASSWORD=%s\n' "$EMAIL" "$(openssl rand -hex 16)" > hub.env
+  args:
+    chdir: "{{ beszel_config_dir }}"
+    creates: "{{ beszel_config_dir }}/hub.env"
+  environment:
+    EMAIL: "{{ beszel_email }}"
+  become: true
+
+- name: Tell the hub which machine to follow
+  template:
+    src: config.yml.j2
+    dest: "{{ beszel_data }}/config.yml"
+    owner: root
+    group: beszel
+    mode: "0640"
+  become: true
+  notify: Restart Beszel
+
+- name: Look for the extra mount points
+  stat:
+    path: "{{ item }}"
+  loop: "{{ beszel_extra_filesystems }}"
+  register: beszel_mounts
+
+- name: Look for Docker
+  getent:
+    database: group
+    key: docker
+    fail_key: false
+  become: false
+
+- name: Install the systemd units
+  template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  loop:
+    - beszel-hub.service
+    - beszel-agent.service
+  notify: Restart Beszel
+
+- name: Start the hub
+  systemd_service:
+    name: beszel-hub.service
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  when: not ansible_check_mode
+
+# The hub creates its key on the first start; the agent only answers to that key.
+- name: Give the hub's public key to the agent
+  shell: |
+    set -e
+    for _ in $(seq 30); do [ -s {{ (beszel_data ~ '/id_ed25519') | quote }} ] && break; sleep 1; done
+    key="$(ssh-keygen -y -f {{ (beszel_data ~ '/id_ed25519') | quote }})"
+    if [ "$(cat agent.pub 2>/dev/null)" != "$key" ]; then
+      echo "$key" > agent.pub
+      chmod 644 agent.pub
+      echo updated
+    fi
+  args:
+    chdir: "{{ beszel_config_dir }}"
+  register: beszel_key
+  changed_when: "'updated' in beszel_key.stdout"
+  become: true
+  when: not ansible_check_mode
+  notify: Restart Beszel
+
+- name: Start the agent
+  systemd_service:
+    name: beszel-agent.service
+    enabled: true
+    state: started
+  become: true
+  when: not ansible_check_mode
+
+- name: Restart now if something changed, so the checks below see the new state
+  meta: flush_handlers
+
+- name: Verify the dashboard
+  when: not ansible_check_mode
+  block:
+    - name: Wait for the health check
+      uri:
+        url: "http://127.0.0.1:{{ beszel_port }}/api/health"
+      register: beszel_health
+      until: beszel_health is succeeded
+      retries: 20
+      delay: 1
+
+    - name: Wait until the hub receives data from the agent
+      command: >-
+        python3 -I -c 'import sqlite3, sys;
+        row = sqlite3.connect("file:" + sys.argv[1] + "/data.db?mode=ro", uri=True)
+        .execute("select status from systems where name = ?", sys.argv[2:]).fetchone();
+        print(row[0] if row else "missing")'
+        {{ beszel_data | quote }} {{ beszel_system_name | quote }}
+      become: true
+      register: beszel_status
+      until: beszel_status.stdout == 'up'
+      retries: 30
+      delay: 2
+      changed_when: false
+
+    - name: List the listening sockets
+      command: ss -Hltn
+      register: beszel_sockets
+      changed_when: false
+
+    - name: Verify that the ports are open on loopback only
+      assert:
+        that: >-
+          beszel_sockets.stdout_lines
+          | map('split') | map(attribute=3)
+          | select('search', ':(' ~ beszel_port ~ '|' ~ beszel_agent_port ~ ')$')
+          | reject('match', '^(127\.0\.0\.1|\[::1\]):')
+          | list | length == 0
+        fail_msg: Beszel is open outside loopback

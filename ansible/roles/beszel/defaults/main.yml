@@ -1,0 +1,24 @@
+---
+# Pinned on purpose: to update, read the changelog and change version + hashes.
+beszel_version: "0.21.2"
+beszel_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts.architecture] | default('') }}"
+beszel_sha256:
+  beszel:
+    amd64: "7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045"
+    arm64: "884f8b16b80032f2782ceead2cae8aaab020232d7277e724cd17bca2b8ef8327"
+  beszel-agent:
+    amd64: "0359a4c3b9d800ba865b2be4081c7f0df8ba29a8c5c0ac76e72f490f28496909"
+    arm64: "4f5dcea27c3f9e2ba30218e7d7039f4df548ded1c470df9eefe00975722aad13"
+beszel_url: "https://github.com/henrygd/beszel/releases/download/v{{ beszel_version }}"
+
+# Both listen on loopback only: open the dashboard through an SSH tunnel.
+beszel_port: 8090
+beszel_agent_port: 45876
+beszel_data: /var/lib/beszel
+beszel_config_dir: /etc/beszel
+
+beszel_system_name: "{{ ansible_facts.hostname }}"
+# First login; the random password is created on the machine, in hub.env.
+beszel_email: admin@example.com
+# Other mount points to follow, besides /. Those that do not exist are skipped.
+beszel_extra_filesystems: []

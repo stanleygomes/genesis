@@ -1,0 +1,6 @@
+# Managed by genesis (role beszel). Systems added by hand in the dashboard are
+# removed when the hub restarts: this file is the full list.
+systems:
+  - name: {{ beszel_system_name | to_json }}
+    host: 127.0.0.1
+    port: {{ beszel_agent_port }}

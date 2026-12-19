@@ -1,0 +1,14 @@
+# Managed by genesis (role vps_base).
+# On Ubuntu the unit is ssh.service: the default filter (sshd.service) reads nothing.
+# No personal address in ignoreip: a wrong ban expires by itself.
+[sshd]
+enabled = true
+backend = systemd
+journalmatch = _SYSTEMD_UNIT=ssh.service
+banaction = ufw
+maxretry = {{ vps_base_fail2ban_maxretry }}
+findtime = {{ vps_base_fail2ban_findtime }}
+bantime = {{ vps_base_fail2ban_bantime }}
+bantime.increment = true
+bantime.maxtime = {{ vps_base_fail2ban_maxtime }}
+ignoreip = 127.0.0.1/8 ::1

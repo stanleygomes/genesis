@@ -1,0 +1,11 @@
+---
+- name: Restart Beszel
+  systemd_service:
+    name: "{{ item }}"
+    state: restarted
+    daemon_reload: true
+  become: true
+  loop:
+    - beszel-hub.service
+    - beszel-agent.service
+  when: not ansible_check_mode

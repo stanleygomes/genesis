@@ -1,0 +1,13 @@
+# Managed by genesis (role vps_audit).
+[Unit]
+Description=Weekly health and security audit of the system
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=20min
+Environment=VPS_AUDIT_NOTIFY={{ vps_audit_notify }}
+ExecStart=/usr/local/sbin/vps-audit --notify

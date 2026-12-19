@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Managed by genesis (role vps_audit). Weekly health and security report.
+# Usage: vps-audit [--notify]   (--notify also sends it to the notify program)
+# Full Lynis results: /var/log/lynis.log and /var/log/lynis-report.dat
+set -euo pipefail
+
+[ "$(id -u)" -eq 0 ] || { echo "run as root" >&2; exit 1; }
+
+notify_program="${VPS_AUDIT_NOTIFY:-/etc/vps-audit/notify}"
+lynis_report=/var/log/lynis-report.dat
+findings=()
+
+add() { findings+=("• $1"); }
+# First lines of stdin in a single line: a, b, c
+join() { head -n "${1:-6}" | paste -sd, | sed 's/,/, /g'; }
+
+# Updates and reboot
+apt-get update -qq 2>/dev/null || true
+upgradable="$(apt list --upgradable 2>/dev/null | grep -v '^Listing' | cut -d/ -f1 || true)"
+[ -z "$upgradable" ] || add "Pacotes: $(wc -l <<<"$upgradable") pendente(s) ($(join <<<"$upgradable"))"
+if command -v pro >/dev/null 2>&1; then
+  esm="$(pro security-status 2>/dev/null | grep -oE '[0-9]+ pending security updates?' | grep -oE '^[0-9]+' | head -n 1 || true)"
+  [ "${esm:-0}" -eq 0 ] || add "Ubuntu Pro: ${esm} atualização(ões) de segurança pendente(s)"
+fi
+[ ! -f /var/run/reboot-required ] || add "Reboot pendente"
+
+# Disk and memory
+usage="$(df --output=pcent / | tail -n 1 | tr -dc 0-9)"
+[ "$usage" -lt 90 ] || add "Disco: / com ${usage}% de uso ($(df -h --output=avail / | tail -n 1 | tr -d ' ') livres)"
+memory="$(awk '/^MemTotal/ {t=$2} /^MemAvailable/ {a=$2} END {print int(a * 100 / t)}' /proc/meminfo)"
+[ "$memory" -ge 10 ] || add "Memória: só ${memory}% disponível"
+
+# Services and containers
+failed="$(systemctl list-units --failed --plain --no-legend | awk '{print $1}')"
+[ -z "$failed" ] || add "Serviços com falha: $(join <<<"$failed")"
+if command -v docker >/dev/null 2>&1; then
+  sick="$( { docker ps --filter health=unhealthy --format '{{.Names}}'
+             docker ps --filter status=restarting --format '{{.Names}}'; } 2>/dev/null | sort -u || true)"
+  [ -z "$sick" ] || add "Containers com problema: $(join <<<"$sick")"
+fi
+
+# Backups (role backrest touches this file after each success)
+if [ -f /etc/systemd/system/backrest.service ] \
+  && [ -z "$(find /var/lib/backrest/last-success -mtime -2 2>/dev/null)" ]; then
+  add "Backup: nenhum com sucesso nos últimos 2 dias"
+fi
+
+# Security audit. Suggestions are many and mostly optional: only the count here.
+rm -f "$lynis_report"
+lynis audit system --cronjob --quiet >/dev/null 2>&1 || true
+if [ -s "$lynis_report" ]; then
+  score="$(sed -n 's/^hardening_index=//p' "$lynis_report")"
+  suggestions="$(grep -c '^suggestion\[\]=' "$lynis_report" || true)"
+  summary="Lynis: nota ${score:-?}/100, ${suggestions} sugestão(ões)"
+  while IFS='|' read -r id text _; do
+    add "Lynis ${id}: ${text}"
+  done < <(sed -n 's/^warning\[\]=//p' "$lynis_report" | head -n 6)
+else
+  summary="Lynis: não rodou"
+  add "Lynis não gerou relatório"
+fi
+
+if [ "${#findings[@]}" -eq 0 ]; then
+  echo "✅ Nada pendente. ${summary}"
+  exit 0
+fi
+
+report="Resumo semanal da VPS"$'\n'"$(printf '%s\n' "${findings[@]}")"$'\n'"${summary}"
+echo "$report"
+if [ "${1:-}" = "--notify" ] && [ -x "$notify_program" ]; then
+  "$notify_program" <<<"$report"
+fi

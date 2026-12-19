@@ -1,0 +1,13 @@
+---
+vps_base_timezone: America/Sao_Paulo
+# Prefer IPv4 for outgoing connections (some providers drop part of the IPv6
+# traffic). IPv6 stays on: only the getaddrinfo order changes.
+vps_base_prefer_ipv4: true
+# Created only on a machine without any swap. 0 turns it off.
+vps_base_swap_size_mb: 2048
+vps_base_swap_file: /swapfile
+vps_base_swappiness: 10
+vps_base_fail2ban_maxretry: 5
+vps_base_fail2ban_findtime: 10m
+vps_base_fail2ban_bantime: 1h
+vps_base_fail2ban_maxtime: 1w
