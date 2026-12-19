@@ -111,6 +111,7 @@ Here is a list of all roles available in this repository:
 
 | Role              | Description                                                                                                                                                   |
 | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agent_tools` | Ready-made commands for the agent skills, so they need little code: `sqlite3`, `pandoc`, `jq`, `scrapling` (web pages) and `edge-tts` (text to speech). |
 | `agents`          | Syncs this repo's `.agents` (Skills, rules) into `~/.agents` and `~/.claude`. |
 | `ai-jail`         | Installs `ai-jail` (`.deb` + `bubblewrap` + `/etc/apparmor.d/bwrap`) to run AI coding agents in a filesystem sandbox. |
 | `ai-memory`       | Installs `ai-memory` (akitaonrails/ai-memory) persistent cross-agent memory engine, systemd user service, and wires agent hooks/MCP. |

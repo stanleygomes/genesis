@@ -1,0 +1,35 @@
+---
+# Ready-made commands that the agent skills use, so that the skills need little code.
+- name: Install the packages from APT
+  apt:
+    name: "{{ agent_tools_packages }}"
+    state: present
+
+- name: Check if uv is installed
+  stat:
+    path: "{{ ansible_env.HOME }}/.local/bin/uv"
+  register: agent_tools_uv_stat
+  become: false
+
+- name: Install uv via official script
+  shell: curl -LsSf https://astral.sh/uv/install.sh | sh
+  args:
+    executable: /bin/bash
+  become: false
+  when: not agent_tools_uv_stat.stat.exists
+
+- name: Look for the installed Python programs
+  command: "{{ ansible_env.HOME }}/.local/bin/uv tool list"
+  register: agent_tools_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: false
+
+- name: Install the Python programs
+  command: "{{ ansible_env.HOME }}/.local/bin/uv tool install --force {{ (item.package ~ '==' ~ item.version) | quote }}"
+  loop: "{{ agent_tools_uv }}"
+  loop_control:
+    label: "{{ item.bin }}"
+  become: false
+  when: (item.package.split('[')[0] ~ ' v' ~ item.version) not in agent_tools_installed.stdout

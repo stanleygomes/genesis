@@ -1,0 +1,10 @@
+---
+# sqlite3: the shared database of the skills. pandoc and unzip: books and documents as text.
+agent_tools_packages: [sqlite3, pandoc, unzip, jq]
+
+# Python programs, each one isolated by uv. "bin" is the command it installs.
+agent_tools_uv:
+  # Reads web pages like a browser does, with CSS selectors
+  - { package: "scrapling[shell]", version: "0.5.4", bin: scrapling }
+  # Text to speech, without a key
+  - { package: edge-tts, version: "7.4.2", bin: edge-tts }

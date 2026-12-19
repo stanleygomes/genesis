@@ -35,6 +35,9 @@
     - role: agents
       tags:
         - agents
+    - role: agent_tools
+      tags:
+        - agent_tools
     # After agents: the Todoist skill goes in the folder it creates
     - role: todoist-cli
       tags:
