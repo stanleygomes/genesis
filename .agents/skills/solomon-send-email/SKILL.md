@@ -1,5 +1,5 @@
 ---
-name: send-email
+name: solomon-send-email
 description: Sends an email to the user with the Resend CLI, with a key that can only send. Use when the user asks to receive something by email, or when another skill or script needs to send one.
 compatibility: Requires the Resend CLI (resend), logged in with a sending key.
 ---
