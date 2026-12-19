@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de fotos</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Cinza neutro de propósito (como o Lightroom): fundo colorido engana o olho na cor e
+     na pele. Só tema escuro, botões chapados, fonte do sistema. */
+  :root {
+    color-scheme: dark;
+    --bg: #1c1c1e; --panel: #232326; --raise: #2e2e32; --hover: #38383d;
+    --line: #36363b; --text: #e8e8ea; --soft: #9a9aa1; --accent: #e0a33a;
+    --danger: #e5534b; --ok: #57ab8a; --stage: #111113;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { overflow: hidden; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  * { scrollbar-width: thin; scrollbar-color: var(--hover) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--hover); border-radius: 5px;
+    border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover { background: #4a4a50; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--raise);
+    cursor: pointer; white-space: nowrap; }
+  .btn:hover:enabled { background: var(--hover); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn--icon { width: 32px; padding: 0; }
+  .btn--danger { color: var(--danger); }
+  .btn--danger:hover:enabled { background: var(--danger); color: #fff; }
+  .btn[aria-pressed="true"] { background: var(--hover); color: var(--accent); }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 7px;
+    background: var(--raise); }
+  .seg button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 5px;
+    background: transparent; color: var(--soft); cursor: pointer; }
+  .seg button:hover:enabled { color: var(--text); }
+  .seg button[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+  .seg button:disabled { opacity: .35; cursor: default; }
+  select { min-height: 32px; padding: 0 8px; border: 0; border-radius: 6px;
+    background: var(--raise); cursor: pointer; }
+
+  .app { display: grid; height: 100vh; grid-template-columns: 1fr 320px;
+    grid-template-rows: 48px 1fr auto; }
+
+  /* topo: marca, navegação, filtro e ordem numa linha só */
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px;
+    padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand strong { font-weight: 600; white-space: nowrap; }
+  .brand span { color: var(--soft); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; }
+  .sep { width: 1px; height: 22px; background: var(--line); flex: none; }
+  .now { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin-right: auto; }
+  .now b { font-weight: 600; white-space: nowrap; }
+  .now span { color: var(--soft); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+  .stage { position: relative; display: grid; place-items: center; min-height: 0;
+    background: var(--stage); }
+  .stage.side { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stage figure { position: relative; margin: 0; display: grid; place-items: center;
+    width: 100%; height: 100%; min-height: 0; overflow: hidden; touch-action: none; }
+  .stage img { max-width: 100%; max-height: 100%; transform-origin: center;
+    user-select: none; -webkit-user-drag: none; }
+  .stage.zoomed figure { cursor: grab; }
+  .stage.zoomed.dragging figure { cursor: grabbing; }
+  .busytag { left: 50%; bottom: 10px; transform: translateX(-50%); }
+  .stage figcaption, .zoomtag, .busytag { position: absolute; padding: 2px 8px; border-radius: 4px;
+    background: rgb(0 0 0 / .55); color: #ddd; font-size: 12px; pointer-events: none; }
+  .stage figcaption { top: 10px; left: 10px; }
+  .zoomtag { right: 10px; bottom: 10px; }
+  .stage:not(.busy) .busytag { display: none; }
+  .stage:not(.side) #before-fig { display: none; }
+  .empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0;
+    color: var(--soft); background: var(--stage); }
+
+  .strip { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto;
+    border-top: 1px solid var(--line); background: var(--panel); }
+  .strip button { position: relative; flex: none; width: 84px; height: 60px; padding: 0;
+    border: 2px solid transparent; border-radius: 4px; background: var(--stage);
+    cursor: pointer; opacity: .55; }
+  .strip button:hover, .strip button:focus-visible { opacity: .9; }
+  .strip button[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+  .strip button.skipped img { opacity: .3; }
+  .strip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .strip i { position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px;
+    border-radius: 50%; }
+  .strip i.pb { background: #ddd; }
+  .strip i.sugere { background: var(--accent); }
+  .strip i.pular { background: var(--danger); }
+  .strip i.aj { background: var(--ok); }
+
+  .panel { grid-column: 2; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 18px;
+    min-height: 0; padding: 14px; overflow-y: auto; border-left: 1px solid var(--line);
+    background: var(--panel); }
+  .why { margin: 0; color: var(--soft); font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .label { color: var(--soft); font-size: 12px; }
+  .zoom output { min-width: 4.5ch; text-align: center; color: var(--soft);
+    font-variant-numeric: tabular-nums; }
+  h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--soft);
+    text-transform: uppercase; letter-spacing: .06em; }
+  .sect { display: grid; gap: 10px; }
+
+  #sliders { display: grid; gap: 6px; }
+  .slider { display: grid; grid-template-columns: 82px 1fr 40px; align-items: center; gap: 8px; }
+  .slider label { color: var(--soft); white-space: nowrap; }
+  .slider output { text-align: right; font-variant-numeric: tabular-nums; }
+  .slider.changed label, .slider.changed output { color: var(--text); }
+  .track { position: relative; }
+  .track input { display: block; width: 100%; margin: 0; accent-color: var(--accent); }
+  .track .ia { position: absolute; top: -3px; width: 2px; height: 6px; margin-left: -1px;
+    background: var(--ok); border-radius: 1px; pointer-events: none; }
+  .legend { margin: 0; color: var(--soft); font-size: 12px; }
+  .legend i { display: inline-block; width: 2px; height: 8px; margin-right: 4px;
+    background: var(--ok); vertical-align: -1px; }
+
+  .foot { display: flex; gap: 8px; margin-top: auto; padding-top: 14px;
+    border-top: 1px solid var(--line); }
+  .foot .btn { flex: 1; }
+
+  .help { margin: auto 12px 12px auto; padding: 14px 16px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--raise); color: var(--text); }
+  .help dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 10px; }
+  .help dd { margin: 0; color: var(--soft); }
+  kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border-radius: 4px;
+    background: var(--hover); font: 12px ui-monospace, monospace; text-align: center; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { height: auto; grid-template-columns: 1fr; grid-template-rows: auto; }
+    .bar { flex-wrap: wrap; padding: 8px 12px; }
+    .stage { height: 60vh; }
+    .panel { grid-column: 1; grid-row: auto; border-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <strong>Laboratório de fotos</strong>
+      <span id="folder"></span>
+    </div>
+    <span class="sep"></span>
+    <button class="btn btn--icon" id="prev" aria-label="Foto anterior (seta esquerda)">←</button>
+    <button class="btn btn--icon" id="next" aria-label="Próxima foto (seta direita)">→</button>
+    <div class="now">
+      <b id="name">…</b>
+      <span id="pos"></span>
+    </div>
+    <label class="label" for="filter">Mostrar</label>
+    <select id="filter">
+      <option value="todas">Todas</option>
+      <option value="sugere">P&amp;B sugerido</option>
+      <option value="pb">Com P&amp;B</option>
+      <option value="puladas">Puladas</option>
+    </select>
+    <label class="label" for="sort">Ordem</label>
+    <select id="sort">
+      <option value="data">Data ↑</option>
+      <option value="data-desc">Data ↓</option>
+      <option value="nome">Nome</option>
+      <option value="sugere">P&amp;B sugerido primeiro</option>
+      <option value="ajustadas">Ajustadas primeiro</option>
+      <option value="puladas">Puladas por último</option>
+    </select>
+    <button class="btn btn--icon" popovertarget="help" aria-label="Atalhos do teclado">?</button>
+  </header>
+
+  <main class="stage side" id="stage">
+    <figure id="before-fig"><img id="before" alt=""><figcaption>Antes</figcaption></figure>
+    <figure><img id="big" alt=""><figcaption id="big-cap">Depois</figcaption></figure>
+    <span class="zoomtag" id="zoomtag" hidden></span>
+    <span class="busytag" role="status">salvando…</span>
+    <p class="empty" id="empty" hidden>Nada neste filtro.</p>
+  </main>
+
+  <nav class="strip" id="strip" aria-label="Fotos"></nav>
+
+  <aside class="panel" aria-label="Edição">
+    <p class="why" id="why"></p>
+
+    <div class="sect">
+      <div class="row">
+        <span class="label">Ver</span>
+        <div class="seg" role="group" aria-label="Ver versão">
+          <button data-view="cor" aria-pressed="true">Cor</button>
+          <button data-view="pb" aria-pressed="false">P&amp;B</button>
+          <button id="side" aria-pressed="true">Antes × depois</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">Exportar</span>
+        <div class="seg" role="group" aria-label="Versões exportadas">
+          <button data-versions="cor">Cor</button>
+          <button data-versions="pb">P&amp;B</button>
+          <button data-versions="cor,pb">Ambas</button>
+        </div>
+      </div>
+      <div class="row zoom">
+        <span class="label">Zoom</span>
+        <div class="row">
+          <button class="btn btn--icon" id="zoom-out" aria-label="Diminuir zoom">−</button>
+          <output id="zoom-level" aria-live="polite">100%</output>
+          <button class="btn btn--icon" id="zoom-in" aria-label="Aumentar zoom">+</button>
+          <button class="btn" id="zoom-fit">Ajustar</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">Girar</span>
+        <div class="row">
+          <button class="btn btn--icon" id="rot-left" aria-label="Girar 90 graus pra esquerda">⟲</button>
+          <button class="btn btn--icon" id="rot-right" aria-label="Girar 90 graus pra direita">⟳</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="row">
+        <h3>Ajustes</h3>
+        <button class="btn" id="reset">Zerar</button>
+      </div>
+      <div id="sliders"></div>
+      <p class="legend"><i></i>onde a IA já mexeu (soma com o seu); duplo clique zera</p>
+    </div>
+
+    <div class="foot">
+      <button class="btn" id="skip" aria-pressed="false">Pular</button>
+      <button class="btn btn--danger" id="delete">Apagar</button>
+    </div>
+  </aside>
+</div>
+
+<div class="help" id="help" popover>
+  <dl>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>troca de foto</dd>
+    <dt><kbd>A</kbd></dt><dd>antes × depois</dd>
+    <dt><kbd>P</kbd></dt><dd>cor ↔ P&amp;B</dd>
+    <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>zoom (ou roda, duplo clique)</dd>
+    <dt><kbd>R</kbd></dt><dd>gira (Shift+R: pro outro lado)</dd>
+    <dt><kbd>S</kbd></dt><dd>pula a foto</dd>
+    <dt><kbd>Del</kbd></dt><dd>apaga (pede confirmação)</dd>
+    <dt><kbd>?</kbd></dt><dd>mostra estes atalhos</dd>
+  </dl>
+  <p class="legend">Tudo salva sozinho.</p>
+</div>
+
+<script>
+const CONFIG = __CONFIG__;
+let photos = [], current = null, view = "cor", timer = null, side = true;
+const $ = (id) => document.getElementById(id);
+const img = (p, v) => `/img/${p.stem}-${v}.jpg?t=${p.t || 0}`;
+const thumb = (p) => img(p, p.versoes.includes("cor") ? "cor" : "pb");
+const ia = (p) => (p.ia && p.ia.ajustes) || {};
+const hasPb = (p) => p.versoes.includes("pb");
+const adjusted = (p) => Object.keys(p.ajustes || {}).length > 0;
+const suggests = (p) => Boolean(p.ia && p.ia.sugere_pb);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+const FILTERS = { todas: () => true, sugere: suggests, pb: hasPb, puladas: (p) => p.pular };
+const LABELS = { todas: "Todas", sugere: "P&B sugerido", pb: "Com P&B", puladas: "Puladas" };
+const byName = (a, b) => a.stem.localeCompare(b.stem, "pt-BR", { numeric: true });
+const byDate = (a, b) => (a.data || "").localeCompare(b.data || "") || byName(a, b);
+const first = (fn) => (a, b) => Number(fn(b)) - Number(fn(a)) || byDate(a, b);
+const SORTS = {
+  data: byDate,
+  "data-desc": (a, b) => byDate(b, a),
+  nome: byName,
+  sugere: first(suggests),
+  ajustadas: first(adjusted),
+  puladas: (a, b) => Number(a.pular) - Number(b.pular) || byDate(a, b),
+};
+
+function visible() {
+  return photos.filter(FILTERS[$("filter").value]).sort(SORTS[$("sort").value] || byDate);
+}
+
+function mark(p) {
+  if (p.pular) return ["pular", "pulada"];
+  if (hasPb(p)) return ["pb", "com P&B"];
+  if (suggests(p)) return ["sugere", "P&B sugerido"];
+  if (adjusted(p)) return ["aj", "ajustada"];
+  return null;
+}
+
+function drawStrip(list) {
+  $("strip").innerHTML = list.map((x) => {
+    const m = mark(x);
+    return `<button data-stem="${esc(x.stem)}" class="${x.pular ? "skipped" : ""}"
+      aria-label="${esc(x.foto)}${m ? `, ${m[1]}` : ""}"${x === current ? ' aria-current="true"' : ""}>
+      <img src="${thumb(x)}" alt="" loading="lazy">${m ? `<i class="${m[0]}"></i>` : ""}
+    </button>`;
+  }).join("");
+  const cur = $("strip").querySelector('[aria-current="true"]');
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+function drawCounts() {
+  const ativas = photos.filter((p) => !p.pular).length;
+  $("folder").textContent = `${CONFIG.pasta} · ${ativas} de ${photos.length} pra exportar`;
+  for (const o of $("filter").options) {
+    o.textContent = `${LABELS[o.value]} (${photos.filter(FILTERS[o.value]).length})`;
+  }
+}
+
+function showView() {
+  const p = current, both = side && p.original;
+  $("big").src = img(p, view);
+  $("big").alt = `${p.foto}, editada em ${view === "pb" ? "preto e branco" : "cor"}`;
+  $("big-cap").textContent = view === "pb" ? "Depois · P&B" : "Depois · Cor";
+  $("big-cap").hidden = !both;
+  if (both) {
+    $("before").src = img(p, "orig");
+    $("before").alt = `${p.foto}, antes, como saiu da câmera`;
+  }
+  $("stage").classList.toggle("side", Boolean(both));
+  $("side").setAttribute("aria-pressed", String(side));
+  $("side").disabled = !p.original;
+  document.querySelectorAll("[data-view]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+}
+
+function sliderRow(k, [label, lo, hi, step], p) {
+  const value = (p.ajustes || {})[k] || 0, fromIa = ia(p)[k];
+  const at = fromIa ? Math.max(0, Math.min(100, ((fromIa - lo) / (hi - lo)) * 100)) : null;
+  return `<div class="slider${value ? " changed" : ""}">
+    <label for="s-${k}">${esc(label)}</label>
+    <span class="track">
+      <input id="s-${k}" type="range" min="${lo}" max="${hi}" step="${step}"
+        value="${value}" data-key="${k}"${fromIa ? ` title="IA já aplicou ${fmt(fromIa)}"` : ""}>
+      ${at === null ? "" : `<span class="ia" style="left:${at}%"></span>`}
+    </span>
+    <output id="o-${k}">${fmt(value)}</output>
+  </div>`;
+}
+
+function draw() {
+  drawCounts();
+  const list = visible();
+  if (!list.includes(current)) current = list[0] || null;
+  drawStrip(list);
+  const none = !current;
+  $("empty").hidden = !none;
+  document.querySelectorAll(".panel button, #prev, #next")
+    .forEach((el) => { el.disabled = none; });
+  if (none) {
+    $("name").textContent = "—";
+    $("pos").textContent = "";
+    $("why").textContent = "";
+    $("sliders").innerHTML = "";
+    return;
+  }
+  const p = current, at = list.indexOf(p);
+  $("name").textContent = p.stem;
+  const when = p.data ? ` · ${p.data.slice(0, 16).replace(":", "/").replace(":", "/")}` : "";
+  $("pos").textContent = `${at + 1} de ${list.length}${when}`;
+  $("prev").disabled = at <= 0;
+  $("next").disabled = at >= list.length - 1;
+  $("why").textContent = p.ia ? `IA: ${p.ia.motivo || "sem comentário"}` : "Sem IA.";
+  showView();
+  document.querySelectorAll("[data-versions]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.versions === p.versoes.join(","))));
+  $("skip").setAttribute("aria-pressed", String(p.pular));
+  $("skip").textContent = p.pular ? "Pulada ↺" : "Pular";
+  $("sliders").innerHTML = Object.entries(CONFIG.sliders)
+    .map(([k, spec]) => sliderRow(k, spec, p)).join("");
+}
+
+const fmt = (v) => (v > 0 ? "+" : "") + (Math.round(v * 100) / 100);
+
+async function post(url, body) {
+  const res = await fetch(url, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.erro || "Falhou");
+  return data;
+}
+
+// Um save por vez, na ordem: resposta velha nunca passa por cima da nova.
+let queue = Promise.resolve();
+function save(body) {
+  const p = current;
+  if (!p) return;
+  queue = queue.then(() => send(p, body));
+}
+
+async function send(p, body) {
+  $("stage").classList.add("busy");
+  try {
+    Object.assign(p, await post(`/api/foto/${p.stem}`, body), { t: Date.now() });
+    if (p === current) draw(); else { drawCounts(); drawStrip(visible()); }
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    $("stage").classList.remove("busy");
+  }
+}
+
+async function removePhoto() {
+  const p = current;
+  if (!p) return;
+  const ok = confirm(`Apagar ${p.foto}?\n\nO CR3 (e o que já foi exportado dele) vai pra lixeira do sistema; dá pra recuperar por lá.`);
+  if (!ok) return;
+  try {
+    await post(`/api/foto/${p.stem}/apagar`);
+  } catch (error) {
+    return alert(error.message);
+  }
+  const list = visible(), at = list.indexOf(p);
+  current = list[at + 1] || list[at - 1] || null;
+  photos = photos.filter((x) => x !== p);
+  resetZoom();
+  draw();
+}
+
+// Zoom igual nos dois lados: mesma escala e mesmo deslocamento.
+let zoom = 1, tx = 0, ty = 0, drag = null;
+const ZMIN = 1, ZMAX = 6;
+function applyZoom() {
+  if (zoom <= ZMIN) { zoom = ZMIN; tx = 0; ty = 0; }
+  const im = $("big"), w = im.clientWidth * (zoom - 1) / 2, h = im.clientHeight * (zoom - 1) / 2;
+  tx = Math.max(-w, Math.min(w, tx));
+  ty = Math.max(-h, Math.min(h, ty));
+  for (const id of ["big", "before"]) {
+    $(id).style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
+  }
+  const label = `${Math.round(zoom * 100)}%`;
+  $("stage").classList.toggle("zoomed", zoom > 1);
+  $("zoom-level").textContent = label;
+  $("zoomtag").textContent = label;
+  $("zoomtag").hidden = zoom <= 1;
+}
+const resetZoom = () => { zoom = 1; applyZoom(); };
+function zoomAt(next, e) {
+  next = Math.max(ZMIN, Math.min(ZMAX, next));
+  if (e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const cx = e.clientX - (r.left + r.width / 2), cy = e.clientY - (r.top + r.height / 2);
+    tx = cx - (cx - tx) * (next / zoom);
+    ty = cy - (cy - ty) * (next / zoom);
+  } else {
+    tx *= next / zoom;
+    ty *= next / zoom;
+  }
+  zoom = next;
+  applyZoom();
+}
+document.querySelectorAll(".stage figure").forEach((f) => {
+  f.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    zoomAt(zoom * (e.deltaY < 0 ? 1.25 : 0.8), e);
+  }, { passive: false });
+  f.addEventListener("dblclick", (e) => zoomAt(zoom > 1 ? 1 : 3, e));
+  f.addEventListener("pointerdown", (e) => {
+    if (zoom <= 1) return;
+    drag = { x: e.clientX - tx, y: e.clientY - ty };
+    f.setPointerCapture(e.pointerId);
+    $("stage").classList.add("dragging");
+  });
+  f.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    tx = e.clientX - drag.x;
+    ty = e.clientY - drag.y;
+    applyZoom();
+  });
+  const stop = () => { drag = null; $("stage").classList.remove("dragging"); };
+  f.addEventListener("pointerup", stop);
+  f.addEventListener("pointercancel", stop);
+});
+
+function open(stem) {
+  const p = photos.find((x) => x.stem === stem);
+  if (!p) return;
+  if (p !== current) resetZoom();
+  current = p;
+  view = p.versoes.includes("cor") ? "cor" : "pb";
+  draw();
+}
+
+function step(delta) {
+  const list = visible();
+  const next = list[list.indexOf(current) + delta];
+  if (next) open(next.stem);
+}
+
+function turn(delta) {
+  if (!current) return;
+  resetZoom();
+  current.girar = ((current.girar || 0) + delta + 360) % 360;
+  save({ girar: current.girar });
+}
+
+function toggleSide() {
+  side = !side;
+  showView();
+}
+
+$("strip").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b) open(b.dataset.stem);
+});
+for (const [id, key] of [["filter", "photo.filter"], ["sort", "photo.sort"]]) {
+  const saved = store.get(key);
+  if (saved && [...$(id).options].some((o) => o.value === saved)) $(id).value = saved;
+  $(id).addEventListener("change", () => {
+    store.set(key, $(id).value);
+    resetZoom();
+    draw();
+    $(id).blur();
+  });
+}
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+  view = b.dataset.view;
+  showView();
+}));
+document.querySelectorAll("[data-versions]").forEach((b) => b.addEventListener("click", () =>
+  save({ versoes: b.dataset.versions.split(",") })));
+$("skip").addEventListener("click", () => save({ pular: !current.pular }));
+$("reset").addEventListener("click", () => save({ ajustes: {} }));
+$("delete").addEventListener("click", removePhoto);
+$("rot-left").addEventListener("click", () => turn(-90));
+$("rot-right").addEventListener("click", () => turn(90));
+$("side").addEventListener("click", toggleSide);
+$("zoom-in").addEventListener("click", () => zoomAt(zoom * 1.5));
+$("zoom-out").addEventListener("click", () => zoomAt(zoom / 1.5));
+$("zoom-fit").addEventListener("click", () => zoomAt(1));
+$("sliders").addEventListener("input", (e) => {
+  const k = e.target.dataset.key;
+  if (!k) return;
+  $(`o-${k}`).textContent = fmt(Number(e.target.value));
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const ajustes = {};
+    document.querySelectorAll("#sliders input").forEach((i) => {
+      if (Number(i.value)) ajustes[i.dataset.key] = Number(i.value);
+    });
+    save({ ajustes });
+  }, 400);
+});
+// Duplo clique no slider zera só ele, como no Lightroom.
+$("sliders").addEventListener("dblclick", (e) => {
+  if (!e.target.dataset.key) return;
+  e.target.value = 0;
+  e.target.dispatchEvent(new Event("input", { bubbles: true }));
+});
+// Soltou o slider: devolve o foco pras setas trocarem de foto (não o valor).
+$("sliders").addEventListener("change", (e) => e.target.blur());
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches("select, input:not([type=range])")) return;
+  if (e.key === "?") return $("help").togglePopover();
+  if (!current) return;
+  const onSlider = e.target.matches("input[type=range]");
+  const key = e.key.toLowerCase();
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !onSlider) {
+    e.preventDefault();
+    step(e.key === "ArrowLeft" ? -1 : 1);
+  }
+  if (e.repeat) return;
+  if (key === "a") toggleSide();
+  if (key === "p") { view = view === "pb" ? "cor" : "pb"; showView(); }
+  if (key === "r") turn(e.shiftKey ? -90 : 90);
+  if (key === "s") save({ pular: !current.pular });
+  if (e.key === "Delete") removePhoto();
+  if (e.key === "+" || e.key === "=") zoomAt(zoom * 1.5);
+  if (e.key === "-") zoomAt(zoom / 1.5);
+  if (e.key === "0") zoomAt(1);
+});
+
+fetch("/api/fotos").then((r) => r.json()).then((list) => {
+  photos = list;
+  draw();
+});
+</script>
+</body>
+</html>

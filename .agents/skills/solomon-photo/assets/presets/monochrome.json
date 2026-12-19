@@ -1,0 +1,36 @@
+{
+  "name": "Monochrome",
+  "grayscale": true,
+  "sliders": {
+    "Contrast2012": -15,
+    "Highlights2012": -34,
+    "Shadows2012": -10,
+    "Whites2012": 20,
+    "Blacks2012": -20,
+    "Clarity2012": -2,
+    "Dehaze": 10,
+    "ParametricShadows": 19,
+    "ParametricDarks": 2,
+    "ParametricLights": -10,
+    "ParametricHighlights": -10,
+    "ParametricShadowSplit": 29,
+    "ParametricMidtoneSplit": 54,
+    "ParametricHighlightSplit": 74
+  },
+  "curves": {
+    "Master": [
+      [0, 17],
+      [82, 61],
+      [135, 141],
+      [192, 196],
+      [255, 223]
+    ]
+  },
+  "final_curve": [
+    [0, 0],
+    [64, 56],
+    [128, 128],
+    [192, 197],
+    [255, 255]
+  ]
+}
