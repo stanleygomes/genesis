@@ -1,0 +1,9 @@
+# Managed by genesis (role app_deploy)
+[Unit]
+Description={{ item.description }}
+
+[Timer]
+{{ item.timer | trim }}
+
+[Install]
+WantedBy=timers.target

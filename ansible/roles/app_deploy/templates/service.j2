@@ -1,0 +1,39 @@
+# Managed by genesis (role app_deploy)
+[Unit]
+Description={{ item.description }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ app_deploy_user }}
+WorkingDirectory={{ app_deploy_dir }}
+Environment=PATH={{ app_deploy_path }}
+ExecStart=/usr/bin/env {{ item.command }}
+{% if item.timer is defined %}
+Type=oneshot
+{% else %}
+Restart=on-failure
+RestartSec=30
+# A child killed for lack of memory must not take the service with it
+OOMPolicy=continue
+{% endif %}
+{% if item.options is defined %}
+{{ item.options | trim }}
+{% endif %}
+{% if item.hardened | default(false) %}
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths={{ ([app_deploy_home] + app_deploy_writable) | join(' ') }}
+PrivateTmp=yes
+# No ProtectKernelTunables: it covers /proc, and bwrap could not mount its own.
+# A process without root cannot write there anyway.
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+{% endif %}
+{% if item.timer is not defined %}
+
+[Install]
+WantedBy=multi-user.target
+{% endif %}

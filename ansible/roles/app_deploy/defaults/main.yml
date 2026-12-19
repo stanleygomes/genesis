@@ -1,0 +1,23 @@
+---
+# Deploy of an app that runs from its git checkout: updates the code, installs the
+# services and goes back to the previous version when they do not stay up.
+app_deploy_name: app
+app_deploy_user: "{{ app_user_name }}"
+app_deploy_dir: "/home/{{ app_deploy_user }}/{{ app_deploy_name }}"
+app_deploy_repo: ""
+app_deploy_branch: master
+# Files of the folder that, when edited, restart the services.
+app_deploy_settings: [.env]
+# Runs as the user, in the folder, after each update.
+app_deploy_after_update: ""
+# - name: example            -> example.service
+#   description: Example
+#   command: uv run main.py  (from ~/.local/bin or /usr/bin)
+#   options: |               extra lines of [Service]
+#   timer: |                 lines of [Timer]: runs on a schedule instead of all the time
+#   hardened: true           read-only system, except for its folders and "writable"
+app_deploy_services: []
+# Folders outside the home that the hardened services write to.
+app_deploy_writable: []
+# How long the services must stay up to accept the new version.
+app_deploy_settle_seconds: 12

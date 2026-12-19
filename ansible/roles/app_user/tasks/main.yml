@@ -1,0 +1,109 @@
+---
+- name: Create the user of the services
+  user:
+    name: "{{ app_user_name }}"
+    shell: /bin/bash
+    password_lock: true
+    groups: []
+    append: false
+  become: true
+
+- name: Create its folders
+  file:
+    path: "/home/{{ app_user_name }}/{{ item.path }}"
+    state: directory
+    owner: "{{ app_user_name }}"
+    group: "{{ app_user_name }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "", mode: "0750" }
+    - { path: .ssh, mode: "0700" }
+    - { path: .local, mode: "0755" }
+    - { path: .local/bin, mode: "0755" }
+  loop_control:
+    label: "~/{{ item.path }}"
+  become: true
+
+- name: Let in the SSH keys of the admin, keeping existing ones
+  copy:
+    src: "{{ ansible_env.HOME }}/.ssh/authorized_keys"
+    dest: "/home/{{ app_user_name }}/.ssh/authorized_keys"
+    remote_src: true
+    force: false
+    owner: "{{ app_user_name }}"
+    group: "{{ app_user_name }}"
+    mode: "0600"
+  become: true
+
+# First line: the .bashrc of Ubuntu stops early without a terminal (ssh host 'command')
+- name: Find the programs before anything else in the shell
+  lineinfile:
+    path: "/home/{{ app_user_name }}/.bashrc"
+    regexp: '^export PATH="\$HOME/\.local/bin:\$PATH"'
+    line: 'export PATH="$HOME/.local/bin:$PATH"'
+    insertbefore: BOF
+    create: true
+    owner: "{{ app_user_name }}"
+    group: "{{ app_user_name }}"
+    mode: "0644"
+  become: true
+
+- name: Install uv
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ app_user_name }}"
+      - --
+      - env
+      - "HOME=/home/{{ app_user_name }}"
+      - UV_NO_MODIFY_PATH=1
+      - bash
+      - -c
+      - curl -fsSL https://astral.sh/uv/install.sh | sh
+    chdir: /
+    creates: "/home/{{ app_user_name }}/.local/bin/uv"
+  become: true
+
+# One nvm for the user, and links: services do not read .bashrc
+- name: Install Node.js and the Todoist CLI
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ app_user_name }}"
+      - --
+      - env
+      - "HOME=/home/{{ app_user_name }}"
+      - bash
+      - -c
+      - |
+        set -e
+        export NVM_DIR="$HOME/.nvm" PROFILE=/dev/null
+        [ -s "$NVM_DIR/nvm.sh" ] || { mkdir -p "$NVM_DIR"; curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash; }
+        . "$NVM_DIR/nvm.sh" --no-use
+        nvm install 24
+        npm install -g @doist/todoist-cli@latest
+        for program in node npm npx td; do
+          ln -sfn "$(dirname "$(nvm which 24)")/$program" "$HOME/.local/bin/$program"
+        done
+    chdir: "/home/{{ app_user_name }}"
+    creates: "/home/{{ app_user_name }}/.local/bin/td"
+    expand_argument_vars: false  # $HOME is the one of the user, not of root
+  become: true
+  when: app_user_todoist | bool
+
+- name: Look for the libraries of Chromium
+  command: dpkg -s libnss3 libgbm1
+  register: app_user_chromium
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: app_user_chromium_libraries | bool
+
+- name: Install the libraries of Chromium
+  command: "/home/{{ app_user_name }}/.local/bin/uvx --from playwright playwright install-deps chromium"
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+  become: true
+  when: app_user_chromium_libraries | bool and app_user_chromium.rc != 0

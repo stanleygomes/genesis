@@ -1,0 +1,137 @@
+---
+- name: Download the code the first time
+  command:
+    argv: "{{ app_deploy_as + ['git', 'clone', '-q', '-b', app_deploy_branch, app_deploy_repo, app_deploy_dir] }}"
+    chdir: /
+    creates: "{{ app_deploy_dir }}/.git"
+  become: true
+
+- name: See what is running and what is new
+  command:
+    argv: "{{ app_deploy_as + ['bash', '-c', app_deploy_look] }}"
+    chdir: "{{ app_deploy_dir }}/."
+  vars:
+    app_deploy_look: |
+      set -e
+      git fetch -q origin {{ app_deploy_branch }}
+      git rev-parse HEAD FETCH_HEAD
+  register: app_deploy_state
+  changed_when: false
+  check_mode: false
+  become: true
+
+- name: See if the settings changed since the last version accepted
+  shell: |
+    [ -e {{ app_deploy_accepted | quote }} ] || { echo yes; exit; }
+    for file in {{ app_deploy_settings | map('quote') | join(' ') }}; do
+      [ ! "$file" -nt {{ app_deploy_accepted | quote }} ] || { echo yes; exit; }
+    done
+  args:
+    chdir: "{{ app_deploy_dir }}/."
+  register: app_deploy_configure
+  changed_when: false
+  check_mode: false
+  become: true
+
+- name: Remember it
+  set_fact:
+    app_deploy_current: "{{ app_deploy_state.stdout_lines[0] }}"
+    app_deploy_target: "{{ app_deploy_state.stdout_lines[1] }}"
+
+- name: Install the services
+  template:
+    src: service.j2
+    dest: "/etc/systemd/system/{{ item.name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ app_deploy_services }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: app_deploy_units
+  become: true
+
+- name: Install the timers
+  template:
+    src: timer.j2
+    dest: "/etc/systemd/system/{{ item.name }}.timer"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ app_deploy_timers }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: app_deploy_timer_units
+  become: true
+
+- name: Create the folder of the state
+  file:
+    path: "{{ app_deploy_accepted | dirname }}"
+    state: directory
+    mode: "0755"
+  become: true
+
+# If this run stops halfway, the next one still knows it has to restart them
+- name: Forget the last version accepted
+  file:
+    path: "{{ app_deploy_accepted }}"
+    state: absent
+  become: true
+  when: app_deploy_units is changed
+
+- name: Let the user control its own services, and nothing else
+  template:
+    src: sudoers.j2
+    dest: "/etc/sudoers.d/{{ app_deploy_user }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cqf %s
+  become: true
+
+- name: Create the folder of the rules
+  file:
+    path: "{{ app_deploy_home }}/{{ item }}"
+    state: directory
+    owner: "{{ app_deploy_user }}"
+    group: "{{ app_deploy_user }}"
+  loop: [.agents, .agents/rules]
+  become: true
+
+- name: Copy the tone the app answers with
+  copy:
+    src: "{{ playbook_dir }}/../../.agents/rules/output.instructions.md"
+    dest: "{{ app_deploy_home }}/.agents/rules/output.instructions.md"
+    owner: "{{ app_deploy_user }}"
+    group: "{{ app_deploy_user }}"
+    mode: "0644"
+  become: true
+
+- name: Update and restart
+  when: not ansible_check_mode and (app_deploy_current != app_deploy_target or app_deploy_units is changed or app_deploy_configure.stdout == 'yes')
+  block:
+    - name: Use the new code
+      include_tasks: apply.yml
+      vars:
+        commit: "{{ app_deploy_target }}"
+  rescue:
+    - name: Go back to the previous code
+      include_tasks: apply.yml
+      vars:
+        commit: "{{ app_deploy_current }}"
+
+    - name: Say that it failed
+      fail:
+        msg: >-
+          {{ app_deploy_target[:7] }} did not stay up; {{ app_deploy_current[:7] }} is running again.
+          See journalctl -u {{ app_deploy_running | join(' -u ') }}.
+
+- name: Keep the services running and starting with the machine
+  systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: "{{ app_deploy_units is changed or app_deploy_timer_units is changed }}"
+  loop: "{{ app_deploy_running + (app_deploy_timers | map(attribute='name') | map('regex_replace', '$', '.timer') | list) }}"
+  become: true
+  when: not ansible_check_mode

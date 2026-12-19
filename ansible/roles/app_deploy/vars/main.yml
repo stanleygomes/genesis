@@ -1,0 +1,15 @@
+---
+app_deploy_home: "/home/{{ app_deploy_user }}"
+app_deploy_path: "{{ app_deploy_home }}/.local/bin:/usr/local/bin:/usr/bin:/bin"
+app_deploy_as:
+  - runuser
+  - -u
+  - "{{ app_deploy_user }}"
+  - --
+  - env
+  - "HOME={{ app_deploy_home }}"
+  - "PATH={{ app_deploy_path }}"
+  - GIT_TERMINAL_PROMPT=0
+app_deploy_running: "{{ app_deploy_services | rejectattr('timer', 'defined') | map(attribute='name') | list }}"
+app_deploy_timers: "{{ app_deploy_services | selectattr('timer', 'defined') | list }}"
+app_deploy_accepted: "/var/lib/genesis/{{ app_deploy_name }}.accepted"

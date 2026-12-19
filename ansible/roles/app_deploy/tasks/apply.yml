@@ -1,0 +1,33 @@
+---
+- name: "Check out {{ commit[:7] }} and install what it needs"
+  command:
+    argv: "{{ app_deploy_as + ['bash', '-c', app_deploy_checkout] }}"
+    chdir: "{{ app_deploy_dir }}/."
+    expand_argument_vars: false
+  vars:
+    app_deploy_checkout: |
+      set -e
+      git reset -q --hard {{ commit }}
+      uv sync -q --frozen
+      {{ app_deploy_after_update }}
+  become: true
+
+- name: Restart the services
+  systemd_service:
+    name: "{{ item }}"
+    state: restarted
+    daemon_reload: true
+  loop: "{{ app_deploy_running }}"
+  become: true
+
+- name: Wait for them to settle
+  pause:
+    seconds: "{{ app_deploy_settle_seconds }}"
+
+- name: Check that they stayed up
+  shell: |
+    systemctl is-active {{ app_deploy_running | join(' ') }} || exit 1
+    systemctl show -p NRestarts --value {{ app_deploy_running | join(' ') }} | grep -q '[1-9]' && exit 1
+    touch {{ app_deploy_accepted | quote }}
+  changed_when: false
+  become: true

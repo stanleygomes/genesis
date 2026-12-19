@@ -1,0 +1,4 @@
+# Managed by genesis (role app_deploy). No shell, no docker: only its own services.
+{% for name in app_deploy_running %}
+{{ app_deploy_user }} ALL=(root) NOPASSWD: /usr/bin/systemctl start {{ name }}, /usr/bin/systemctl stop {{ name }}, /usr/bin/systemctl restart {{ name }}
+{% endfor %}

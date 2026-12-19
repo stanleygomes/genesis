@@ -1,0 +1,7 @@
+---
+# User that runs the services of an app: no password, no docker, and no sudo beyond
+# its own services (role app_deploy).
+app_user_name: app
+# Programs for this user only, besides uv.
+app_user_todoist: false
+app_user_chromium_libraries: false
