@@ -1,0 +1,10 @@
+# Managed by genesis (role backrest). Shortly before the backup itself.
+[Unit]
+Description=Copy the SQLite databases for the backup
+
+[Timer]
+OnCalendar=*-*-* {{ backrest_sqlite_time }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

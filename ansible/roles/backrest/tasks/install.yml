@@ -1,0 +1,59 @@
+---
+- name: Create a root-only folder for the downloads
+  file:
+    path: /var/cache/backrest-install
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Download the programs and check their sha256
+  get_url:
+    url: "{{ item.url }}/{{ files[item.name] }}"
+    dest: "/var/cache/backrest-install/{{ files[item.name] }}"
+    checksum: "sha256:{{ files[item.name ~ '_sha256'] }}"
+    mode: "0600"
+  vars:
+    files: "{{ backrest_downloads[ansible_facts.architecture] }}"
+  loop:
+    - name: backrest
+      url: "https://github.com/garethgeorge/backrest/releases/download/v{{ backrest_version }}"
+    - name: restic
+      url: "https://github.com/restic/restic/releases/download/v{{ backrest_restic_version }}"
+    - name: rclone
+      url: "https://github.com/rclone/rclone/releases/download/v{{ backrest_rclone_version }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Install the programs as root, so the service cannot replace them
+  when: not ansible_check_mode
+  vars:
+    files: "{{ backrest_downloads[ansible_facts.architecture] }}"
+  notify: Restart Backrest
+  block:
+    - name: Install bzip2, to open the restic download
+      apt:
+        name: bzip2
+        state: present
+
+    - name: Install rclone
+      apt:
+        deb: "/var/cache/backrest-install/{{ files.rclone }}"
+
+    - name: Install restic and Backrest
+      shell: |
+        set -e
+        bunzip2 -c {{ files.restic | quote }} > restic
+        tar -xzf {{ files.backrest | quote }} backrest
+        install -o root -g root -m 0755 restic backrest /usr/local/bin/
+        install -d -o root -m 0750 {{ backrest_config_dir | quote }}
+        echo {{ backrest_version | quote }} > {{ (backrest_config_dir ~ '/.backrest-version') | quote }}
+        chmod 0644 {{ (backrest_config_dir ~ '/.backrest-version') | quote }}
+      args:
+        chdir: /var/cache/backrest-install
+      changed_when: true
+
+- name: Remove the downloads
+  file:
+    path: /var/cache/backrest-install
+    state: absent

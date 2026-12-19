@@ -1,0 +1,222 @@
+---
+# Encrypted backups to Google Drive: Backrest (dashboard and schedule) runs restic,
+# and restic reaches the Drive through rclone. The configuration comes from here;
+# the dashboard is used to follow, run and restore backups.
+
+- name: Refuse architectures without a pinned hash
+  assert:
+    that: ansible_facts.architecture in backrest_downloads
+    fail_msg: "No Backrest hash for {{ ansible_facts.architecture }}"
+
+- name: Check the installed versions
+  shell: |
+    echo "backrest=$(cat {{ (backrest_config_dir ~ '/.backrest-version') | quote }} 2>/dev/null)"
+    echo "restic=$(/usr/local/bin/restic version 2>/dev/null | cut -d' ' -f2)"
+    echo "rclone=$(/usr/bin/rclone version 2>/dev/null | head -n 1 | cut -d' ' -f2)"
+  register: backrest_current
+  changed_when: false
+  check_mode: false
+  become: true
+
+- name: Install the pinned programs
+  when: >-
+    'backrest=' ~ backrest_version not in backrest_current.stdout_lines
+    or 'restic=' ~ backrest_restic_version not in backrest_current.stdout_lines
+    or 'rclone=v' ~ backrest_rclone_version not in backrest_current.stdout_lines
+  include_tasks:
+    file: install.yml
+    apply:
+      become: true
+
+- name: Install sqlite3 and the password hasher
+  apt:
+    name:
+      - sqlite3
+      - whois
+    state: present
+    install_recommends: false
+  become: true
+
+- name: Create the service user without a shell
+  user:
+    name: backrest
+    system: true
+    home: "{{ backrest_data }}"
+    create_home: false
+    shell: /usr/sbin/nologin
+  become: true
+
+- name: Create the data folders, closed to other users
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: backrest
+    group: backrest
+    mode: "0700"
+  become: true
+  loop:
+    - "{{ backrest_data }}"
+
+- name: Create the configuration folder
+  file:
+    path: "{{ backrest_config_dir }}"
+    state: directory
+    owner: root
+    group: backrest
+    mode: "0750"
+  become: true
+
+# Losing repo-password means losing the backups: keep a copy outside this machine.
+- name: Create the passwords of the backup and of the dashboard
+  shell: |
+    set -e
+    umask 077
+    [ -s repo-password ] || { openssl rand -hex 24 > repo-password; echo created; }
+    [ -s admin-password ] || { openssl rand -hex 16 > admin-password; echo created; }
+    [ -s admin-bcrypt ] || { mkpasswd -m bcrypt --stdin < admin-password > admin-bcrypt; echo created; }
+  args:
+    chdir: "{{ backrest_config_dir }}"
+  register: backrest_passwords
+  changed_when: "'created' in backrest_passwords.stdout"
+  become: true
+
+- name: Look for the Google Drive connection
+  stat:
+    path: "{{ backrest_data }}/rclone.conf"
+  register: backrest_rclone
+  become: true
+
+- name: Read the OAuth client already on the machine
+  slurp:
+    src: "{{ backrest_google_credentials }}"
+  register: backrest_google
+  become: true
+  no_log: true
+  failed_when: false
+  when: backrest_google_credentials | length > 0 and not backrest_rclone.stat.exists
+
+# Scope drive.file: it only sees the files it created, not the rest of the Drive.
+- name: Prepare the Google Drive connection
+  copy:
+    content: |
+      [gdrive]
+      type = drive
+      scope = drive.file
+      client_id = {{ google.client_id | default('') }}
+      client_secret = {{ google.client_secret | default('') }}
+    dest: "{{ backrest_data }}/rclone.conf"
+    force: false
+    owner: backrest
+    group: backrest
+    mode: "0600"
+  vars:
+    google: "{{ (backrest_google.content | default('e30=') | b64decode | from_json).installed | default({}) }}"
+  become: true
+  no_log: true
+  when: not backrest_rclone.stat.exists
+
+# restic does not follow links: use the real path of each item.
+- name: Find the real paths
+  command: "realpath -m -- {{ item | quote }}"
+  loop: "{{ backrest_paths + backrest_excludes + backrest_sqlite }}"
+  register: backrest_real
+  changed_when: false
+  check_mode: false
+  become: true
+
+- name: Write the configuration
+  template:
+    src: config.json.j2
+    dest: "{{ backrest_config_dir }}/config.json"
+    owner: root
+    group: backrest
+    mode: "0640"
+    validate: /usr/local/bin/backrest --validate-config --external-config %s
+  vars:
+    real: "{{ dict(backrest_real.results | map(attribute='item') | zip(backrest_real.results | map(attribute='stdout'))) }}"
+  become: true
+  when: not ansible_check_mode
+  notify: Restart Backrest
+
+- name: Install the systemd units
+  template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    real: "{{ dict(backrest_real.results | map(attribute='item') | zip(backrest_real.results | map(attribute='stdout'))) }}"
+  become: true
+  loop: "{{ ['backrest.service'] + (['backrest-sqlite.service', 'backrest-sqlite.timer'] if backrest_sqlite else []) }}"
+  notify: Restart Backrest
+
+- name: Copy the SQLite files every day
+  systemd_service:
+    name: backrest-sqlite.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  when: backrest_sqlite | length > 0 and not ansible_check_mode
+
+- name: Make the first copy, so a backup can run right away
+  command: systemctl start backrest-sqlite.service
+  args:
+    creates: "{{ backrest_sqlite_copies }}/{{ backrest_sqlite | map('basename') | last | default('none') }}"
+  become: true
+  when: backrest_sqlite | length > 0 and not ansible_check_mode
+
+- name: Start Backrest
+  systemd_service:
+    name: backrest.service
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  when: not ansible_check_mode
+
+- name: Restart now if something changed, so the checks below see the new state
+  meta: flush_handlers
+
+- name: Verify the dashboard
+  when: not ansible_check_mode
+  block:
+    - name: Wait for the dashboard
+      uri:
+        url: "http://127.0.0.1:{{ backrest_port }}/"
+      register: backrest_health
+      until: backrest_health is succeeded
+      retries: 30
+      delay: 1
+
+    - name: List the listening sockets
+      command: ss -Hltn
+      register: backrest_sockets
+      changed_when: false
+
+    - name: Verify that the port is open on loopback only
+      assert:
+        that: >-
+          backrest_sockets.stdout_lines
+          | map('split') | map(attribute=3)
+          | select('search', ':' ~ backrest_port ~ '$')
+          | reject('match', '^(127\.0\.0\.1|\[::1\]):')
+          | list | length == 0
+        fail_msg: "Port {{ backrest_port }} is open outside loopback"
+
+- name: Check if Google Drive was authorized
+  command: "grep -q '^token' {{ (backrest_data ~ '/rclone.conf') | quote }}"
+  register: backrest_authorized
+  changed_when: false
+  failed_when: false
+  become: true
+  when: backrest_repo_uri is match('rclone:gdrive:')
+
+- name: Explain how to authorize Google Drive
+  debug:
+    msg:
+      - "Backups are NOT running yet: Google Drive was not authorized. From your workstation, once:"
+      - "ssh -t -L 53682:127.0.0.1:53682 <this host> sudo -u backrest rclone --config {{ backrest_data }}/rclone.conf config reconnect gdrive:"
+      - "Answer y to the browser question, open the link here and answer n to Shared Drive. Then restart backrest on the host."
+  when: backrest_authorized.rc | default(0) != 0

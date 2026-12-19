@@ -1,0 +1,48 @@
+---
+# Pinned on purpose: to update, read the changelogs and change versions + hashes.
+# Backrest requires a specific restic: check it when updating.
+backrest_version: "1.15.1"
+backrest_restic_version: "0.20.0"
+backrest_rclone_version: "1.76.1"
+backrest_downloads:
+  x86_64:
+    backrest: "backrest_Linux_x86_64.tar.gz"
+    backrest_sha256: "d1e651847794bcea746638915a7072b9f2b1284758c3dcbbc5d2e9572a20a565"
+    restic: "restic_{{ backrest_restic_version }}_linux_amd64.bz2"
+    restic_sha256: "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7"
+    rclone: "rclone-v{{ backrest_rclone_version }}-linux-amd64.deb"
+    rclone_sha256: "4518e2fe43af85d241153f03e85e0fc16f52d89c07425fc500cfa23b8b59d108"
+  aarch64:
+    backrest: "backrest_Linux_arm64.tar.gz"
+    backrest_sha256: "fec8e8d6165c39c85be634ae9405c6d8ccf954af77cf2193572911e9a0b54eac"
+    restic: "restic_{{ backrest_restic_version }}_linux_arm64.bz2"
+    restic_sha256: "1188daded239bccb5952a01d2ad33e77a0d3dc34f9d9fc1e7fdda618d44938ef"
+    rclone: "rclone-v{{ backrest_rclone_version }}-linux-arm64.deb"
+    rclone_sha256: "9265560cfed1f2aad3f1db645cc807df1d635e7d0db276343f1f5d3dd94b9163"
+
+backrest_port: 9898
+backrest_data: /var/lib/backrest
+backrest_config_dir: /etc/backrest
+
+# Where the backups go: a folder of Google Drive, created by rclone.
+backrest_repo_uri: "rclone:gdrive:backup-{{ backrest_plan }}"
+# Optional OAuth client (JSON of a "Desktop app") already on the machine. Without
+# it, set client_id and client_secret by hand in rclone.conf.
+backrest_google_credentials: ""
+
+# What to back up. Paths only: never put a secret value in this repository.
+backrest_plan: "{{ ansible_facts.hostname }}"
+backrest_paths: []
+backrest_excludes: []
+# SQLite files in use: their owner makes a consistent copy before each backup
+# (SQLite only lets a user that can write to the database read it safely).
+backrest_sqlite: []
+backrest_sqlite_user: ""
+backrest_sqlite_copies: /var/lib/backrest-sqlite
+backrest_sqlite_time: "04:50:00"
+
+backrest_cron: "0 5 * * *"
+backrest_keep:
+  daily: 7
+  weekly: 4
+  monthly: 3

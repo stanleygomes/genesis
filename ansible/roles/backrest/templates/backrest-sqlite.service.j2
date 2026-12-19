@@ -1,0 +1,22 @@
+# Managed by genesis (role backrest). Consistent copies of the databases in use.
+[Unit]
+Description=Copy the SQLite databases for the backup
+
+[Service]
+Type=oneshot
+User={{ backrest_sqlite_user }}
+{% for db in backrest_sqlite %}
+ExecStart=/usr/bin/sqlite3 -cmd ".timeout 60000" {{ real[db] }} ".backup '{{ backrest_sqlite_copies }}/{{ db | basename }}'"
+{% endfor %}
+StateDirectory={{ backrest_sqlite_copies | basename }}
+StateDirectoryMode=0700
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+ReadWritePaths={{ backrest_sqlite | map('extract', real) | map('dirname') | unique | join(' ') }}
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateNetwork=yes
+CapabilityBoundingSet=

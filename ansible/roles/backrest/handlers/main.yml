@@ -1,0 +1,8 @@
+---
+- name: Restart Backrest
+  systemd_service:
+    name: backrest.service
+    state: restarted
+    daemon_reload: true
+  become: true
+  when: not ansible_check_mode

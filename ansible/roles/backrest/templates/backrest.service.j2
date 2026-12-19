@@ -1,0 +1,45 @@
+# Managed by genesis (role backrest). Dashboard on loopback only.
+[Unit]
+Description=Backrest backups
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=backrest
+Group=backrest
+Environment=HOME={{ backrest_data }}
+Environment=XDG_CACHE_HOME={{ backrest_data }}/cache
+Environment=BACKREST_PORT=127.0.0.1:{{ backrest_port }}
+Environment=BACKREST_DATA={{ backrest_data }}/data
+Environment=BACKREST_CONFIG={{ backrest_data }}/config.json
+Environment=BACKREST_EXTERNAL_CONFIG={{ backrest_config_dir }}/config.json
+Environment=BACKREST_RESTIC_COMMAND=/usr/local/bin/restic
+Environment=RCLONE_CONFIG={{ backrest_data }}/rclone.conf
+LoadCredential=repo-password:{{ backrest_config_dir }}/repo-password
+LoadCredential=admin-bcrypt:{{ backrest_config_dir }}/admin-bcrypt
+ExecStart=/usr/local/bin/backrest
+Restart=on-failure
+RestartSec=10
+UMask=0077
+# Reads any file, to back it up, but only writes to its own folder.
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ReadWritePaths={{ backrest_data }}
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+{% set copies = backrest_sqlite_copies %}
+{% set paths = backrest_paths | map('extract', real) | list + ([copies] if backrest_sqlite else []) %}
+{% set checks = [] %}
+{% for db in backrest_sqlite %}
+{% set _ = checks.append('[ -n "$(find ' ~ ((copies ~ '/' ~ (db | basename)) | quote) ~ ' -mmin -1560)" ] || { echo "old or missing copy: ' ~ (db | basename) ~ '"; exit 1; }') %}
+{% endfor %}
+{% set hooks = [{
+  'conditions': ['CONDITION_SNAPSHOT_SUCCESS'],
+  'onError': 'ON_ERROR_IGNORE',
+  'actionCommand': {'command': 'touch ' ~ backrest_data ~ '/last-success'}
+}] %}
+{% if checks %}
+{% set _ = hooks.append({
+  'conditions': ['CONDITION_SNAPSHOT_START'],
+  'onError': 'ON_ERROR_FATAL',
+  'actionCommand': {'command': (checks | join('\n'))}
+}) %}
+{% endif %}
+{{ {
+  'instance': ansible_facts.hostname,
+  'auth': {'users': [{'name': 'admin', 'passwordBcrypt': '${file:${CREDENTIALS_DIRECTORY}/admin-bcrypt}'}]},
+  'repos': [{
+    'id': 'backup',
+    'uri': backrest_repo_uri,
+    'password': '${file:${CREDENTIALS_DIRECTORY}/repo-password}',
+    'autoInitialize': true,
+    'autoUnlock': true,
+    'commandPrefix': {'ioNice': 'IO_IDLE', 'cpuNice': 'CPU_LOW'},
+    'prunePolicy': {'schedule': {'cron': '0 6 * * 0', 'clock': 'CLOCK_LOCAL'}, 'maxUnusedPercent': 10},
+    'checkPolicy': {'schedule': {'cron': '0 7 1 * *', 'clock': 'CLOCK_LOCAL'}, 'readDataSubsetPercent': 10}
+  }],
+  'plans': [{
+    'id': backrest_plan,
+    'repo': 'backup',
+    'paths': paths,
+    'excludes': backrest_excludes | map('extract', real) | list,
+    'schedule': {'cron': backrest_cron, 'clock': 'CLOCK_LOCAL'},
+    'retention': {'policyTimeBucketed': backrest_keep},
+    'hooks': hooks
+  }]
+} | to_nice_json }}
