@@ -89,31 +89,6 @@ make run CONFIG="minimal desktop"
 make check CONFIG="desktop"
 ```
 
-### 4. Isle (official)
-
-`gnome_desktop` installs the official [Isle](https://github.com/zickrian/isle) `.deb` (`isled` + GNOME Shell extension) and enables it. Settings (`dconf` `/org/gnome/shell/extensions/isle/`) and data (`~/.local/share/isle`) are never touched.
-
-The Patmos fork is no longer installed. If the home folder still holds the fork's copy (extension `url` pointing at `stanleygomes/patmos`), the role replaces it in place with the official release tarball (no sudo) and deletes `~/.local/state/genesis/patmos.fingerprint`. The copy stays in `~/.local` because the Claude Code/Codex hooks call `~/.local/bin/isled` by absolute path.
-
-```bash
-make run CONFIG=desktop                                                       # .deb (sudo) + fork migration
-cd ansible && ansible-playbook -i inventory playbooks/desktop.yml --tags isle --check  # dry-run
-```
-
-On Wayland, log out and back in to load the replaced extension.
-
-**Rollback:** `git revert` the commit that restored the official Isle (it re-adds the `patmos` role, which needs the `~/projects/patmos` checkout). To reinstall the official home-folder copy by hand (settings are kept): `curl -fsSL https://raw.githubusercontent.com/zickrian/isle/main/get.sh | bash`.
-
-### 5. Vicinae on the Super key
-
-The `vicinae` tasks (inside `gnome_desktop`) install [Vicinae](https://docs.vicinae.com) in `~/.local` (no sudo), enable `vicinae.service` (the server) and point the Super Key extension at `~/.local/bin/vicinae toggle`, so tapping Super opens/closes Vicinae instead of the Overview. Super shortcuts (Super+Tab, Super+arrows) keep working. `~/.config/vicinae` is never written.
-
-```bash
-cd ansible && ansible-playbook -i inventory playbooks/desktop.yml --tags vicinae
-```
-
-Log out and back in when the run reports newly installed GNOME extensions. Snippet expansion/paste need `sudo setcap cap_dac_override=ep ~/.local/lib/vicinae/usr/libexec/vicinae/vicinae-input-server` (optional, not done by genesis).
-
 ## Project Structure
 
 ```text
