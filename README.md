@@ -247,8 +247,7 @@ Then log in once: [POST_INSTALL.md](POST_INSTALL.md), shown at the end of every 
 - **Solomon server:** users, folders and services stay out of this public repository, in `/etc/genesis/solomon.yml` on the VPS (owner `root`, mode `0640`, in the backup). It sets the variables of the roles above; each `defaults/main.yml` explains its own. Without the file the playbook stops.
 - **Deploy:** `genesis update solomon` on the VPS. A version that does not stay up is undone.
 - **Restore a backup** (replaces the data), from `ansible/`: `ansible-playbook playbooks/solomon.yml --tags ai-memory -e ai_memory_server_restore=/path/backup.tar.gz`.
-- **Dashboard:** `ssh -N -L 8090:127.0.0.1:8090 my-vps`, then open `http://127.0.0.1:8090`. First login: `sudo cat /etc/beszel/hub.env` on the VPS.
-- **Backup:** authorize Google Drive once, from a workstation: `ssh -t -L 53682:127.0.0.1:53682 my-vps sudo -u backrest rclone --config /var/lib/backrest/rclone.conf config reconnect gdrive:`. Answer `n` to Shared Drive, then `sudo systemctl restart backrest`. Dashboard: `ssh -N -L 9898:127.0.0.1:9898 my-vps`, user `admin`, password in `/etc/backrest/admin-password`. **Keep a copy of `/etc/backrest/repo-password` outside the VPS:** without it there is no restore.
+- **Logins, dashboards and backup:** steps in [POST_INSTALL.md](POST_INSTALL.md). **Keep a copy of `/etc/backrest/repo-password` outside the VPS:** without it there is no restore.
 - **Audit report:** weekly, through `vps_audit_notify_script`, only when something is pending. Right now: `sudo vps-audit`; Lynis details in `/var/log/lynis.log`.
 
 ### Security & Validation

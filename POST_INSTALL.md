@@ -62,7 +62,38 @@ exec zsh                # recarrega o Zsh com PATH e aliases novos
 atuin login && atuin sync   # opcional: sincronizar histórico de comandos
 ```
 
-## 6. Desktop e Solomon (se aplicável)
+## 6. Desktop (se aplicável)
 
 - **GNOME (Isle / Vicinae):** faça **logout e login** na sessão gráfica para carregar extensões novas.
 - **Docker:** se acabou de instalar, faça logout/login para aplicar o grupo `docker` sem `sudo`.
+
+## 7. Servidor do Solomon (playbook `solomon`, só na VPS)
+
+`vps` é o host SSH com sudo; `vps-ia`, o do usuário das IAs.
+
+**VPS nova, antes do playbook:** restaure do backup o `/etc/genesis/solomon.yml`, o `.env` e as chaves. Sem o primeiro, o playbook não faz nada.
+
+**Google Drive do backup:** rode do seu computador, responda `n` pra Shared Drive e reinicie o serviço:
+
+```bash
+ssh -t -L 53682:127.0.0.1:53682 vps sudo -u backrest rclone --config /var/lib/backrest/rclone.conf config reconnect gdrive:
+ssh vps sudo systemctl restart backrest
+```
+
+**Senha do backup:** guarde uma cópia de `/etc/backrest/repo-password` num gerenciador de senhas. Sem ela não dá pra restaurar.
+
+**IAs do servidor:** o login é só no usuário delas:
+
+```bash
+ssh -t vps-ia claude
+ssh -t vps-ia agy
+```
+
+**Painéis:** abra o túnel e acesse no navegador:
+
+```bash
+ssh -N -L 8090:127.0.0.1:8090 vps   # Beszel: http://127.0.0.1:8090 (login em /etc/beszel/hub.env)
+ssh -N -L 9898:127.0.0.1:9898 vps   # Backrest: http://127.0.0.1:9898 (admin, senha em /etc/backrest/admin-password)
+```
+
+**Logins do app** (WhatsApp, YouTube, Google): no README do repositório do Solomon.
