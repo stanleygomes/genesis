@@ -1,0 +1,11 @@
+---
+# User for the AI agents, with nothing but its own files.
+ai_user_name: ia
+# User of the services: it has the secrets, the SSH keys to copy and the GitHub App.
+ai_user_service: ""
+# Folders of the services that other users must not enter.
+ai_user_close: []
+# The role fails if the AI can read any of these.
+ai_user_forbidden: []
+# Repositories (owner/name) the AI can read but not push to.
+ai_user_read_only_repos: []

@@ -1,0 +1,252 @@
+---
+- name: Look up the user of the services
+  getent:
+    database: passwd
+    key: "{{ ai_user_service }}"
+
+- name: Remember the folders
+  set_fact:
+    ai_user_home: "/home/{{ ai_user_name }}"
+    ai_user_service_home: "{{ ansible_facts.getent_passwd[ai_user_service][4] }}"
+
+- name: Close the folders of the services to other users
+  command: chmod -c o= "{{ item }}/."
+  loop: "{{ ai_user_close }}"
+  register: ai_user_closed
+  changed_when: ai_user_closed.stdout | length > 0
+  become: true
+  when: not ansible_check_mode
+
+# No password, no sudo, no docker: "groups" with append off removes any other
+- name: Create the user of the AI
+  user:
+    name: "{{ ai_user_name }}"
+    comment: AI agents
+    shell: /bin/bash
+    password_lock: true
+    groups: []
+    append: false
+  become: true
+
+- name: Create its folders
+  file:
+    path: "{{ ai_user_home }}/{{ item.path }}"
+    state: directory
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "{{ item.mode }}"
+  become: true
+  loop:
+    - { path: "", mode: "0750" }
+    - { path: .ssh, mode: "0700" }
+    - { path: .local, mode: "0755" }
+    - { path: .local/bin, mode: "0755" }
+    - { path: .config, mode: "0755" }
+    - { path: .config/github-app, mode: "0700" }
+    - { path: projects, mode: "0755" }
+  loop_control:
+    label: "~/{{ item.path }}"
+
+- name: Let in the same SSH keys of the services
+  copy:
+    src: "{{ ai_user_service_home }}/.ssh/authorized_keys"
+    dest: "{{ ai_user_home }}/.ssh/authorized_keys"
+    remote_src: true
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "0600"
+  become: true
+
+- name: See who can log in by SSH
+  command: sshd -T
+  register: ai_user_sshd
+  changed_when: false
+  check_mode: false
+  become: true
+
+# Only when there is already a list: creating one would lock the others out
+- name: Add the user to the SSH list
+  copy:
+    dest: "/etc/ssh/sshd_config.d/99-{{ ai_user_name }}.conf"
+    content: |
+      # Managed by genesis (role ai_user). Adds to the other AllowUsers lines.
+      AllowUsers {{ ai_user_name }}
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  when: "'\nallowusers ' in ai_user_sshd.stdout"
+  notify: Reload SSH
+
+- name: Check the SSH configuration
+  command: sshd -t
+  changed_when: false
+  become: true
+
+- name: Find the programs before anything else in the shell
+  lineinfile:
+    path: "{{ ai_user_home }}/.bashrc"
+    line: 'export PATH="$HOME/.local/bin:$PATH"'
+    insertbefore: BOF
+    create: true
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "0644"
+  become: true
+
+- name: Install the AI programs
+  command:
+    argv: [runuser, -u, "{{ ai_user_name }}", --, env, "HOME={{ ai_user_home }}", bash, -c, "{{ item.run }}"]
+    chdir: "{{ ai_user_home }}"
+    creates: "{{ ai_user_home }}/.local/bin/{{ item.name }}"
+  loop:
+    - name: claude
+      run: curl -fsSL https://claude.ai/install.sh | bash
+    - name: agy
+      run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+    - name: uv
+      run: curl -fsSL https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+  loop_control:
+    label: "{{ item.name }}"
+  become: true
+
+- name: Install the sandbox the AI programs use
+  apt:
+    name: bubblewrap
+    state: present
+  become: true
+
+# Ubuntu 24.04 blocks user namespaces without a profile: allow them only for bwrap
+- name: Allow the sandbox in AppArmor
+  copy:
+    dest: /etc/apparmor.d/bwrap
+    content: |
+      abi <abi/4.0>,
+      include <tunables/global>
+      profile bwrap /usr/bin/bwrap flags=(unconfined) {
+        userns,
+      }
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Reload the sandbox profile
+
+- name: Look for Rex
+  stat:
+    path: /usr/lib/systemd/user/rex.socket
+  register: ai_user_rex
+
+- name: Keep the sessions of the AI alive after the logout
+  command: loginctl enable-linger {{ ai_user_name }}
+  args:
+    creates: "/var/lib/systemd/linger/{{ ai_user_name }}"
+  become: true
+
+- name: Start Rex for the AI
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ ai_user_name }}"
+      - --
+      - bash
+      - -c
+      - XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user enable --now rex.socket
+    chdir: /
+    creates: "{{ ai_user_home }}/.config/systemd/user/sockets.target.wants/rex.socket"
+  become: true
+  when: ai_user_rex.stat.exists
+
+# ---- GitHub: 1-hour tokens for one repository; the key stays with the services
+
+- name: List the repositories the AI cannot push to
+  copy:
+    dest: "{{ ai_user_service_home }}/.config/github-app/read-only-repos"
+    content: "{{ ai_user_read_only_repos | join('\n') }}\n"
+    owner: "{{ ai_user_service }}"
+    group: "{{ ai_user_service }}"
+    mode: "0600"
+  become: true
+
+- name: Allow asking for a token, and nothing else
+  copy:
+    dest: /etc/sudoers.d/ai-user
+    content: |
+      # Managed by genesis (role ai_user)
+      {{ ai_user_name }} ALL=({{ ai_user_service }}) NOPASSWD: {{ ai_user_service_home }}/.local/bin/gh-app.sh token *
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cqf %s
+  become: true
+
+- name: Say who has the tokens
+  copy:
+    dest: "{{ ai_user_home }}/.config/github-app/token-user"
+    content: "{{ ai_user_service }}\n"
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "0600"
+  become: true
+
+- name: Install the GitHub script
+  copy:
+    src: "{{ playbook_dir }}/../roles/github_app/files/gh-app.sh"
+    dest: "{{ ai_user_home }}/.local/bin/gh-app.sh"
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "0755"
+  become: true
+
+- name: Use it in the gh command
+  file:
+    src: "{{ ai_user_home }}/.local/bin/gh-app.sh"
+    dest: "{{ ai_user_home }}/.local/bin/gh"
+    state: link
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+  become: true
+
+- name: Sign the commits like the services do
+  command:
+    argv: [runuser, -u, "{{ ai_user_service }}", --, env, "HOME={{ ai_user_service_home }}", git, config, --global, "user.{{ item }}"]
+    chdir: /
+  loop: [name, email]
+  register: ai_user_git
+  changed_when: false
+  check_mode: false
+  no_log: true
+  become: true
+
+- name: Configure git
+  copy:
+    dest: "{{ ai_user_home }}/.gitconfig"
+    force: false
+    content: |
+      [user]
+      	name = {{ ai_user_git.results[0].stdout }}
+      	email = {{ ai_user_git.results[1].stdout }}
+      [credential "https://github.com"]
+      	helper = {{ ai_user_home }}/.local/bin/gh-app.sh git-credential
+      	useHttpPath = true
+      [url "https://github.com/"]
+      	insteadOf = git@github.com:
+    owner: "{{ ai_user_name }}"
+    group: "{{ ai_user_name }}"
+    mode: "0644"
+  no_log: true
+  become: true
+
+# ---- The reason for all this
+
+- name: Try to read what the AI must not read
+  command: runuser -u "{{ ai_user_name }}" -- test -r "{{ item }}"
+  args:
+    chdir: /
+  loop: "{{ ai_user_forbidden }}"
+  register: ai_user_read
+  changed_when: false
+  failed_when: ai_user_read.rc != 1
+  become: true
+  when: not ansible_check_mode

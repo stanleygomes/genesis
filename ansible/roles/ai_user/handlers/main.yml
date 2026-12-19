@@ -1,0 +1,12 @@
+---
+- name: Reload SSH
+  systemd_service:
+    name: ssh
+    state: reloaded
+  become: true
+  when: not ansible_check_mode
+
+- name: Reload the sandbox profile
+  command: apparmor_parser -r /etc/apparmor.d/bwrap
+  become: true
+  when: not ansible_check_mode
