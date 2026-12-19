@@ -1,0 +1,8 @@
+---
+# Linux user that uses GitHub as the App.
+github_app_user: "{{ ansible_facts.user_id }}"
+# Where the first copy of the client ID and the key comes from, on the machine
+# itself. Only paths: never put the ID or the key in this repository.
+github_app_client_id_file: ""       # a .env file
+github_app_client_id_variable: ""   # the variable in that file
+github_app_key_file: ""

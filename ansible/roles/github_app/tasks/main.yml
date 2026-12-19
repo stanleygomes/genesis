@@ -1,0 +1,134 @@
+---
+- name: Look up the user
+  getent:
+    database: passwd
+    key: "{{ github_app_user }}"
+
+- name: Remember the folders of the user
+  set_fact:
+    github_app_home: "{{ ansible_facts.getent_passwd[github_app_user][4] }}"
+    github_app_group: "{{ ansible_facts.getent_passwd[github_app_user][2] }}"
+
+- name: Install what the script needs (gh comes from the github-cli role)
+  apt:
+    name:
+      - curl
+      - jq
+      - openssl
+    state: present
+  become: true
+
+- name: Create the folders
+  file:
+    path: "{{ github_app_home }}/{{ item.path }}"
+    state: directory
+    owner: "{{ github_app_user }}"
+    group: "{{ github_app_group }}"
+    mode: "{{ item.mode }}"
+  become: true
+  loop:
+    - path: .local/bin
+      mode: "0755"
+    - path: .config/github-app
+      mode: "0700"
+
+- name: Copy the client ID, keeping an existing one
+  shell: |
+    set -e
+    umask 077
+    sed -n "s/^$VARIABLE=//p" "$FILE" | sed 's/[[:space:]]*#.*//' | tr -d "\"' " | head -n 1 > client-id.new
+    test -s client-id.new
+    chown "$OWNER" client-id.new
+    mv client-id.new client-id
+  args:
+    chdir: "{{ github_app_home }}/.config/github-app"
+    creates: "{{ github_app_home }}/.config/github-app/client-id"
+  environment:
+    VARIABLE: "{{ github_app_client_id_variable }}"
+    FILE: "{{ github_app_client_id_file }}"
+    OWNER: "{{ github_app_user }}:{{ github_app_group }}"
+  become: true
+  no_log: true
+  when: github_app_client_id_file | length > 0
+
+- name: Copy the key, keeping an existing one
+  copy:
+    src: "{{ github_app_key_file }}"
+    dest: "{{ github_app_home }}/.config/github-app/key.pem"
+    remote_src: true
+    force: false
+    owner: "{{ github_app_user }}"
+    group: "{{ github_app_group }}"
+    mode: "0600"
+  become: true
+  no_log: true
+  when: github_app_key_file | length > 0
+
+- name: Install the script
+  copy:
+    src: gh-app.sh
+    dest: "{{ github_app_home }}/.local/bin/gh-app.sh"
+    owner: "{{ github_app_user }}"
+    group: "{{ github_app_group }}"
+    mode: "0755"
+  become: true
+
+- name: Check that GitHub accepts the App before using it
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ github_app_user }}"
+      - --
+      - env
+      - "HOME={{ github_app_home }}"
+      - "{{ github_app_home }}/.local/bin/gh-app.sh"
+      - api
+      - installation/repositories
+      - --jq
+      - .total_count
+    chdir: /
+  changed_when: false
+  become: true
+  when: not ansible_check_mode
+
+- name: Use the App in the gh command
+  file:
+    src: "{{ github_app_home }}/.local/bin/gh-app.sh"
+    dest: "{{ github_app_home }}/.local/bin/gh"
+    state: link
+    force: true
+    owner: "{{ github_app_user }}"
+    group: "{{ github_app_group }}"
+  become: true
+
+- name: Use the App in git
+  command:
+    argv:
+      - runuser
+      - -u
+      - "{{ github_app_user }}"
+      - --
+      - env
+      - "HOME={{ github_app_home }}"
+      - bash
+      - -c
+      - >-
+        [ "$(git config --global --get-all "$1")" = "$2" ]
+        || { git config --global --replace-all "$1" "$2" && echo changed; }
+      - bash
+      - "{{ item.name }}"
+      - "{{ item.value }}"
+    chdir: /
+  loop:
+    - name: credential.https://github.com.helper
+      value: "{{ github_app_home }}/.local/bin/gh-app.sh git-credential"
+    # Sends the repository to the script: each organization has its own token
+    - name: credential.https://github.com.useHttpPath
+      value: "true"
+  loop_control:
+    label: "{{ item.name }}"
+  register: github_app_git
+  changed_when: "'changed' in github_app_git.stdout"
+  become: true
+  when: not ansible_check_mode
