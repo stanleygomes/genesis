@@ -21,7 +21,8 @@ resend emails send --json --dry-run \
 - **Never** print the key, read `~/.config/resend/` or pass `--api-key`. Not logged in? Ask the user
   to run `resend login` (POST_INSTALL.md of genesis).
 - The free plan has 100 emails a day, and Resend keeps what was sent for 30 days: no passwords,
-  documents or bank data in an email.
+  documents or bank data in an email, unless the user asked for that
+  email knowing it.
 - Photo inside the body: `--attachment "photo.jpg;cid=photo"` and `<img src="cid:photo">`. Many
   photos, or a script: `--attachments-file`, a JSON list of `filename`, `content` (base64),
   `content_type` and `content_id`.
