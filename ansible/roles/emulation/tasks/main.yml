@@ -31,7 +31,7 @@
     method: system
   become: true
 
-- name: Install sshfs and AppImage support
+- name: Install AppImage support
   apt:
     name: "{{ emulation_apt_packages }}"
     state: present
@@ -85,17 +85,6 @@
     path: "{{ ansible_env.HOME }}/ES-DE/settings"
     state: directory
     mode: "0755"
-  become: false
-
-# force: false keeps whatever the user changed later inside ES-DE
-- name: Point ES-DE to the Arkflix game library
-  copy:
-    dest: "{{ ansible_env.HOME }}/ES-DE/settings/es_settings.xml"
-    force: false
-    mode: "0644"
-    content: |
-      <?xml version="1.0"?>
-      <string name="ROMDirectory" value="{{ emulation_esde_rom_dir }}" />
   become: false
 
 - name: Ensure ES-DE gamelist directories exist

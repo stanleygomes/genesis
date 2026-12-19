@@ -1,7 +1,6 @@
 ---
-# Emulators from Flathub: RetroArch covers every console in the RomM library;
-# standalone PPSSPP runs PSP faster than RetroArch's PPSSPP core, and PCSX2 runs
-# PS2, which the RomM browser player does not support at all.
+# Emulators from Flathub: RetroArch covers the classic consoles; standalone
+# PPSSPP runs PSP faster than RetroArch's PPSSPP core, and PCSX2 runs PS2.
 emulation_flatpak_apps:
   - org.libretro.RetroArch
   - org.ppsspp.PPSSPP
@@ -9,10 +8,8 @@ emulation_flatpak_apps:
 emulation_flatpak_remote_name: "flathub"
 emulation_flatpak_remote_url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
 
-# sshfs mounts the Arkflix game library read-only (solomon: make arkflix-mount);
 # libfuse2 runs the ES-DE AppImage.
 emulation_apt_packages:
-  - sshfs
   - libfuse2
 
 # ES-DE (EmulationStation Desktop Edition): console-like library over RetroArch.
@@ -21,8 +18,8 @@ emulation_esde_release_api: "https://gitlab.com/api/v4/projects/es-de%2Femulatio
 emulation_esde_asset_name: "ES-DE_x64.AppImage"
 emulation_esde_bin_path: "/usr/local/bin/es-de"
 
-# RetroArch ships without cores. These are the ones ES-DE uses by default for the
-# consoles in the Arkflix library (nes, snes, gbc, genesis, n64, nds, psx, arcade),
+# RetroArch ships without cores. These are the ones ES-DE uses by default for
+# nes, snes, gbc, genesis, n64, nds, psx and arcade,
 # downloaded from the official libretro buildbot into the Flatpak's cores folder.
 emulation_retroarch_cores_dir: "{{ ansible_env.HOME }}/.var/app/org.libretro.RetroArch/config/retroarch/cores"
 emulation_retroarch_buildbot: "https://buildbot.libretro.com/nightly/linux/x86_64/latest"
@@ -36,9 +33,6 @@ emulation_retroarch_cores:
   - mednafen_psx
   - fbneo
 
-# ES-DE reads games from the Arkflix library mounted read-only by solomon's
-# `make arkflix-mount`. Written only when absent, so later ES-DE changes stick.
-emulation_esde_rom_dir: "{{ ansible_env.HOME }}/Games/arkflix/roms"
 # Per-console emulator override: standalone PPSSPP and PCSX2 run better than the
 # RetroArch defaults, and FinalBurn Neo is far smaller than the default MAME core.
 emulation_esde_alternative_emulators:
