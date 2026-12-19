@@ -141,7 +141,7 @@ Here is a list of all roles available in this repository:
 | `ai-memory`       | Installs `ai-memory` (akitaonrails/ai-memory) persistent cross-agent memory engine, systemd user service, and wires agent hooks/MCP. |
 | `antigravity-cli` | Installs the Antigravity CLI client tool (`agy`) and configures custom statusLine settings. |
 | `anydesk`         | Installs AnyDesk (remote desktop) from the official APT repo, with the signing key pinned by fingerprint.                                                     |
-| `arkflix_cli`    | Runs the arkflix CLI one-line installer (send media to an arkflix server); the install logic lives in the arkflix repo. |
+| `arkflix_cli`    | Runs the arkflix one-line installer with `--cli` (send media to an arkflix server); the install logic lives in the arkflix repo. |
 | `arkflix_server` | Runs the arkflix installer with `--server`: arkflix-server (Docker) and the CLI on this machine; extra options in `arkflix_server_args`. |
 | `artcraft`       | Installs ArtCraft (AI crafting engine for artists) from the latest GitHub release `.deb`. |
 | `atuin`           | Installs and configures Atuin shell history search.                                                                                                           |

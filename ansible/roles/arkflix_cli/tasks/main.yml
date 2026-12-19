@@ -2,7 +2,7 @@
 # arkflix CLI only (send media to an arkflix server). Running again updates it;
 # the installer keeps the desktop app's own `arkflix` when it is installed.
 - name: Install or update the arkflix CLI
-  shell: set -o pipefail && curl -fsSL {{ arkflix_cli_installer_url }} | bash
+  shell: set -o pipefail && curl -fsSL {{ arkflix_cli_installer_url }} | bash -s -- --cli
   args:
     executable: /bin/bash
   become: false
