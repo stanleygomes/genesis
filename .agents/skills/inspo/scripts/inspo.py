@@ -114,6 +114,8 @@ def send(html: str, posts: list[dict], photos: dict[str, bytes]) -> None:
   page = message.get_payload()[1]
   for key, data in photos.items():
     page.add_related(data, "image", "jpeg", cid=f"<{key}>", disposition="inline")
+  if photos:  # without it the iPhone Mail shows only one photo
+    page.set_param("type", "text/html")
   host = os.getenv("SMTP_HOST") or "smtp.gmail.com"
   with smtplib.SMTP(host, int(os.getenv("SMTP_PORT") or 587), timeout=60) as server:
     server.starttls(context=ssl.create_default_context())
