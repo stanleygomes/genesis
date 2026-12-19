@@ -1,3 +1,4 @@
 ---
 dependencies:
   - role: zsh
+    when: node_install_zsh | default(true) | bool

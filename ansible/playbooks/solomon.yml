@@ -1,5 +1,5 @@
 ---
-- name: Solomon (VPS base, audit, dashboard, backup and shared AI memory)
+- name: Solomon server (base, app, AI user, shared memory, dashboard and backup)
   hosts: localhost
   connection: local
   # ansible.cfg turns it on by default; here only the tasks that need root do
@@ -8,41 +8,10 @@
   vars:
     solomon_settings: /etc/genesis/solomon.yml
 
-  # Same playbook for both ends. The first run says which one this machine is:
-  #   VPS:         SOLOMON_SERVER=1 genesis update solomon
-  #   workstation: SOLOMON_HOST=<ssh host of the VPS> genesis update solomon
-  # After that, `genesis update solomon` finds out from the installed units.
+  # Only for the server. Other machines use the playbook "agents".
   pre_tasks:
     - name: Gather facts as normal user to set ansible_env correctly
       setup:
-      tags:
-        - always
-
-    - name: Look for what is already installed here
-      shell: |
-        if [ -f /etc/systemd/system/ai-memory.service ]; then echo server; exit; fi
-        sed -n 's/^ *-L 127\.0\.0\.1:.* \([^ ]*\)$/\1/p' ~/.config/systemd/user/ai-memory-tunnel.service 2>/dev/null || true
-      register: solomon_found
-      changed_when: false
-      check_mode: false
-      tags:
-        - always
-
-    - name: Decide what this machine is
-      set_fact:
-        solomon_server: "{{ env_server or (env_host | length == 0 and found == 'server') }}"
-        solomon_host: "{{ env_host if (env_host | length > 0 or env_server or found == 'server') else found }}"
-      vars:
-        env_server: "{{ lookup('ansible.builtin.env', 'SOLOMON_SERVER') | default(false, true) | bool }}"
-        env_host: "{{ lookup('ansible.builtin.env', 'SOLOMON_HOST') }}"
-        found: "{{ solomon_found.stdout | trim }}"
-      tags:
-        - always
-
-    - name: A machine is the server or a client, never both
-      assert:
-        that: not (solomon_server | bool and solomon_host | length > 0)
-        fail_msg: Set SOLOMON_SERVER (on the VPS) or SOLOMON_HOST (on a workstation), not both.
       tags:
         - always
 
@@ -52,85 +21,81 @@
       stat:
         path: "{{ solomon_settings }}"
       register: solomon_settings_file
-      when: solomon_server | bool
       tags:
         - always
 
-    - name: Stop without them
-      assert:
-        that: solomon_settings_file.stat.exists
-        fail_msg: "{{ solomon_settings }} is missing: restore it from the backup (see the README)."
-      when: solomon_server | bool
+    - name: Look for a server already installed
+      stat:
+        path: /etc/systemd/system/ai-memory.service
+      register: solomon_installed
+      tags:
+        - always
+
+    - name: Stop a server that lost its settings
+      fail:
+        msg: "{{ solomon_settings }} is missing: restore it from the backup (see the README)."
+      when: solomon_installed.stat.exists and not solomon_settings_file.stat.exists
+      tags:
+        - always
+
+    - name: Explain that this machine is not the server
+      debug:
+        msg: "Nothing to do: without {{ solomon_settings }} this is not the server. For the agents: genesis update agents"
+      when: not solomon_settings_file.stat.exists
+      tags:
+        - always
+
+    - name: Leave other machines alone
+      meta: end_play
+      when: not solomon_settings_file.stat.exists
       tags:
         - always
 
     - name: Load the private settings of the server
       include_vars:
         file: "{{ solomon_settings }}"
-      when: solomon_server | bool
       no_log: true
       tags:
         - always
-
-    - name: Explain how to choose what to install
-      debug:
-        msg: "Nothing to do: set SOLOMON_SERVER=1 (VPS) or SOLOMON_HOST=<ssh host> (workstation)."
-      when: not solomon_server | bool and solomon_host | length == 0
 
   roles:
     - role: vps_base
       tags:
         - vps
-      when: solomon_server | bool
     - role: vps_audit
       tags:
         - vps
-      when: solomon_server | bool
     - role: beszel
       tags:
         - vps
         - beszel
-      when: solomon_server | bool
     - role: ai_memory_server
       tags:
         - ai-memory
-      when: solomon_server | bool
     - role: cli-tools
       tags:
         - vps
         - app
-      when: solomon_server | bool
     - role: app_user
       tags:
         - vps
         - app
-      when: solomon_server | bool
     - role: github_app
       tags:
         - vps
         - github-app
-      when: solomon_server | bool
     # After github_app: the repository may be private
     - role: app_deploy
       tags:
         - vps
         - app
-      when: solomon_server | bool
     # After github_app: the AI gets its tokens from there
     - role: ai_user
       tags:
         - vps
         - ai-user
-      when: solomon_server | bool
     # After ai_memory_server: the backup includes the file it creates every night.
     - role: backrest
       tags:
         - vps
         - backup
-      when: solomon_server | bool
-    - role: ai_memory_tunnel
-      tags:
-        - ai-memory
-      vars:
-        ai_memory_tunnel_host: "{{ solomon_host }}"
-      when: solomon_host | length > 0

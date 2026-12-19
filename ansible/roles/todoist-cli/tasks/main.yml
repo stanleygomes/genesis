@@ -9,3 +9,15 @@
   register: todoist_cli_install
   changed_when: "'added' in todoist_cli_install.stdout or 'changed' in todoist_cli_install.stdout or 'removed' in todoist_cli_install.stdout"
   ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Install the Todoist skill for the agents
+  shell: |
+    . ~/.nvm/nvm.sh --no-use
+    nvm use --silent default
+    td skill install {{ item | quote }} --force
+  args:
+    executable: /bin/bash
+  loop: "{{ todoist_cli_skill_agents }}"
+  changed_when: false
+  become: false
+  when: not ansible_check_mode

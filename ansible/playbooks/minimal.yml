@@ -36,7 +36,6 @@
     - oxker
     - terraform
     - gcloud-cli
-    - todoist-cli
     - eza
     - dust
     - zellij
@@ -44,21 +43,12 @@
     - atuin
     - tuicr
     - neovim
-    - role: antigravity-cli
-      tags:
-        - antigravity-cli
-      when: install_antigravity_cli | default(true) | bool
-    - claude-cli
-    - role: agents
-      tags:
-        - agents
     - role: rex
       tags:
         - rex
     - role: orca-cli
       tags:
         - orca-cli
-    - ai-memory
     - role: arkflix_cli
       tags:
         - arkflix

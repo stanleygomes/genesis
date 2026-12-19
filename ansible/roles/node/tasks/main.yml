@@ -13,6 +13,12 @@
     executable: /bin/bash
   become: false
 
+- name: Look for .zshrc
+  stat:
+    path: "{{ ansible_env.HOME }}/.zshrc"
+  register: node_zshrc
+  become: false
+
 - name: Ensure NVM is in .zshrc
   blockinfile:
     path: "{{ ansible_env.HOME }}/.zshrc"
@@ -22,6 +28,7 @@
       [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
       [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
     state: present
+  when: node_zshrc.stat.exists
   become: false
 
 - name: Install Node.js 24

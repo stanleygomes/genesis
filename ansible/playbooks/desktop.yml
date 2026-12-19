@@ -29,11 +29,7 @@
     - dbeaver
     - vscode
     - node
-    - antigravity-cli
     - openspec
-    - role: agents
-      tags:
-        - agents
     - role: ai-jail
       tags:
         - ai-jail

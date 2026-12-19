@@ -120,7 +120,7 @@ Log out and back in when the run reports newly installed GNOME extensions. Snipp
 ⚙️ ansible/            # Ansible configuration and deployment files
   ├── configs/         # Specific tool configurations (VS Code, agy, etc.)
   ├── group_vars/      # Global configuration variables (all.yml)
-  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, labs.yml, arkflix.yml, solomon.yml)
+  ├── playbooks/       # Setup playbooks (minimal.yml, desktop.yml, agents.yml, labs.yml, arkflix.yml, solomon.yml)
   ├── roles/           # Modular Ansible roles (zsh, docker, etc.)
   ├── ansible.cfg      # Ansible configuration settings
   └── inventory        # Ansible host definition (localhost)
@@ -209,11 +209,11 @@ This project organises roles into the following playbooks:
 
 ### 1. Minimal Configuration (`minimal.yml`)
 
-> Target: Lean workstation baseline — Git, GitHub CLI, Tailscale, Docker, Terraform, Google Cloud CLI, Todoist CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Zellij, Rex (`rex server install`), Orca CLI (`orca serve`), Antigravity CLI, Claude CLI, AI Memory, the `diluvio` disk cleanup command, the `evangelist` biblical verse display, and the arkflix CLI.
+> Target: Lean workstation baseline — Git, GitHub CLI, Tailscale, Docker, Terraform, Google Cloud CLI, ffmpeg/rsync, Playwright Chromium, Zsh/Oh My Zsh, CLI tools, Neovim, Zellij, Rex (`rex server install`), Orca CLI (`orca serve`), the `diluvio` disk cleanup command, the `evangelist` biblical verse display, and the arkflix CLI.
 
 ### 2. Desktop Configuration (`desktop.yml`)
 
-> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, agent configurations, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools, and the Exodus Rex client.
+> Target: User interfaces, consolidated GNOME desktop UX (`gnome_desktop`: Isle, Vicinae on the Super key, Inter font, blue accent color, WhiteSur icon theme, macOS cursor theme, hot-corners disabled, and optional Just Perfection presets), web browsers, IDEs, ArtCraft, the VLC media player, game emulators (RetroArch, PPSSPP, PCSX2, ES-DE), desktop entries, language toolchains (Node.js, Java, Python, PHP, Go, Rust, Zig), and database tools, and the Exodus Rex client.
 
 ### 3. Labs Setup (`labs.yml`)
 
@@ -223,16 +223,22 @@ This project organises roles into the following playbooks:
 
 > Target: a VPS running arkflix-server (Docker) and the arkflix CLI, both installed by the arkflix one-liner. Needs passwordless sudo. Add HTTPS later with `arkflix server up --domain media.example.com`.
 
-### 5. Solomon (`solomon.yml`)
+### 5. Agents (`agents.yml`)
 
-> Target: the VPS and the workstations that share one AI memory. Needs passwordless sudo on the VPS.
-
-The first run says what the machine is; later, `genesis update solomon` finds out by itself.
+> Target: any computer where you talk to the AI agents. Git, GitHub CLI, Claude CLI, Antigravity CLI, the skills and rules of this repo, the Todoist CLI with its official skill, and the shared memory. No database, no chat bot, no backup: those live on the server.
 
 ```bash
-SOLOMON_SERVER=1 genesis update solomon          # VPS: vps_base, vps_audit, beszel, ai_memory_server, cli-tools, app_user, github_app, app_deploy, ai_user, backrest
-SOLOMON_HOST=my-vps genesis update solomon       # workstation: ai_memory_tunnel (SSH host of the VPS)
+genesis update agents                          # without the shared memory
+MEMORY_HOST=my-vps genesis update agents       # once, with it (SSH host of the server); later runs remember
 ```
+
+Then log in once: `claude`, `td auth login`, `gh auth login`.
+
+### 6. Solomon server (`solomon.yml`)
+
+> Target: the VPS, and only it. Needs passwordless sudo. On any other machine it does nothing.
+
+`genesis update solomon` runs: vps_base, vps_audit, beszel, ai_memory_server, cli-tools, app_user, github_app, app_deploy, ai_user, backrest.
 
 - **Solomon server:** users, folders and services stay out of this public repository, in `/etc/genesis/solomon.yml` on the VPS (owner `root`, mode `0640`, in the backup). It sets the variables of the roles above; each `defaults/main.yml` explains its own. Without the file the playbook stops.
 - **Deploy:** `genesis update solomon` on the VPS. A version that does not stay up is undone.

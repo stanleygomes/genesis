@@ -1,0 +1,3 @@
+---
+# Agents that get the official Todoist skill (td skill list).
+todoist_cli_skill_agents: []
